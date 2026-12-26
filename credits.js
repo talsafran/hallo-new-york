@@ -304,14 +304,6 @@ const CREDITS=[
 "https://commons.wikimedia.org/wiki/File:Statue_of_Liberty_and_a_sightseeing_boat,_Liberty_Island,_New_York.jpg"
 ],
 [
-"wedding",
-"Courtyard wedding",
-"Pinybal",
-"CC BY-SA 3.0",
-"https://creativecommons.org/licenses/by-sa/3.0",
-"https://commons.wikimedia.org/wiki/File:Courtyard_wedding.jpg"
-],
-[
 "diner",
 "Diner (51171550168)",
 "ajay_suresh",
@@ -326,5 +318,13 @@ const CREDITS=[
 "CC BY-SA 2.0",
 "https://creativecommons.org/licenses/by-sa/2.0",
 "https://commons.wikimedia.org/wiki/File:*this*_is_a_bagel.jpg"
+],
+[
+"house",
+"House in Bergen County, New Jersey",
+"Jerrye & Roy Klotz MD",
+"CC BY-SA 4.0",
+"https://creativecommons.org/licenses/by-sa/4.0",
+"https://commons.wikimedia.org/wiki/File:358_Woodside_Drive,_Franklin_Lakes,_NJ.jpg"
 ]
 ];

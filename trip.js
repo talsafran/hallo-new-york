@@ -55,7 +55,7 @@ const TRIP = {
         [["Saturday","Samstag"],["Wedding party in Tenafly","Hochzeitsfeier in Tenafly"],["The big night. Nothing else on the schedule.","Der große Abend. Sonst steht nichts auf dem Programm."]],
         [["Sunday, optional","Sonntag, optional"],["Harriman and Bear Mountain","Harriman und Bear Mountain"],["A bonus night here for lakes, forest and the big view. Or we go straight to the Finger Lakes.","Eine Extranacht für Seen, Wald und die große Aussicht. Oder wir fahren direkt zu den Finger Lakes."]]
       ],
-      feature:{ img:"wedding", alt:["A courtyard set up for a wedding at night, with flowers and lights","Ein Innenhof bei Nacht, für eine Hochzeit geschmückt, mit Blumen und Lichtern"],
+      feature:{ img:"house", alt:["A large suburban house with flower beds, a patio and a wide green lawn","Ein großes Vorstadthaus mit Blumenbeeten, Terrasse und weitem grünem Rasen"],
         when:["Saturday, September 11","Samstag, 11. September"],
         name:["We're going to a wedding party!","Wir gehen auf eine Hochzeitsfeier!"],
         text:["A wedding celebration in Tenafly, New Jersey, at a friend's house. \"House\" is an understatement: you're about to see how big American homes can get.",
