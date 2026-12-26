@@ -2,14 +2,14 @@
 const $ = id => document.getElementById(id);
 const store = { get(k){ try { return localStorage.getItem(k) } catch { return null } }, set(k,v){ try { localStorage.setItem(k,v) } catch {} } };
 const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
-let lang = store.get("lang") ?? (navigator.language.startsWith("de") ? 1 : 0); lang = +lang;
+let lang = +(store.get("lang") ?? 1); // German unless the visitor picked English
 let loved; try { loved = new Set(JSON.parse(store.get("loved") || "[]")) } catch { loved = new Set() }
 const t = x => Array.isArray(x) ? x[lang] : x;
 const T = TRIP, all = [...T.stops.flatMap(s => [...s.cards, ...(s.more || [])]), ...T.food];
 const heart = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3 15 3 8.8A4.8 4.8 0 0 1 12 6.500 4.800 4.800 0 0 1 21 8.800C21 15 12 20.500 12 20.500Z"/></svg>';
 // Widen the last cards so the bottom row of the 4-column grid is always full.
 const wideCard = (i, n) => { const r = (n - 5) % 4; return n > 5 && ((r === 2 && i >= n - 2) || (r === 3 && i === n - 1)); };
-const card = ([id, name, text], i, list) => `<li${wideCard(i, list.length) ? ' class="w2"' : ""}><div class="pic"><img src="img/${id}.jpg" alt="${esc(t(name))}" loading="lazy"><button class="heart" data-id="${id}" aria-pressed="${loved.has(id)}" aria-label="${esc(t(T.heart) + t(name))}">${heart}</button></div><div><h3>${t(name)}</h3><p>${t(text)}</p></div></li>`;
+const card = ([id, name, text], i, list) => `<li${wideCard(i, list.length) ? ' class="w2"' : ""}><div class="pic"><button class="zoom" data-zoom="${id}" aria-label="${esc(t(T.zoom) + t(name))}"><img src="img/${id}.jpg" alt="" loading="lazy"></button><button class="heart" data-id="${id}" aria-pressed="${loved.has(id)}" aria-label="${esc(t(T.heart) + t(name))}">${heart}</button></div><div><h3>${t(name)}</h3><p>${t(text)}</p></div></li>`;
 const feature = f => `<aside class="feature"><img src="img/${f.img}.jpg" alt="${esc(t(f.alt))}" loading="lazy"><div><p class="date">${t(f.when)}</p><h3>${t(f.name)}</h3><p>${t(f.text)}</p><p><b>${t(f.tip)}</b></p><p class="small">${t(f.small)}</p></div></aside>`;
 const cards = (list, big) => `<ul class="cards${big ? " big" : ""}">${list.map(card).join("")}</ul>`;
 
@@ -33,6 +33,8 @@ function wish() {
 function render() {
   document.documentElement.lang = ["en", "de"][lang];
   document.title = t(T.title);
+  $("hero").alt = t(T.heroAlt);
+  for (const k of ["prev", "next", "close"]) $(k).setAttribute("aria-label", t(T[k]));
   $("title").textContent = t(T.title);
   $("sub").textContent = t(T.sub) + " " + countdown();
   $("riders").innerHTML = T.riders.map(([l, n, c]) => `<span><i class="b" style="--c:var(${c});font-style:normal">${l}</i>${t(n)}</span>`).join("");
@@ -52,7 +54,26 @@ function render() {
   wish();
 }
 
+// Photo viewer: steps through every card photo in page order
+let at = 0;
+const viewer = $("viewer");
+function show(i) {
+  at = (i + all.length) % all.length;
+  const [id, name] = all[at];
+  $("big").src = `img/${id}.jpg`; $("big").alt = t(name); $("cap").textContent = t(name);
+}
+$("prev").onclick = () => show(at - 1);
+$("next").onclick = () => show(at + 1);
+$("close").onclick = () => viewer.close();
+viewer.onclick = e => { if (e.target === viewer) viewer.close(); };
+viewer.onkeydown = e => { if (e.key === "ArrowLeft") show(at - 1); if (e.key === "ArrowRight") show(at + 1); };
+let x0 = null;
+viewer.addEventListener("touchstart", e => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+viewer.addEventListener("touchend", e => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(d) > 50) show(at + (d < 0 ? 1 : -1)); });
+
 document.addEventListener("click", async e => {
+  const z = e.target.closest(".zoom");
+  if (z) { show(all.findIndex(c => c[0] === z.dataset.zoom)); viewer.showModal(); return; }
   const h = e.target.closest(".heart");
   if (h) {
     const id = h.dataset.id, on = !loved.has(id);

@@ -137,5 +137,7 @@ const TRIP = {
   bye:["See you soon! Love, Celia & Tal","Bis bald! Eure Celia & Tal"],
   credits:["Photo credits","Bildnachweise"], creditNote:["Photos are resized, and some are cropped on screen.","Fotos verkleinert und teils im Ausschnitt gezeigt."],
   other:["Deutsch","English"], heart:["Add to wish list: ","Auf die Wunschliste: "],
+  heroAlt:["The Statue of Liberty under a cloudy blue sky","Die Freiheitsstatue vor blauem Himmel mit Wolken"],
+  zoom:["Enlarge photo: ","Foto vergrößern: "], prev:["Previous photo","Vorheriges Foto"], next:["Next photo","Nächstes Foto"], close:["Close","Schließen"],
   nav:["Eat","Essen"]
 };
