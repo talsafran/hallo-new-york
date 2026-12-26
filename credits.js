@@ -334,37 +334,5 @@ const CREDITS=[
 "CC BY-SA 4.0",
 "https://creativecommons.org/licenses/by-sa/4.0",
 "https://commons.wikimedia.org/wiki/File:Overlook_Mountain_from_Woodstock_Cemetery_in_early_fall.jpg"
-],
-[
-"lionking",
-"Minskoff Theater, Broadway (898226276)",
-"Rob Young from United Kingdom",
-"CC BY 2.0",
-"https://creativecommons.org/licenses/by/2.0",
-"https://commons.wikimedia.org/wiki/File:Minskoff_Theater,_Broadway_(898226276).jpg"
-],
-[
-"wicked",
-"Gershwin Theatre, September 2024 01",
-"DaHuzyBru",
-"CC BY-SA 4.0",
-"https://creativecommons.org/licenses/by-sa/4.0",
-"https://commons.wikimedia.org/wiki/File:Gershwin_Theatre,_September_2024_01.jpg"
-],
-[
-"chicago",
-"Ambassador Theater nite 2023 jeh",
-"Jim.henderson",
-"CC BY-SA 4.0",
-"https://creativecommons.org/licenses/by-sa/4.0",
-"https://commons.wikimedia.org/wiki/File:Ambassador_Theater_nite_2023_jeh.jpg"
-],
-[
-"hamilton",
-"Rodgers Theater - Hamilton (48193460677)",
-"Ajay Suresh from New York, NY, USA",
-"CC BY 2.0",
-"https://creativecommons.org/licenses/by/2.0",
-"https://commons.wikimedia.org/wiki/File:Rodgers_Theater_-_Hamilton_(48193460677).jpg"
 ]
 ];

@@ -50,11 +50,12 @@ const TRIP = {
         lead:["One evening in a red velvet seat, if you feel like it. Wednesday would fit well. Tap the heart on your favorite and we'll look for tickets.",
               "Ein Abend im roten Samtsessel, wenn ihr Lust habt. Der Mittwoch würde gut passen. Tippt auf das Herz bei eurem Favoriten, und wir schauen nach Karten."],
         cards:[
-          ["lionking",["The Lion King","Der König der Löwen"],["The big classic, with giant puppets and songs by Elton John. Easy to follow, even in English.","Der große Klassiker, mit riesigen Tierfiguren und Musik von Elton John. Auch auf Englisch leicht zu verstehen."]],
-          ["wicked",["Wicked","Wicked"],["The witches of Oz, before Dorothy showed up.","Die Hexen von Oz, bevor Dorothy auftauchte."]],
-          ["chicago",["Chicago","Chicago"],["Jazz, murder and very good dancing.","Jazz, Mord und großartiger Tanz."]],
-          ["hamilton",["Hamilton","Hamilton"],["American history as hip-hop. Brilliant, but the English is very fast.","Amerikanische Geschichte als Hip-Hop. Genial, aber das Englisch ist sehr schnell."]]
+          ["bill-lionking",["The Lion King","Der König der Löwen"],["The big classic, with giant puppets and songs by Elton John. Easy to follow, even in English.","Der große Klassiker, mit riesigen Tierfiguren und Musik von Elton John. Auch auf Englisch leicht zu verstehen."]],
+          ["bill-wicked",["Wicked","Wicked"],["The witches of Oz, before Dorothy showed up.","Die Hexen von Oz, bevor Dorothy auftauchte."]],
+          ["bill-chicago",["Chicago","Chicago"],["Jazz, murder and very good dancing.","Jazz, Mord und großartiger Tanz."]],
+          ["bill-hamilton",["Hamilton","Hamilton"],["American history as hip-hop. Brilliant, but the English is very fast.","Amerikanische Geschichte als Hip-Hop. Genial, aber das Englisch ist sehr schnell."]]
         ],
+        small:["These covers were drawn just for this page. At the theater you get the real Playbill, free.","Diese Hefte sind extra für diese Seite gezeichnet. Das echte Playbill gibt es im Theater, gratis."],
         note:["All four are playing now. We'll check the September 2027 dates before we book.","Alle vier laufen zurzeit. Vor dem Buchen prüfen wir die Termine für September 2027."]}
     },
     { id:"hudson", color:"--orange", img:"harrimanlake", alt:["A lake in Harriman State Park in autumn colors","Ein See im Harriman State Park in Herbstfarben"],
