@@ -5,7 +5,8 @@ const TRIP = {
   title: ["The Daudes in New York", "Die Daudes in New York"],
   sub: ["September 7–19, 2027. One big city, a lot of waterfalls, even more Riesling.",
         "7.–19. September 2027. Eine große Stadt, viele Wasserfälle und noch mehr Riesling."],
-  riders: [["W","Wilhelm"],["A","Angelika"],["A","Alicia"],["V","Valerie"],["B",["Ben (maybe!)","Ben (vielleicht!)"]]],
+  // letter, name, color (couples share one)
+  riders: [["C","Celia","--red"],["T","Tal","--red"],["W","Wilhelm","--orange"],["A","Angelika","--orange"],["V","Valerie","--green"],["A","Alicia","--purple"],["B",["Ben (maybe!)","Ben (vielleicht!)"],"--purple"]],
   introTitle: ["Twelve nights, four stops", "Zwölf Nächte, vier Stationen"],
   intro: ["This is the rough plan, and everything can still change. Tap the heart on anything you'd love to do, then send us your list from the bottom of the page.",
           "Das ist der grobe Plan, alles kann sich noch ändern. Tippt auf das Herz bei allem, worauf ihr Lust habt, und schickt uns unten auf der Seite eure Liste."],
@@ -25,7 +26,7 @@ const TRIP = {
     [4,["Sun 19","So 19."],["Fly home","Rückflug"]]
   ],
   stops: [
-    { id:"city", color:"--red", img:"brooklyn", alt:["Brooklyn Bridge at night","Brooklyn Bridge bei Nacht"],
+    { id:"city", color:"--red", img:"skyline", alt:["Lower Manhattan at dusk, seen across the East River","Lower Manhattan in der Abenddämmerung, vom anderen Ufer des East River"],
       name:["New York City","New York City"], when:["September 7–10, 3 nights","7.–10. September, 3 Nächte"],
       lead:["The greatest hits, on foot, with something to eat every two hours.",
             "Die größten Hits, zu Fuß, und alle zwei Stunden gibt es etwas zu essen."],
@@ -51,9 +52,16 @@ const TRIP = {
             "Etwa eine Stunde nördlich von Manhattan enden die Wolkenkratzer und die Felsen beginnen. Wir wohnen in Rockland County, und am Samstag wird gefeiert."],
       plan:[
         [["Friday","Freitag"],["A short hike","Eine kleine Wanderung"],["Hook Mountain is a good candidate: a proper Hudson view without a whole day of climbing.","Hook Mountain bietet sich an: ein echter Hudson-Blick, ohne den ganzen Tag zu klettern."]],
-        [["Saturday","Samstag"],["Wedding party in Tenafly","Hochzeitsfeier in Tenafly"],["A celebration at a friend's gigantic American house. Bring something nice to wear.","Wir feiern im riesigen amerikanischen Haus eines Freundes. Bringt etwas Schickes mit."]],
+        [["Saturday","Samstag"],["Wedding party in Tenafly","Hochzeitsfeier in Tenafly"],["The big night. Nothing else on the schedule.","Der große Abend. Sonst steht nichts auf dem Programm."]],
         [["Sunday, optional","Sonntag, optional"],["Harriman and Bear Mountain","Harriman und Bear Mountain"],["A bonus night here for lakes, forest and the big view. Or we go straight to the Finger Lakes.","Eine Extranacht für Seen, Wald und die große Aussicht. Oder wir fahren direkt zu den Finger Lakes."]]
       ],
+      feature:{ img:"wedding", alt:["A courtyard set up for a wedding at night, with flowers and lights","Ein Innenhof bei Nacht, für eine Hochzeit geschmückt, mit Blumen und Lichtern"],
+        when:["Saturday, September 11","Samstag, 11. September"],
+        name:["We're going to a wedding party!","Wir gehen auf eine Hochzeitsfeier!"],
+        text:["A wedding celebration in Tenafly, New Jersey, at a friend's house. \"House\" is an understatement: you're about to see how big American homes can get.",
+              "Eine Hochzeitsfeier in Tenafly, New Jersey, im Haus eines Freundes. \"Haus\" ist untertrieben: Ihr werdet sehen, wie groß man in Amerika wohnen kann."],
+        tip:["Pack something elegant, and shoes you can dance in.","Packt etwas Elegantes ein, und Schuhe, in denen man tanzen kann."],
+        small:["Photo for the mood. The real place will be a surprise.","Foto nur zur Einstimmung. Das echte Haus bleibt eine Überraschung."]},
       cards:[
         ["bearbridge",["Bear Mountain Bridge","Bear Mountain Bridge"],["The Appalachian Trail crosses the Hudson here.","Hier überquert der Appalachian Trail den Hudson."]],
         ["hook",["Hook Mountain","Hook Mountain"],["The wide Hudson, all the way down.","Der breite Hudson, so weit das Auge reicht."]],

@@ -304,11 +304,19 @@ const CREDITS=[
 "https://commons.wikimedia.org/wiki/File:Vegan_Apple_Cider_Doughnuts_(5373093007).jpg"
 ],
 [
-"brooklyn",
-"Brooklyn Bridge at Dusk",
-"Ladislav Somlyo",
-"CC BY 2.5",
-"https://creativecommons.org/licenses/by/2.5",
-"https://commons.wikimedia.org/wiki/File:Brooklyn_Bridge_at_Dusk.jpg"
+"liberty",
+"Statue of Liberty and a sightseeing boat, Liberty Island, New York",
+"Christian David",
+"CC BY-SA 4.0",
+"https://creativecommons.org/licenses/by-sa/4.0",
+"https://commons.wikimedia.org/wiki/File:Statue_of_Liberty_and_a_sightseeing_boat,_Liberty_Island,_New_York.jpg"
+],
+[
+"wedding",
+"Courtyard wedding",
+"Pinybal",
+"CC BY-SA 3.0",
+"https://creativecommons.org/licenses/by-sa/3.0",
+"https://commons.wikimedia.org/wiki/File:Courtyard_wedding.jpg"
 ]
 ];
