@@ -45,7 +45,18 @@ const TRIP = {
         ["village",["Greenwich Village","Greenwich Village"],["Crooked streets, brick houses, good bars.","Krumme Straßen, Backsteinhäuser, gute Bars."]],
         ["les",["Lower East Side","Lower East Side"],["Fire escapes and a lot of immigrant history.","Feuerleitern und viel Einwanderungsgeschichte."]],
         ["chinatown",["Chinatown","Chinatown"],["Mott Street after dark, and very hungry.","Mott Street am Abend, mit großem Hunger."]]
-      ]},
+      ],
+      extra:{ title:["Maybe a Broadway show?","Vielleicht eine Broadway-Show?"],
+        lead:["One evening in a red velvet seat, if you feel like it. Wednesday would fit well. Tap the heart on your favorite and we'll look for tickets.",
+              "Ein Abend im roten Samtsessel, wenn ihr Lust habt. Der Mittwoch würde gut passen. Tippt auf das Herz bei eurem Favoriten, und wir schauen nach Karten."],
+        cards:[
+          ["lionking",["The Lion King","Der König der Löwen"],["The big classic, with giant puppets and songs by Elton John. Easy to follow, even in English.","Der große Klassiker, mit riesigen Tierfiguren und Musik von Elton John. Auch auf Englisch leicht zu verstehen."]],
+          ["wicked",["Wicked","Wicked"],["The witches of Oz, before Dorothy showed up.","Die Hexen von Oz, bevor Dorothy auftauchte."]],
+          ["chicago",["Chicago","Chicago"],["Jazz, murder and very good dancing.","Jazz, Mord und großartiger Tanz."]],
+          ["hamilton",["Hamilton","Hamilton"],["American history as hip-hop. Brilliant, but the English is very fast.","Amerikanische Geschichte als Hip-Hop. Genial, aber das Englisch ist sehr schnell."]]
+        ],
+        note:["All four are playing now. We'll check the September 2027 dates before we book.","Alle vier laufen zurzeit. Vor dem Buchen prüfen wir die Termine für September 2027."]}
+    },
     { id:"hudson", color:"--orange", img:"harrimanlake", alt:["A lake in Harriman State Park in autumn colors","Ein See im Harriman State Park in Herbstfarben"],
       name:["Hudson Valley","Hudson Valley"], when:["September 10–12 or 13, 2–3 nights","10.–12. oder 13. September, 2–3 Nächte"],
       lead:["About an hour north of Manhattan the skyscrapers stop and the cliffs begin. We stay in Rockland County, and on Saturday we party.",

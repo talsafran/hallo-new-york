@@ -5,7 +5,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";"
 let lang = +(store.get("lang") ?? 1); // German unless the visitor picked English
 let loved; try { loved = new Set(JSON.parse(store.get("loved") || "[]")) } catch { loved = new Set() }
 const t = x => Array.isArray(x) ? x[lang] : x;
-const T = TRIP, all = [...T.stops.flatMap(s => [...s.cards, ...(s.more || [])]), ...T.food];
+const T = TRIP, all = [...T.stops.flatMap(s => [...s.cards, ...(s.more || []), ...(s.extra ? s.extra.cards : [])]), ...T.food];
 const heart = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3 15 3 8.8A4.8 4.8 0 0 1 12 6.500 4.800 4.800 0 0 1 21 8.800C21 15 12 20.500 12 20.500Z"/></svg>';
 // Widen the last cards so the bottom row of the 4-column grid is always full.
 const wideCard = (i, n) => { const r = (n - 5) % 4; return (n === 4 && i === 3) || n > 5 && ((r === 2 && i >= n - 2) || (r === 3 && i === n - 1)); };
@@ -46,7 +46,7 @@ function render() {
       <img class="wide" src="img/${s.img}.jpg" alt="${esc(t(s.alt))}" loading="lazy">
       <div class="chapter wrap"><p class="lead">${t(s.lead)}</p>
       <ol class="plan">${s.plan.map(([d, h, x]) => `<li><span>${t(d)}</span><b>${t(h)}</b><p>${t(x)}</p></li>`).join("")}</ol></div>${s.feature ? feature(s.feature) : ""}<div class="chapter wrap after">
-      ${cards([...s.cards, ...(s.more || [])], true)}${s.note ? `<p class="note">${t(s.note)}</p>` : ""}</div></section>`).join("") +
+      ${cards([...s.cards, ...(s.more || [])], true)}${s.note ? `<p class="note">${t(s.note)}</p>` : ""}${s.extra ? `<div class="extra"><h3>${t(s.extra.title)}</h3><p class="lead">${t(s.extra.lead)}</p>${cards(s.extra.cards, true)}<p class="note">${t(s.extra.note)}</p></div>` : ""}</div></section>`).join("") +
     `<section class="eat" id="eat"><div class="wrap"><h2>${t(T.eatTitle)}</h2><p class="lead">${t(T.eat)}</p>${cards(T.food, true)}<p class="lead" style="margin-top:36px">${t(T.foodNote)}</p></div></section>
     <section class="wish" id="wish"><div class="wrap"><h2>${t(T.wishTitle)}</h2><p class="lead" id="wishtext"></p><ul id="wishlist"></ul><button id="send">${t(T.send)}</button><p id="status" role="status" style="margin-top:12px"></p></div></section>
     <section class="know wrap"><h2>${t(T.knowTitle)}</h2><dl>${T.know.map(([a, b]) => `<div><dt>${t(a)}</dt><dd>${t(b)}</dd></div>`).join("")}</dl></section>`;
