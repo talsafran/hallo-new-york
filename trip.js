@@ -1,0 +1,132 @@
+// Everything you might want to edit lives here. Text is always [English, German].
+const TRIP = {
+  start: [2027, 9, 7],
+  end: [2027, 9, 19],
+  title: ["The Daudes in New York", "Die Daudes in New York"],
+  sub: ["September 7–19, 2027. One big city, a lot of waterfalls, even more Riesling.",
+        "7.–19. September 2027. Eine große Stadt, viele Wasserfälle und noch mehr Riesling."],
+  riders: [["W","Wilhelm"],["A","Angelika"],["A","Alicia"],["V","Valerie"],["B",["Ben (maybe!)","Ben (vielleicht!)"]]],
+  introTitle: ["Twelve nights, four stops", "Zwölf Nächte, vier Stationen"],
+  intro: ["This is the rough plan, and everything can still change. Tap the heart on anything you'd love to do, then send us your list from the bottom of the page.",
+          "Das ist der grobe Plan, alles kann sich noch ändern. Tippt auf das Herz bei allem, worauf ihr Lust habt, und schickt uns unten auf der Seite eure Liste."],
+  days: [
+    [1,["Tue 7","Di 7."],["Land in New York","Ankunft in New York"]],
+    [1,["Wed 8","Mi 8."],["City","Stadt"]],
+    [1,["Thu 9","Do 9."],["City","Stadt"]],
+    [2,["Fri 10","Fr 10."],["Up the Hudson, short hike","Den Hudson hinauf, kleine Wanderung"]],
+    [2,["Sat 11","Sa 11."],["Wedding party","Hochzeitsfeier"]],
+    [2,["Sun 12","So 12."],["Bear Mountain (optional)","Bear Mountain (optional)"]],
+    [3,["Mon 13","Mo 13."],["To the Finger Lakes","Zu den Finger Lakes"]],
+    [3,["Tue 14","Di 14."],["Gorges","Schluchten"]],
+    [3,["Wed 15","Mi 15."],["Wineries","Weingüter"]],
+    [4,["Thu 16","Do 16."],["To the Catskills","In die Catskills"]],
+    [4,["Fri 17","Fr 17."],["Hike","Wandern"]],
+    [4,["Sat 18","Sa 18."],["Mushrooms, last dinner","Pilze, letztes Abendessen"]],
+    [4,["Sun 19","So 19."],["Fly home","Rückflug"]]
+  ],
+  stops: [
+    { id:"city", color:"--red", img:"brooklyn", alt:["Brooklyn Bridge at night","Brooklyn Bridge bei Nacht"],
+      name:["New York City","New York City"], when:["September 7–10, 3 nights","7.–10. September, 3 Nächte"],
+      lead:["The greatest hits, on foot, with something to eat every two hours.",
+            "Die größten Hits, zu Fuß, und alle zwei Stunden gibt es etwas zu essen."],
+      plan:[
+        [["Tuesday","Dienstag"],["Arrive and stroll","Ankommen und bummeln"],["Drop the bags, walk through Greenwich Village, eat a slice of pizza, fight the jet lag until nine.","Koffer abstellen, durch Greenwich Village spazieren, ein Stück Pizza essen und den Jetlag bis neun Uhr besiegen."]],
+        [["Wednesday","Mittwoch"],["Park and museum","Park und Museum"],["Central Park in the morning, then one big museum. You choose which.","Vormittags Central Park, danach ein großes Museum. Ihr entscheidet, welches."]],
+        [["Thursday","Donnerstag"],["Downtown and the bridge","Downtown und die Brücke"],["Lower East Side, Chinatown, then over the Brooklyn Bridge for the evening skyline.","Lower East Side, Chinatown und abends über die Brooklyn Bridge zur Skyline."]]
+      ],
+      cards:[
+        ["park",["Central Park","Central Park"],["Bow Bridge, rowing boats and a bench in the shade.","Bow Bridge, Ruderboote und eine Bank im Schatten."]],
+        ["whale",["Natural History Museum","Naturkundemuseum"],["Dinosaurs, and a blue whale hanging from the ceiling.","Dinosaurier und ein Blauwal an der Decke."]],
+        ["moma",["MoMA","MoMA"],["Home of Van Gogh's Starry Night.","Hier hängt van Goghs Sternennacht."]],
+        ["gugg",["Guggenheim","Guggenheim"],["Frank Lloyd Wright's great white spiral.","Die große weiße Spirale von Frank Lloyd Wright."]],
+        ["bridge",["Brooklyn Bridge","Brooklyn Bridge"],["About half an hour on foot, designed by a German: John Roebling.","Etwa eine halbe Stunde zu Fuß, entworfen von einem Deutschen: Johann August Röbling."]],
+        ["arch",["Washington Square","Washington Square"],["The old NYU stomping ground. Expect stories.","Das alte NYU-Revier. Macht euch auf Geschichten gefasst."]],
+        ["village",["Greenwich Village","Greenwich Village"],["Crooked streets, brick houses, good bars.","Krumme Straßen, Backsteinhäuser, gute Bars."]],
+        ["les",["Lower East Side","Lower East Side"],["Fire escapes and a lot of immigrant history.","Feuerleitern und viel Einwanderungsgeschichte."]],
+        ["chinatown",["Chinatown","Chinatown"],["Mott Street after dark, and very hungry.","Mott Street am Abend, mit großem Hunger."]]
+      ]},
+    { id:"hudson", color:"--orange", img:"bear", alt:["Bear Mountain State Park seen from Anthony's Nose","Bear Mountain State Park vom Anthony's Nose aus gesehen"],
+      name:["Hudson Valley","Hudson Valley"], when:["September 10–12 or 13, 2–3 nights","10.–12. oder 13. September, 2–3 Nächte"],
+      lead:["About an hour north of Manhattan the skyscrapers stop and the cliffs begin. We stay in Rockland County, and on Saturday we party.",
+            "Etwa eine Stunde nördlich von Manhattan enden die Wolkenkratzer und die Felsen beginnen. Wir wohnen in Rockland County, und am Samstag wird gefeiert."],
+      plan:[
+        [["Friday","Freitag"],["A short hike","Eine kleine Wanderung"],["Hook Mountain is a good candidate: a proper Hudson view without a whole day of climbing.","Hook Mountain bietet sich an: ein echter Hudson-Blick, ohne den ganzen Tag zu klettern."]],
+        [["Saturday","Samstag"],["Wedding party in Tenafly","Hochzeitsfeier in Tenafly"],["A celebration at a friend's gigantic American house. Bring something nice to wear.","Wir feiern im riesigen amerikanischen Haus eines Freundes. Bringt etwas Schickes mit."]],
+        [["Sunday, optional","Sonntag, optional"],["Harriman and Bear Mountain","Harriman und Bear Mountain"],["A bonus night here for lakes, forest and the big view. Or we go straight to the Finger Lakes.","Eine Extranacht für Seen, Wald und die große Aussicht. Oder wir fahren direkt zu den Finger Lakes."]]
+      ],
+      cards:[
+        ["bearbridge",["Bear Mountain Bridge","Bear Mountain Bridge"],["The Appalachian Trail crosses the Hudson here.","Hier überquert der Appalachian Trail den Hudson."]],
+        ["hook",["Hook Mountain","Hook Mountain"],["The wide Hudson, all the way down.","Der breite Hudson, so weit das Auge reicht."]],
+        ["harriman",["Harriman State Park","Harriman State Park"],["Dozens of lakes and forest trails. The full color comes in October.","Dutzende Seen und Waldwege. Die volle Farbenpracht kommt im Oktober."]]
+      ]},
+    { id:"lakes", color:"--green", img:"vineyard", alt:["Sunrise over a vineyard in the Finger Lakes","Sonnenaufgang über einem Weinberg in den Finger Lakes"],
+      name:["Finger Lakes","Finger Lakes"], when:["September 12 or 13–16, 3–4 nights","12. oder 13.–16. September, 3–4 Nächte"],
+      lead:["Long, deep lakes with vines on the slopes, and Ithaca, a small university town full of waterfalls. It's about a four-hour drive, and the wine is waiting.",
+            "Lange, tiefe Seen mit Reben an den Hängen, und dazu Ithaca, eine kleine Unistadt voller Wasserfälle. Die Fahrt dauert etwa vier Stunden, und der Wein wartet schon."],
+      plan:[
+        [["A gorge day","Ein Schluchtentag"],["Ithaca on foot","Ithaca zu Fuß"],["Taughannock and Buttermilk Falls, then a wander around Cornell above Cayuga Lake.","Taughannock und Buttermilk Falls, danach ein Spaziergang über den Cornell-Campus hoch über dem Cayuga Lake."]],
+        [["A wine day","Ein Weintag"],["Seneca and Keuka Lake","Seneca und Keuka Lake"],["Two or three tastings and a long lunch. We'll sort out who drives.","Zwei bis drei Verkostungen und ein langes Mittagessen. Wer fährt, klären wir noch."]],
+        [["A slow day","Ein gemütlicher Tag"],["Watkins Glen and farms","Watkins Glen und Höfe"],["The famous gorge early, before the crowds. Farm stands and cheese after.","Früh in die berühmte Schlucht, bevor es voll wird. Danach Hofläden und Käse."]]
+      ],
+      cards:[
+        ["watkins",["Watkins Glen","Watkins Glen"],["A stone path along, over and behind the waterfalls. Lots of steps, all worth it.","Ein Steinweg an den Wasserfällen entlang, darüber und dahinter. Viele Stufen, jede lohnt sich."]],
+        ["taughannock",["Taughannock Falls","Taughannock Falls"],["65 meters, taller than Niagara, and an easy walk in.","65 Meter, höher als die Niagarafälle, und leicht zu erreichen."]],
+        ["riesling",["Riesling tasting","Riesling-Verkostung"],["Hermann J. Wiemer's founder came from the Mosel. Dr. Konstantin Frank on Keuka Lake is the other classic.","Der Gründer von Hermann J. Wiemer kam von der Mosel. Der andere Klassiker ist Dr. Konstantin Frank am Keuka Lake."]],
+        ["buttermilk",["Buttermilk Falls","Buttermilk Falls"],["Layered rock and forest, right at the edge of Ithaca.","Geschichteter Fels und Wald, direkt am Rand von Ithaca."]],
+        ["cornell",["Cornell University","Cornell University"],["A campus on a hill, with gorges running through it.","Ein Campus auf dem Hügel, durchzogen von Schluchten."]]
+      ],
+      more:[["market",["Ithaca Farmers Market","Bauernmarkt in Ithaca"],["Right on the water, but only on weekends.","Direkt am Wasser, aber nur am Wochenende."]],
+            ["watkinsbridge",["Gorge trails","Schluchtenwege"],["Old stone bridges, moss and cool air.","Alte Steinbrücken, Moos und kühle Luft."]]],
+      note:["The Ithaca Farmers Market usually runs Saturday and Sunday. To catch it, we'd skip the Hudson bonus night and leave early on Sunday the 12th.",
+            "Der Bauernmarkt in Ithaca ist normalerweise samstags und sonntags. Wenn wir hinwollen, lassen wir die Extranacht am Hudson weg und fahren am Sonntag, dem 12., früh los."]},
+    { id:"catskills", color:"--purple", img:"catskills", alt:["The Catskill Mountains seen from across the Hudson","Die Catskill Mountains, von der anderen Seite des Hudson gesehen"],
+      name:["Catskills","Catskills"], when:["September 16–19, 3 nights (or 4)","16.–19. September, 3 Nächte (oder 4)"],
+      lead:["Round green mountains, clear streams, excellent dinners. A soft landing before the flight home.",
+            "Runde grüne Berge, klare Bäche, hervorragende Abendessen. Ein sanfter Ausklang vor dem Rückflug."],
+      plan:[
+        [["A mountain day","Ein Bergtag"],["Kaaterskill or Overlook","Kaaterskill oder Overlook"],["A two-tier waterfall, or a fire tower with a view for days.","Ein zweistufiger Wasserfall oder ein Feuerwachturm mit endloser Aussicht."]],
+        [["A mushroom day","Ein Pilztag"],["Into the woods with a guide","Mit Guide in den Wald"],["September is mushroom season. Catskill Fungi leads walks here, and we'll ask about dates.","Im September ist Pilzsaison. Catskill Fungi bietet hier Führungen an, wir fragen nach Terminen."]],
+        [["Sunday","Sonntag"],["One last breakfast","Ein letztes Frühstück"],["Pancakes, then about three hours to the airport. Then you miss us immediately.","Pancakes, dann etwa drei Stunden zum Flughafen. Und dann vermisst ihr uns sofort."]]
+      ],
+      cards:[
+        ["wittenberg",["Wittenberg Mountain","Wittenberg Mountain"],["Yes, really. A tough hike with a view over the Ashokan Reservoir.","Ja, wirklich. Eine anspruchsvolle Tour mit Blick auf den Ashokan-Stausee."]],
+        ["kaaterskill",["Kaaterskill Falls","Kaaterskill Falls"],["Painters have been coming here for 200 years.","Seit 200 Jahren kommen Maler hierher."]],
+        ["overlook",["Overlook Mountain","Overlook Mountain"],["A hotel ruin, then a fire tower.","Erst eine Hotelruine, dann ein Feuerwachturm."]],
+        ["chanterelle",["Mushroom walk","Pilzwanderung"],["Which ones do you recognize? This one is easy.","Welche erkennt ihr? Der hier ist leicht."]],
+        ["hen",["Hen of the woods","Klapperschwamm"],["Found at the foot of old oaks in autumn.","Wächst im Herbst am Fuß alter Eichen."]],
+        ["chicken",["Chicken of the woods","Schwefelporling"],["Bright orange, and hard to miss.","Leuchtend orange und kaum zu übersehen."]],
+        ["woodstock",["Woodstock","Woodstock"],["Galleries, record shops and old hippies.","Galerien, Plattenläden und alte Hippies."]],
+        ["creek",["Esopus Creek","Esopus Creek"],["The tubing river in Phoenicia. For the brave.","Der Tubing-Fluss in Phoenicia. Für Mutige."]]
+      ]}
+  ],
+  eatTitle:["What we're going to eat","Was wir alles essen werden"],
+  eat:["The most important part of the plan. Hearts count double here.","Der wichtigste Teil des Plans. Herzen zählen hier doppelt."],
+  food:[
+    ["pastrami",["Pastrami at Katz's","Pastrami bei Katz's"],["Hand-cut, on rye, bigger than your head. Share one.","Von Hand geschnitten, auf Roggenbrot, größer als euer Kopf. Lieber teilen."]],
+    ["lox",["Bagels and lox","Bagels mit Lachs"],["Russ & Daughters, for the full Jewish breakfast.","Russ & Daughters, für das volle jüdische Frühstück."]],
+    ["pizza",["A slice at Joe's","Ein Stück Pizza bei Joe's"],["Fold it. No knife and fork.","Falten. Kein Messer, keine Gabel."]],
+    ["dumplings",["Soup dumplings","Suppen-Dumplings"],["Chinatown. Careful, they're hot inside.","Chinatown. Vorsicht, innen heiß."]],
+    ["knish",["Knishes at Yonah Schimmel","Knishes bei Yonah Schimmel"],["Potato in pastry, on Houston Street since 1910.","Kartoffel im Teig, seit 1910 in der Houston Street."]],
+    ["katz",["The Katz's neon sign","Die Leuchtreklame von Katz's"],["Yes, the one from When Harry Met Sally.","Ja, das aus Harry und Sally."]],
+    ["donuts",["Apple cider donuts","Apple-Cider-Donuts"],["From a farm stand upstate, ideally still warm.","Vom Hofladen auf dem Land, am besten noch warm."]]
+  ],
+  foodNote:["In the Catskills, the Phoenicia Diner for breakfast and Peekamoose for the big dinner are at the top of our list.",
+            "In den Catskills stehen das Phoenicia Diner zum Frühstück und Peekamoose für das große Abendessen ganz oben auf unserer Liste."],
+  wishTitle:["Your wish list","Eure Wunschliste"],
+  wishEmpty:["Nothing here yet. Scroll back up and tap a few hearts.","Noch nichts dabei. Scrollt nach oben und verteilt ein paar Herzen."],
+  wishHave:["Send this to us and we'll build the days around it.","Schickt uns die Liste, dann bauen wir die Tage drumherum."],
+  send:["Send my list","Meine Liste schicken"], copied:["Copied. Now paste it into a message to us.","Kopiert. Jetzt in eine Nachricht an uns einfügen."],
+  copyFail:["Couldn't copy. A screenshot works too.","Kopieren hat nicht geklappt. Ein Screenshot geht auch."],
+  wishMsg:["My New York wish list:","Meine New-York-Wunschliste:"],
+  knowTitle:["Before you pack","Vor dem Packen"],
+  know:[
+    [["ESTA","ESTA"],["German passport holders normally need one before flying. Apply only on the official site, <a href='https://esta.cbp.dhs.gov'>esta.cbp.dhs.gov</a>, because lookalike sites charge extra.","Mit deutschem Pass braucht man vor dem Flug normalerweise ein ESTA. Bitte nur auf der offiziellen Seite beantragen, <a href='https://esta.cbp.dhs.gov'>esta.cbp.dhs.gov</a>, denn ähnlich aussehende Seiten kosten extra."]],
+    [["Weather","Wetter"],["Often warm in the city, around 25°C. Mountain evenings can be cool, so bring a sweater and a rain jacket.","In der Stadt oft warm, um die 25 °C. Abends in den Bergen kann es kühl werden, also Pullover und Regenjacke mitnehmen."]],
+    [["Shoes","Schuhe"],["Comfortable ones for the city, proper hiking shoes for the gorges, and a nice pair for the party.","Bequeme für die Stadt, richtige Wanderschuhe für die Schluchten und ein schönes Paar für die Feier."]],
+    [["Plugs","Stecker"],["You'll need type A/B adapters. Phone chargers are fine on 120 volts, most hair dryers are not.","Ihr braucht Adapter für Typ A/B. Ladegeräte vertragen 120 Volt, die meisten Föhne nicht."]]
+  ],
+  bye:["See you soon! Love, Celia & Tal","Bis bald! Eure Celia & Tal"],
+  credits:["Photo credits","Bildnachweise"], creditNote:["Photos are resized, and some are cropped on screen.","Fotos verkleinert und teils im Ausschnitt gezeigt."],
+  other:["Deutsch","English"], heart:["Add to wish list: ","Auf die Wunschliste: "],
+  nav:["Eat","Essen"]
+};
