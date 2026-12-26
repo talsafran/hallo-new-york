@@ -40,7 +40,8 @@ function render() {
   $("title").textContent = t(T.title);
   $("sub").textContent = t(T.sub) + " " + countdown();
   $("riders").innerHTML = T.riders.map(([l, n, c]) => `<span><i class="b" style="--c:var(${c});font-style:normal">${l}</i>${t(n)}</span>`).join("");
-  $("nav").innerHTML = T.stops.map(s => `<a href="#${s.id}">${t(s.name)}</a>`).join("") + `<a href="#eat">${t(T.nav)}</a><button id="lang" lang="${["de", "en"][lang]}">${t(T.other)}</button>`;
+  $("nav").innerHTML = T.stops.map(s => `<a href="#${s.id}">${t(s.name)}</a>`).join("") + `<a href="#eat">${t(T.nav)}</a>`;
+  $("lang").innerHTML = ["<span>🇩🇪</span> DE", "<span>🇺🇸</span> EN"][lang]; $("lang").lang = ["de", "en"][lang]; $("lang").setAttribute("aria-label", t(T.other));
   $("main").innerHTML = `<section class="intro wrap"><h2>${t(T.introTitle)}</h2><p>${t(T.intro)}</p>
     <ol class="map">${T.days.map(([s, d, x]) => `<li style="--c:var(${T.stops[s - 1].color})"><b>${t(d)}</b><a href="#${T.stops[s - 1].id}">${t(x)}</a></li>`).join("")}</ol></section>` +
     T.stops.map((s, i) => `<section id="${s.id}" style="--c:var(${s.color})">
@@ -50,12 +51,52 @@ function render() {
       <ol class="plan">${s.plan.map(([d, h, x]) => `<li><span>${t(d)}</span><b>${t(h)}</b><p>${t(x)}</p></li>`).join("")}</ol></div>${s.feature ? feature(s.feature) : ""}<div class="chapter wrap after">
       ${cards([...s.cards, ...(s.more || [])], true)}${s.note ? `<p class="note">${t(s.note)}</p>` : ""}${s.extra ? `<div class="extra"><h3>${t(s.extra.title)}</h3><p class="lead">${t(s.extra.lead)}</p>${bills(s.extra)}<p class="note">${t(s.extra.note)}</p></div>` : ""}</div></section>`).join("") +
     `<section class="eat" id="eat"><div class="wrap"><h2>${t(T.eatTitle)}</h2><p class="lead">${t(T.eat)}</p>${cards(T.food, true)}<p class="lead" style="margin-top:36px">${t(T.foodNote)}</p></div></section>
+    <section class="route wrap" id="route"><h2>${t(T.mapTitle)}</h2><p class="lead">${t(T.mapLead)}</p><div class="routes"><div id="mapbox"></div><div><ol>${T.route.map((r, i) => `<li style="--c:var(${T.stops[i].color})"><h3><span class="b">${i + 1}</span><a href="#${T.stops[i].id}">${t(T.stops[i].name)}</a></h3><p>${t(r.town)}<br>${t(T.stops[i].when)}</p>${r.side ? `<p class="side">${t(r.side)}</p>` : ""}<p class="drive">🚗&nbsp; <b>${t(r.time)}</b>, ${t(r.far)}</p></li>`).join("")}<li class="end"><h3><span class="b">✈</span>${t(T.mapEnd)}</h3></li></ol><a class="gmaps" href="https://www.google.com/maps/dir/?api=1&origin=Manhattan,NY&destination=Manhattan,NY&waypoints=Nyack,NY%7CIthaca,NY%7CPhoenicia,NY&travelmode=driving" target="_blank" rel="noopener">${t(T.mapOpen)}</a></div></div></section>
     <section class="wish" id="wish"><div class="wrap"><h2>${t(T.wishTitle)}</h2><p class="lead" id="wishtext"></p><ul id="wishlist"></ul><button id="send">${t(T.send)}</button><p id="status" role="status" style="margin-top:12px"></p></div></section>
     <section class="know wrap"><h2>${t(T.knowTitle)}</h2><dl>${T.know.map(([a, b]) => `<div><dt>${t(a)}</dt><dd>${t(b)}</dd></div>`).join("")}</dl></section>`;
   $("foot").innerHTML = `<div class="wrap"><div class="us"><div><h2>${t(T.usTitle)}</h2><p class="hint">${t(T.usHint)}</p><p class="bye">${t(T.bye)}</p></div>
     <div class="stack"><ul class="pile" id="pile">${T.us.map(([id, name], i) => `<li style="--r:${[-3, 4, -6, 2, 6, -2, 5][i % 7]}deg"><img data-src="img/${id}.jpg" alt="${esc(t(name))}" draggable="false"><p>${t(name)}</p></li>`).join("")}</ul>
     <div class="ctl"><button data-pile="-1" aria-label="${t(T.prev)}">${$("prev").innerHTML}</button><span id="count" role="status"></span><button data-pile="1" aria-label="${t(T.next)}">${$("next").innerHTML}</button><button class="enlarge" id="enlarge">${t(T.enlarge)}</button></div></div></div><p class="bye small">${t(T.bye)}</p><details><summary>${t(T.credits)}</summary><p>${t(T.creditNote)}</p><ul>${CREDITS.map(([, n, a, l, u, p]) => `<li><a href="${esc(p)}">${esc(n)}</a>, ${esc(a)}, ${u ? `<a href="${esc(u)}">${esc(l)}</a>` : esc(l)}</li>`).join("")}</ul></details></div>`;
-  wish(); layPile();
+  wish(); layPile(); watchMap();
+}
+
+// Route map: Leaflet and the OpenStreetMap tiles load only when the map comes near
+let map, mapSeen, leaflet;
+const loadLeaflet = () => leaflet ??= new Promise((ok, no) => {
+  const base = "https://unpkg.com/leaflet@1.9.4/dist/leaflet";
+  const css = Object.assign(document.createElement("link"), { rel: "stylesheet", href: base + ".css", integrity: "sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=", crossOrigin: "" });
+  const js = Object.assign(document.createElement("script"), { src: base + ".js", integrity: "sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=", crossOrigin: "" });
+  let n = 0; css.onload = js.onload = () => ++n === 2 && ok(); css.onerror = js.onerror = no;
+  document.head.append(css, js);
+});
+function watchMap() {
+  if (map) { map.remove(); map = null; }
+  mapSeen?.disconnect();
+  mapSeen = new IntersectionObserver(async ([e]) => {
+    if (!e.isIntersecting) return;
+    mapSeen.disconnect();
+    const box = $("mapbox");
+    try { await loadLeaflet(); } catch { $("mapbox").innerHTML = `<p>${t(T.mapFail)}</p>`; return; }
+    if (box === $("mapbox") && !map) drawMap(box);
+  }, { rootMargin: "600px" });
+  mapSeen.observe($("mapbox"));
+}
+function drawMap(box) {
+  // One finger scrolls the page on phones; two fingers zoom the map
+  map = L.map(box, { scrollWheelZoom: false, dragging: !matchMedia("(pointer:coarse)").matches, zoomControl: false, zoomSnap: .25 });
+  L.control.zoom({ position: "bottomleft", zoomInTitle: t(T.mapZoom[0]), zoomOutTitle: t(T.mapZoom[1]) }).addTo(map);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 17, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
+  const color = i => getComputedStyle(document.documentElement).getPropertyValue(T.stops[i].color).trim();
+  L.polyline(ROUTE["rock-ten"], { color: color(1), weight: 4, dashArray: "2 8" }).addTo(map);
+  T.route.forEach((r, i) => {
+    L.polyline(ROUTE[r.leg], { color: "#fff", weight: 9 }).addTo(map);
+    L.polyline(ROUTE[r.leg], { color: color(i), weight: 5 }).addTo(map).bindTooltip(`${t(r.time)}, ${t(r.far)}`, { sticky: true });
+  });
+  T.route.forEach((r, i) => L.marker(r.at, { alt: t(T.stops[i].name), icon: L.divIcon({ className: "pin", iconSize: [36, 36], html: `<span class="b" style="--c:var(${T.stops[i].color})">${i + 1}</span>` }) }).addTo(map)
+    .bindTooltip(t(T.stops[i].name), { permanent: true, direction: ["left", "left", "top", "top"][i], offset: [[-18, 6], [-18, -6], [0, -18], [0, -18]][i], className: "pinname" })
+    .bindPopup(`<b>${t(T.stops[i].name)}</b><br>${t(T.stops[i].when)}`));
+  L.circleMarker(T.tenafly.at, { radius: 6, color: "#fff", weight: 2, fillColor: color(1), fillOpacity: 1 }).addTo(map).bindPopup(t(T.tenafly.name));
+  map.fitBounds(L.latLngBounds(T.route.map(r => r.at)), { padding: [46, 46] });
 }
 
 // Picture pile: the top photo flies off and goes to the bottom
@@ -123,8 +164,12 @@ document.addEventListener("click", async e => {
     const id = h.dataset.id, on = !loved.has(id);
     on ? loved.add(id) : loved.delete(id);
     h.setAttribute("aria-pressed", on); store.set("loved", JSON.stringify([...loved])); wish();
-  } else if (e.target.id === "lang") {
-    lang = 1 - lang; store.set("lang", lang); render(); $("lang").focus();
+  } else if (e.target.closest("#lang")) {
+    // Stay at the same spot while the text changes length
+    const s = [...document.querySelectorAll("header,main>section,footer")].findIndex(x => x.getBoundingClientRect().bottom > 80);
+    const at = () => document.querySelectorAll("header,main>section,footer")[s].getBoundingClientRect(), a = at(), part = (80 - a.top) / a.height;
+    lang = 1 - lang; store.set("lang", lang); render();
+    const b = at(); scrollBy({ top: b.top + part * b.height - 80, behavior: "instant" });
   } else if (e.target.id === "send") {
     const text = t(T.wishMsg) + "\n" + all.filter(c => loved.has(c[0])).map(c => "❤️ " + t(c[1])).join("\n");
     try {

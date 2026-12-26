@@ -1,13 +1,13 @@
 // Everything you might want to edit lives here. Text is always [English, German].
 const TRIP = {
   start: [2027, 9, 7],
-  end: [2027, 9, 19],
+  end: [2027, 9, 20],
   title: ["The Daudes in New York", "Die Daudes in New York"],
-  sub: ["September 7–19, 2027. One big city, a lot of waterfalls, even more Riesling.",
-        "7.–19. September 2027. Eine große Stadt, viele Wasserfälle und noch mehr Riesling."],
+  sub: ["September 7–20, 2027. One big city, a lot of waterfalls, even more Riesling.",
+        "7.–20. September 2027. Eine große Stadt, viele Wasserfälle und noch mehr Riesling."],
   // letter, name, color (couples share one)
   riders: [["C","Celia","--red"],["T","Tal","--red"],["W","Wilhelm","--orange"],["A","Angelika","--orange"],["V","Valerie","--green"],["A","Alicia","--purple"],["B",["Ben (maybe!)","Ben (vielleicht!)"],"--purple"]],
-  introTitle: ["Twelve nights, four stops", "Zwölf Nächte, vier Stationen"],
+  introTitle: ["Thirteen nights, four stops", "Dreizehn Nächte, vier Stationen"],
   intro: ["This is the rough plan, and everything can still change. Tap the heart on anything you'd love to do, then send us your list from the bottom of the page.",
           "Das ist der grobe Plan, alles kann sich noch ändern. Tippt auf das Herz bei allem, worauf ihr Lust habt, und schickt uns unten auf der Seite eure Liste."],
   days: [
@@ -15,15 +15,16 @@ const TRIP = {
     [1,["Wed 8","Mi 8."],["City","Stadt"]],
     [1,["Thu 9","Do 9."],["City","Stadt"]],
     [2,["Fri 10","Fr 10."],["Up the Hudson, short hike","Den Hudson hinauf, kleine Wanderung"]],
-    [2,["Sat 11","Sa 11."],["Wedding party","Hochzeitsfeier"]],
+    [2,["Sat 11","Sa 11."],["Wedding party","Hochzeits&shy;feier"]],
     [2,["Sun 12","So 12."],["Bear Mountain (optional)","Bear Mountain (optional)"]],
     [3,["Mon 13","Mo 13."],["To the Finger Lakes","Zu den Finger Lakes"]],
     [3,["Tue 14","Di 14."],["Gorges","Schluchten"]],
     [3,["Wed 15","Mi 15."],["Wineries","Weingüter"]],
     [4,["Thu 16","Do 16."],["To the Catskills","In die Catskills"]],
     [4,["Fri 17","Fr 17."],["Hike","Wandern"]],
-    [4,["Sat 18","Sa 18."],["Mushrooms, last dinner","Pilze, letztes Abendessen"]],
-    [4,["Sun 19","So 19."],["Fly home","Rückflug"]]
+    [4,["Sat 18","Sa 18."],["Mushrooms","Pilze"]],
+    [4,["Sun 19","So 19."],["Farms, last dinner","Höfe, letztes Abend&shy;essen"]],
+    [4,["Mon 20","Mo 20."],["Fly home","Rückflug"]]
   ],
   stops: [
     { id:"city", color:"--red", img:"skyline", alt:["Lower Manhattan at dusk, seen across the East River","Lower Manhattan in der Abenddämmerung, vom anderen Ufer des East River"],
@@ -101,13 +102,13 @@ const TRIP = {
       note:["The Ithaca Farmers Market usually runs Saturday and Sunday. To catch it, we'd skip the Hudson bonus night and leave early on Sunday the 12th.",
             "Der Bauernmarkt in Ithaca ist normalerweise samstags und sonntags. Wenn wir hinwollen, lassen wir die Extranacht am Hudson weg und fahren am Sonntag, dem 12., früh los."]},
     { id:"catskills", color:"--purple", img:"woodstockview", alt:["Overlook Mountain seen from Woodstock in early fall","Overlook Mountain, von Woodstock aus gesehen, im Frühherbst"],
-      name:["Catskills","Catskills"], when:["September 16–19, 3 nights (or 4)","16.–19. September, 3 Nächte (oder 4)"],
+      name:["Catskills","Catskills"], when:["September 16–20, 4 nights","16.–20. September, 4 Nächte"],
       lead:["Round green mountains, clear streams, excellent dinners. A soft landing before the flight home.",
             "Runde grüne Berge, klare Bäche, hervorragende Abendessen. Ein sanfter Ausklang vor dem Rückflug."],
       plan:[
         [["A mountain day","Ein Bergtag"],["Kaaterskill or Overlook","Kaaterskill oder Overlook"],["A two-tier waterfall, or a fire tower with a view for days.","Ein zweistufiger Wasserfall oder ein Feuerwachturm mit endloser Aussicht."]],
         [["A mushroom day","Ein Pilztag"],["Into the woods with a guide","Mit Guide in den Wald"],["September is mushroom season. Catskill Fungi leads walks here, and we'll ask about dates.","Im September ist Pilzsaison. Catskill Fungi bietet hier Führungen an, wir fragen nach Terminen."]],
-        [["Sunday","Sonntag"],["One last breakfast","Ein letztes Frühstück"],["Pancakes, then about three hours to the airport. Then you miss us immediately.","Pancakes, dann etwa drei Stunden zum Flughafen. Und dann vermisst ihr uns sofort."]]
+        [["Monday","Montag"],["One last breakfast","Ein letztes Frühstück"],["Pancakes, then about three hours to the airport. Then you miss us immediately.","Pancakes, dann etwa drei Stunden zum Flughafen. Und dann vermisst ihr uns sofort."]]
       ],
       cards:[
         ["wittenberg",["Wittenberg Mountain","Wittenberg Mountain"],["Yes, really. A tough hike with a view over the Ashokan Reservoir.","Ja, wirklich. Eine anspruchsvolle Tour mit Blick auf den Ashokan-Stausee."]],
@@ -140,6 +141,23 @@ const TRIP = {
   send:["Send my list","Meine Liste schicken"], copied:["Copied. Now paste it into a message to us.","Kopiert. Jetzt in eine Nachricht an uns einfügen."],
   copyFail:["Couldn't copy. A screenshot works too.","Kopieren hat nicht geklappt. Ein Screenshot geht auch."],
   wishMsg:["My New York wish list:","Meine New-York-Wunschliste:"],
+  // The map. Times are rough, without traffic.
+  mapTitle:["The whole route","Die ganze Route"],
+  mapLead:["One big loop, all by car once we leave the city. Times are approximate, without traffic or snack stops.",
+           "Eine große Runde, ab New York alles mit dem Auto. Die Zeiten sind ungefähre Werte, ohne Stau und Snackpausen."],
+  mapOpen:["Open in Google Maps","In Google Maps öffnen"],
+  mapFail:["The map couldn't load. The list has all the stops.","Die Karte konnte nicht geladen werden. In der Liste stehen alle Stationen."],
+  mapZoom:[["Zoom in","Vergrößern"],["Zoom out","Verkleinern"]],
+  // position, town, then the drive to the next stop: route name, time, distance
+  route:[
+    { at:[40.7308,-73.9973], town:["Manhattan","Manhattan"], leg:"nyc-rock", time:["about 1 hour","etwa 1 Stunde"], far:["28 miles","45 km"] },
+    { at:[41.0907,-73.9179], town:["Rockland County","Rockland County"], leg:"rock-ith", time:["about 4 to 4½ hours","etwa 4 bis 4½ Stunden"], far:["210 miles","335 km"],
+      side:["Side trip: the wedding party in Tenafly, about 25 minutes away","Abstecher: die Hochzeitsfeier in Tenafly, etwa 25 Minuten entfernt"] },
+    { at:[42.4396,-76.4966], town:["around Ithaca","rund um Ithaca"], leg:"ith-cat", time:["about 3 to 3½ hours","etwa 3 bis 3½ Stunden"], far:["140 miles","220 km"] },
+    { at:[42.0840,-74.3130], town:["around Phoenicia","rund um Phoenicia"], leg:"cat-nyc", time:["about 3 hours to the airport","etwa 3 Stunden zum Flughafen"], far:["120 miles","195 km"] }
+  ],
+  mapEnd:["Fly home, September 20","Rückflug, 20. September"],
+  tenafly:{ at:[40.9254,-73.9629], name:["Tenafly: wedding party","Tenafly: Hochzeitsfeier"] },
   knowTitle:["Before you pack","Vor dem Packen"],
   know:[
     [["ESTA","ESTA"],["German passport holders normally need one before flying. Apply only on the official site, <a href='https://esta.cbp.dhs.gov'>esta.cbp.dhs.gov</a>, because lookalike sites charge extra.","Mit deutschem Pass braucht man vor dem Flug normalerweise ein ESTA. Bitte nur auf der offiziellen Seite beantragen, <a href='https://esta.cbp.dhs.gov'>esta.cbp.dhs.gov</a>, denn ähnlich aussehende Seiten kosten extra."]],

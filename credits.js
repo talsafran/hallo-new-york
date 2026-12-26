@@ -321,11 +321,11 @@ const CREDITS=[
 ],
 [
 "bakery",
-"(A bagel also spelled beigel, is a bread product originating in the Jewish communities of ",
-"David Adam Kess",
-"CC BY-SA 4.0",
-"https://creativecommons.org/licenses/by-sa/4.0",
-"https://commons.wikimedia.org/wiki/File:(A_bagel_also_spelled_beigel,_is_a_bread_product_originating_in_the_Jewish_communities_of_Poland).jpg"
+"Rockland Bakery, New York",
+"birdsey_44",
+"CC BY-NC 2.0",
+"https://creativecommons.org/licenses/by-nc/2.0/",
+"https://www.flickr.com/photos/27145481@N00/308843831"
 ],
 [
 "woodstockview",

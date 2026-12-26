@@ -13,10 +13,12 @@ button,.top a{font:inherit;cursor:pointer}
 .hero{position:relative;min-height:min(92svh,860px);display:flex;flex-direction:column;justify-content:space-between;background:#111;color:#fff}
 .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 30%}
 .top{position:relative;display:flex;flex-wrap:wrap;gap:6px;padding:14px max(5vw,16px)}
-.top a,.top button{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;background:#111;color:#fff;border:0;text-decoration:none;font-weight:700;font-size:15px}
-.top a:hover,.top button:hover{background:#333}
-.top button{margin-left:auto;background:#fff;color:#111}
-.top button:hover{background:var(--yellow)}
+.top a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;background:#111;color:#fff;border:0;text-decoration:none;font-weight:700;font-size:15px}
+.top a:hover{background:#333}
+.top{padding-right:calc(max(5vw,16px) + 92px)}
+#lang{position:fixed;z-index:1000;top:14px;right:max(5vw,16px);display:flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border:0;border-radius:22px;background:#fff;color:#111;font-weight:700;font-size:16px;box-shadow:0 2px 12px #0006}
+#lang span{font-size:22px;line-height:1}
+#lang:hover{background:var(--yellow)}
 .sign{position:relative;background:#111;padding:22px max(5vw,16px) 30px}
 .sign::before,.station::before{content:"";position:absolute;left:0;right:0;top:9px;height:3px;background:#fff}
 h1{font-size:clamp(40px,8vw,92px);line-height:1;letter-spacing:-.035em;font-weight:700;padding-top:14px}
@@ -26,10 +28,10 @@ h1{font-size:clamp(40px,8vw,92px);line-height:1;letter-spacing:-.035em;font-weig
 .b{display:inline-grid;place-items:center;flex:none;width:1.7em;height:1.7em;border-radius:50%;background:var(--c);color:#fff;font-weight:700;line-height:1}
 
 .intro{padding-block:clamp(36px,6vw,72px)}
-.intro h2,.eat h2,.wish h2,.know h2{font-size:clamp(30px,4.4vw,52px);line-height:1.05;letter-spacing:-.025em}
+.intro h2,.route h2,.eat h2,.wish h2,.know h2{font-size:clamp(30px,4.4vw,52px);line-height:1.05;letter-spacing:-.025em}
 .intro>p,.lead{max-width:62ch;margin-top:14px;font-size:19px}
-.map{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));margin-top:36px}
-.map li{position:relative;padding:30px 6px 0 0;font-size:14px;line-height:1.3}
+.map{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));margin-top:36px}
+.map li{position:relative;padding:30px 6px 0 0;font-size:14px;line-height:1.3;overflow-wrap:break-word}
 .map li::before{content:"";position:absolute;top:6px;left:0;right:0;height:8px;background:var(--c)}
 .map li:last-child::before{right:auto;width:12px}
 .map li::after{content:"";position:absolute;top:0;left:0;width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid #111}
@@ -152,3 +154,24 @@ footer .bye.small{display:none}
 .bills .small{margin:26px 0 0;font-size:14px}
 @media(max-width:760px){.bills ul{grid-template-columns:repeat(2,minmax(0,1fr))}.bills p{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.bills .zoom{transition:none}}
+.route{padding-block:clamp(36px,6vw,76px)}
+.routes{display:grid;grid-template-columns:3fr 2fr;gap:clamp(24px,4vw,52px);margin-top:28px}
+#mapbox{min-height:560px;background:#e8e8e4;z-index:0;font:inherit}
+#mapbox>p{padding:24px}
+.routes li{position:relative;padding:0 0 22px 50px}
+.routes li::before{content:"";position:absolute;left:14px;top:20px;bottom:-14px;width:6px;background:var(--c)}
+.routes .end::before{display:none}
+.routes h3{font-size:21px;line-height:1.2;min-height:34px;display:flex;align-items:center}
+.routes h3 a{text-decoration:none}.routes h3 a:hover{text-decoration:underline}
+.routes .b{position:absolute;left:0;top:0;width:34px;height:34px;font-size:18px}
+.routes .end{--c:#111;padding-bottom:18px}
+.routes p{font-size:16px}.routes .side{margin-top:4px}
+.routes .drive{margin-top:12px;padding:8px 12px;background:#f1f1ee}
+.gmaps{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;background:#111;color:#fff;font-weight:700;text-decoration:none}
+.gmaps:hover{background:#333}
+.pin .b{width:36px;height:36px;font:700 18px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;border:3px solid #fff;box-shadow:0 1px 6px #0008}
+.leaflet-tooltip.pinname{font:700 14px/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif;color:#fff;background:#111;border:0;border-radius:0;padding:5px 8px}
+.leaflet-tooltip.pinname::before{display:none}
+#mapbox .leaflet-popup-content{font:15px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif}
+@media(max-width:860px){.routes{grid-template-columns:1fr}#mapbox{min-height:400px}}
+@media print{#lang{display:none}}
