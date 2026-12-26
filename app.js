@@ -15,6 +15,24 @@ const cards = (list, big) => `<ul class="cards${big ? " big" : ""}">${list.map(c
 
 const bills = x => `<div class="bills"><ul>${x.cards.map(([id, name, text]) => `<li><button class="zoom" data-zoom="${id}" aria-label="${esc(t(T.zoom) + t(name))}"><img src="img/${id}.jpg" alt="" loading="lazy"></button><h4>${t(name)}</h4><p>${t(text)}</p><button class="heart" data-id="${id}" aria-pressed="${loved.has(id)}" aria-label="${esc(t(T.heart) + t(name))}">${heart}</button></li>`).join("")}</ul><p class="small">${t(x.small)}</p></div>`;
 
+// Static maps. The edges [west, south, east, north] must match the two pictures.
+const STATE = [-80, 40.35, -71.7, 45.2], CLOSE = [-77.25, 40.5, -72.7, 42.9];
+const merc = lat => Math.asinh(Math.tan(lat * Math.PI / 180)) * 180 / Math.PI;
+const place = ([lat, lng], [w, s, e, n]) => [(lng - w) / (e - w) * 100, (merc(n) - merc(lat)) / (merc(n) - merc(s)) * 100];
+const spot = p => { const [x, y] = place(p, CLOSE); return `left:${x.toFixed(2)}%;top:${y.toFixed(2)}%`; };
+function maps() {
+  // Sizes in % of the figure width; the lines run from the box on the state map to the close-up
+  const ratio = ([w, s, e, n]) => (e - w) / (merc(n) - merc(s)), sw = 38, cw = 58, sh = sw / ratio(STATE), H = cw / ratio(CLOSE), off = (H - sh) / 2;
+  const [x, y0] = place([CLOSE[3], CLOSE[2]], STATE), y1 = place([CLOSE[1], CLOSE[2]], STATE)[1];
+  const line = (y, to) => `<path d="M${x / 100 * sw} ${off + y / 100 * sh}L${100 - cw} ${to}"/>`;
+  return `<figure class="maps"><svg viewBox="0 0 100 ${H}" aria-hidden="true">${line(y0, 0)}${line(y1, H)}</svg>
+    <div class="state"><img src="img/map-state.jpg" alt="${esc(t(T.mapAlt[0]))}" loading="lazy"><b>${t(T.mapState)}</b></div>
+    <div class="closeup"><img src="img/map-route.jpg" alt="${esc(t(T.mapAlt[1]))}" loading="lazy">
+    ${T.spots.map(([p, icon, name, side]) => `<span class="spot ${side}" style="${spot(p)}"><i>${icon}</i><em>${t(name)}</em></span>`).join("")}
+    ${T.route.map((r, i) => `<a class="spot stop ${["r", "r", "br", "tl"][i]}" href="#${T.stops[i].id}" style="${spot(r.at)};--c:var(${T.stops[i].color})"><i class="b">${i + 1}</i><em>${t(T.stops[i].name)}</em></a>`).join("")}</div>
+    <figcaption>${T.spots.map(([, icon, name]) => `<span>${icon} ${t(name)}</span>`).join("")}</figcaption></figure>`;
+}
+
 function countdown() {
   const n = new Date(), utc = (y, m, d) => Date.UTC(y, m - 1, d), now = Date.UTC(n.getFullYear(), n.getMonth(), n.getDate());
   const d = Math.round((utc(...T.start) - now) / 864e5);
@@ -51,52 +69,13 @@ function render() {
       <ol class="plan">${s.plan.map(([d, h, x]) => `<li><span>${t(d)}</span><b>${t(h)}</b><p>${t(x)}</p></li>`).join("")}</ol></div>${s.feature ? feature(s.feature) : ""}<div class="chapter wrap after">
       ${cards([...s.cards, ...(s.more || [])], true)}${s.note ? `<p class="note">${t(s.note)}</p>` : ""}${s.extra ? `<div class="extra"><h3>${t(s.extra.title)}</h3><p class="lead">${t(s.extra.lead)}</p>${bills(s.extra)}<p class="note">${t(s.extra.note)}</p></div>` : ""}</div></section>`).join("") +
     `<section class="eat" id="eat"><div class="wrap"><h2>${t(T.eatTitle)}</h2><p class="lead">${t(T.eat)}</p>${cards(T.food, true)}<p class="lead" style="margin-top:36px">${t(T.foodNote)}</p></div></section>
-    <section class="route wrap" id="route"><h2>${t(T.mapTitle)}</h2><p class="lead">${t(T.mapLead)}</p><div class="routes"><div id="mapbox"></div><div><ol>${T.route.map((r, i) => `<li style="--c:var(${T.stops[i].color})"><h3><span class="b">${i + 1}</span><a href="#${T.stops[i].id}">${t(T.stops[i].name)}</a></h3><p>${t(r.town)}<br>${t(T.stops[i].when)}</p>${r.side ? `<p class="side">${t(r.side)}</p>` : ""}<p class="drive">🚗&nbsp; <b>${t(r.time)}</b>, ${t(r.far)}</p></li>`).join("")}<li class="end"><h3><span class="b">✈</span>${t(T.mapEnd)}</h3></li></ol><a class="gmaps" href="https://www.google.com/maps/dir/?api=1&origin=Manhattan,NY&destination=Manhattan,NY&waypoints=Nyack,NY%7CIthaca,NY%7CPhoenicia,NY&travelmode=driving" target="_blank" rel="noopener">${t(T.mapOpen)}</a></div></div></section>
+    <section class="route wrap" id="route"><h2>${t(T.mapTitle)}</h2><p class="lead">${t(T.mapLead)}</p>${maps()}<ol class="stops">${T.route.map((r, i) => `<li style="--c:var(${T.stops[i].color})"><h3><span class="b">${i + 1}</span><a href="#${T.stops[i].id}">${t(T.stops[i].name)}</a></h3><p>${t(r.town)}<br>${t(T.stops[i].when)}</p>${r.side ? `<p>${t(r.side)}</p>` : ""}<p class="drive">🚗&nbsp; ${T.stops[i + 1] ? t(T.mapNext) + t(T.stops[i + 1].name) : t(T.mapHome)}<br><b>${t(r.time)}</b>, ${t(r.far)}</p></li>`).join("")}</ol><p class="home">✈️&nbsp; ${t(T.mapEnd)}</p></section>
     <section class="wish" id="wish"><div class="wrap"><h2>${t(T.wishTitle)}</h2><p class="lead" id="wishtext"></p><ul id="wishlist"></ul><button id="send">${t(T.send)}</button><p id="status" role="status" style="margin-top:12px"></p></div></section>
     <section class="know wrap"><h2>${t(T.knowTitle)}</h2><dl>${T.know.map(([a, b]) => `<div><dt>${t(a)}</dt><dd>${t(b)}</dd></div>`).join("")}</dl></section>`;
   $("foot").innerHTML = `<div class="wrap"><div class="us"><div><h2>${t(T.usTitle)}</h2><p class="hint">${t(T.usHint)}</p><p class="bye">${t(T.bye)}</p></div>
     <div class="stack"><ul class="pile" id="pile">${T.us.map(([id, name], i) => `<li style="--r:${[-3, 4, -6, 2, 6, -2, 5][i % 7]}deg"><img data-src="img/${id}.jpg" alt="${esc(t(name))}" draggable="false"><p>${t(name)}</p></li>`).join("")}</ul>
     <div class="ctl"><button data-pile="-1" aria-label="${t(T.prev)}">${$("prev").innerHTML}</button><span id="count" role="status"></span><button data-pile="1" aria-label="${t(T.next)}">${$("next").innerHTML}</button><button class="enlarge" id="enlarge">${t(T.enlarge)}</button></div></div></div><p class="bye small">${t(T.bye)}</p><details><summary>${t(T.credits)}</summary><p>${t(T.creditNote)}</p><ul>${CREDITS.map(([, n, a, l, u, p]) => `<li><a href="${esc(p)}">${esc(n)}</a>, ${esc(a)}, ${u ? `<a href="${esc(u)}">${esc(l)}</a>` : esc(l)}</li>`).join("")}</ul></details></div>`;
-  wish(); layPile(); watchMap();
-}
-
-// Route map: Leaflet and the OpenStreetMap tiles load only when the map comes near
-let map, mapSeen, leaflet;
-const loadLeaflet = () => leaflet ??= new Promise((ok, no) => {
-  const base = "https://unpkg.com/leaflet@1.9.4/dist/leaflet";
-  const css = Object.assign(document.createElement("link"), { rel: "stylesheet", href: base + ".css", integrity: "sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=", crossOrigin: "" });
-  const js = Object.assign(document.createElement("script"), { src: base + ".js", integrity: "sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=", crossOrigin: "" });
-  let n = 0; css.onload = js.onload = () => ++n === 2 && ok(); css.onerror = js.onerror = no;
-  document.head.append(css, js);
-});
-function watchMap() {
-  if (map) { map.remove(); map = null; }
-  mapSeen?.disconnect();
-  mapSeen = new IntersectionObserver(async ([e]) => {
-    if (!e.isIntersecting) return;
-    mapSeen.disconnect();
-    const box = $("mapbox");
-    try { await loadLeaflet(); } catch { $("mapbox").innerHTML = `<p>${t(T.mapFail)}</p>`; return; }
-    if (box === $("mapbox") && !map) drawMap(box);
-  }, { rootMargin: "600px" });
-  mapSeen.observe($("mapbox"));
-}
-function drawMap(box) {
-  // One finger scrolls the page on phones; two fingers zoom the map
-  map = L.map(box, { scrollWheelZoom: false, dragging: !matchMedia("(pointer:coarse)").matches, zoomControl: false, zoomSnap: .25 });
-  L.control.zoom({ position: "bottomleft", zoomInTitle: t(T.mapZoom[0]), zoomOutTitle: t(T.mapZoom[1]) }).addTo(map);
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 17, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
-  const color = i => getComputedStyle(document.documentElement).getPropertyValue(T.stops[i].color).trim();
-  L.polyline(ROUTE["rock-ten"], { color: color(1), weight: 4, dashArray: "2 8" }).addTo(map);
-  T.route.forEach((r, i) => {
-    L.polyline(ROUTE[r.leg], { color: "#fff", weight: 9 }).addTo(map);
-    L.polyline(ROUTE[r.leg], { color: color(i), weight: 5 }).addTo(map).bindTooltip(`${t(r.time)}, ${t(r.far)}`, { sticky: true });
-  });
-  T.route.forEach((r, i) => L.marker(r.at, { alt: t(T.stops[i].name), icon: L.divIcon({ className: "pin", iconSize: [36, 36], html: `<span class="b" style="--c:var(${T.stops[i].color})">${i + 1}</span>` }) }).addTo(map)
-    .bindTooltip(t(T.stops[i].name), { permanent: true, direction: ["left", "left", "top", "top"][i], offset: [[-18, 6], [-18, -6], [0, -18], [0, -18]][i], className: "pinname" })
-    .bindPopup(`<b>${t(T.stops[i].name)}</b><br>${t(T.stops[i].when)}`));
-  L.circleMarker(T.tenafly.at, { radius: 6, color: "#fff", weight: 2, fillColor: color(1), fillOpacity: 1 }).addTo(map).bindPopup(t(T.tenafly.name));
-  map.fitBounds(L.latLngBounds(T.route.map(r => r.at)), { padding: [46, 46] });
+  wish(); layPile();
 }
 
 // Picture pile: the top photo flies off and goes to the bottom

@@ -155,23 +155,38 @@ footer .bye.small{display:none}
 @media(max-width:760px){.bills ul{grid-template-columns:repeat(2,minmax(0,1fr))}.bills p{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.bills .zoom{transition:none}}
 .route{padding-block:clamp(36px,6vw,76px)}
-.routes{display:grid;grid-template-columns:3fr 2fr;gap:clamp(24px,4vw,52px);margin-top:28px}
-#mapbox{min-height:560px;background:#e8e8e4;z-index:0;font:inherit}
-#mapbox>p{padding:24px}
-.routes li{position:relative;padding:0 0 22px 50px}
-.routes li::before{content:"";position:absolute;left:14px;top:20px;bottom:-14px;width:6px;background:var(--c)}
-.routes .end::before{display:none}
-.routes h3{font-size:21px;line-height:1.2;min-height:34px;display:flex;align-items:center}
-.routes h3 a{text-decoration:none}.routes h3 a:hover{text-decoration:underline}
-.routes .b{position:absolute;left:0;top:0;width:34px;height:34px;font-size:18px}
-.routes .end{--c:#111;padding-bottom:18px}
-.routes p{font-size:16px}.routes .side{margin-top:4px}
-.routes .drive{margin-top:12px;padding:8px 12px;background:#f1f1ee}
-.gmaps{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;background:#111;color:#fff;font-weight:700;text-decoration:none}
-.gmaps:hover{background:#333}
-.pin .b{width:36px;height:36px;font:700 18px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;border:3px solid #fff;box-shadow:0 1px 6px #0008}
-.leaflet-tooltip.pinname{font:700 14px/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif;color:#fff;background:#111;border:0;border-radius:0;padding:5px 8px}
-.leaflet-tooltip.pinname::before{display:none}
-#mapbox .leaflet-popup-content{font:15px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif}
-@media(max-width:860px){.routes{grid-template-columns:1fr}#mapbox{min-height:400px}}
+.maps{position:relative;display:grid;grid-template-columns:38fr 58fr;column-gap:4%;align-items:center;margin:30px 0 0}
+.maps svg{position:absolute;inset:0;width:100%;height:100%}
+.maps svg path{stroke:#111;stroke-width:1.5px;vector-effect:non-scaling-stroke;fill:none}
+.maps img{width:100%}
+.state,.closeup{position:relative}
+.state b{position:absolute;left:0;top:0;background:#111;color:#fff;padding:5px 10px;font-size:15px}
+.closeup{outline:3px solid #111}
+.spot{position:absolute;width:0;height:0;color:#111;text-decoration:none}
+.spot i,.spot em{position:absolute;font-style:normal;white-space:nowrap}
+.spot i{left:0;top:0;transform:translate(-50%,-50%);font-size:22px;line-height:1;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 1px #fff)}
+.spot em{font-size:13px;font-weight:700;line-height:1;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 4px #fff,0 0 6px #fff}
+.spot.r em{left:15px;top:0;transform:translateY(-50%)}
+.spot.l em{right:15px;top:0;transform:translateY(-50%)}
+.spot.b em{left:0;top:14px;transform:translateX(-50%)}
+.stop{z-index:1}
+.stop i.b{width:32px;height:32px;font-size:17px;border:3px solid #fff;filter:none;box-shadow:0 1px 5px #0007}
+.stop em{background:#111;color:#fff;padding:5px 7px;font-size:14px;text-shadow:none}
+.stop.r em{left:20px}.stop.br em{left:10px;top:18px}.stop.tl em{right:-14px;bottom:20px}
+.maps figcaption{display:none}
+.stops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 24px;margin-top:40px}
+.stops li{display:flex;flex-direction:column;border-top:6px solid var(--c);padding-top:14px}
+.stops h3{display:flex;align-items:center;gap:10px;font-size:20px;line-height:1.2;margin-bottom:6px}
+.stops h3 a{text-decoration:none}.stops h3 a:hover{text-decoration:underline}
+.stops p{font-size:16px}
+.stops .drive{margin-top:auto;border-top:14px solid #fff;padding:10px 12px;background:#f1f1ee;background-clip:padding-box}
+.home{margin-top:22px;font-size:19px;font-weight:700}
+@media(max-width:900px){.stops{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){
+  .maps{grid-template-columns:1fr;row-gap:18px}.maps svg{display:none}.state{width:72%}
+  .spot:not(.stop) em{display:none}.spot i{font-size:18px}
+  .stop i.b{width:26px;height:26px;font-size:14px;border-width:2px}.stop em{font-size:12px;padding:4px 5px}.stop.r em{left:auto;right:16px}.stop.br em{top:16px}.stop.tl em{bottom:16px}
+  .maps figcaption{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px}
+}
+@media(max-width:520px){.stops{grid-template-columns:1fr}}
 @media print{#lang{display:none}}

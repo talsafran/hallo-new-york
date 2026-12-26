@@ -141,23 +141,34 @@ const TRIP = {
   send:["Send my list","Meine Liste schicken"], copied:["Copied. Now paste it into a message to us.","Kopiert. Jetzt in eine Nachricht an uns einfügen."],
   copyFail:["Couldn't copy. A screenshot works too.","Kopieren hat nicht geklappt. Ein Screenshot geht auch."],
   wishMsg:["My New York wish list:","Meine New-York-Wunschliste:"],
-  // The map. Times are rough, without traffic.
+  // The maps (img/map-state.jpg and img/map-route.jpg). Times are rough, without traffic.
   mapTitle:["The whole route","Die ganze Route"],
-  mapLead:["One big loop, all by car once we leave the city. Times are approximate, without traffic or snack stops.",
-           "Eine große Runde, ab New York alles mit dem Auto. Die Zeiten sind ungefähre Werte, ohne Stau und Snackpausen."],
-  mapOpen:["Open in Google Maps","In Google Maps öffnen"],
-  mapFail:["The map couldn't load. The list has all the stops.","Die Karte konnte nicht geladen werden. In der Liste stehen alle Stationen."],
-  mapZoom:[["Zoom in","Vergrößern"],["Zoom out","Verkleinern"]],
-  // position, town, then the drive to the next stop: route name, time, distance
+  mapLead:["One big loop through New York State: city, river, lakes, mountains. Driving times are approximate, without traffic or snack stops.",
+           "Eine große Runde durch den Bundesstaat New York: Stadt, Fluss, Seen, Berge. Die Fahrzeiten sind ungefähre Werte, ohne Stau und Snackpausen."],
+  mapState:["New York State","Bundesstaat New York"],
+  mapAlt:[["Terrain map of New York State with a box around our route","Geländekarte des Bundesstaats New York mit einem Rahmen um unsere Route"],
+          ["Close-up of our route with mountains, lakes and highlights","Nahansicht unserer Route mit Bergen, Seen und Höhepunkten"]],
+  mapNext:["Next stop: ","Nächster Stopp: "], mapHome:["To the airport","Zum Flughafen"],
+  // One per stop: position [lat, lng], town, then the drive from here to the next stop
   route:[
-    { at:[40.7308,-73.9973], town:["Manhattan","Manhattan"], leg:"nyc-rock", time:["about 1 hour","etwa 1 Stunde"], far:["28 miles","45 km"] },
-    { at:[41.0907,-73.9179], town:["Rockland County","Rockland County"], leg:"rock-ith", time:["about 4 to 4½ hours","etwa 4 bis 4½ Stunden"], far:["210 miles","335 km"],
-      side:["Side trip: the wedding party in Tenafly, about 25 minutes away","Abstecher: die Hochzeitsfeier in Tenafly, etwa 25 Minuten entfernt"] },
-    { at:[42.4396,-76.4966], town:["around Ithaca","rund um Ithaca"], leg:"ith-cat", time:["about 3 to 3½ hours","etwa 3 bis 3½ Stunden"], far:["140 miles","220 km"] },
-    { at:[42.0840,-74.3130], town:["around Phoenicia","rund um Phoenicia"], leg:"cat-nyc", time:["about 3 hours to the airport","etwa 3 Stunden zum Flughafen"], far:["120 miles","195 km"] }
+    { at:[40.7308,-73.9973], town:["Manhattan","Manhattan"], time:["about 1 hour","etwa 1 Stunde"], far:["28 miles","45 km"] },
+    { at:[41.0907,-73.9179], town:["Rockland County","Rockland County"], time:["about 4 to 4½ hours","etwa 4 bis 4½ Stunden"], far:["210 miles","335 km"],
+      side:["The wedding party in Tenafly is about 25 minutes away.","Die Hochzeitsfeier in Tenafly ist etwa 25 Minuten entfernt."] },
+    { at:[42.4396,-76.4966], town:["around Ithaca","rund um Ithaca"], time:["about 3 to 3½ hours","etwa 3 bis 3½ Stunden"], far:["140 miles","220 km"] },
+    { at:[42.0840,-74.3130], town:["around Phoenicia","rund um Phoenicia"], time:["about 3 hours","etwa 3 Stunden"], far:["120 miles","195 km"] }
   ],
   mapEnd:["Fly home, September 20","Rückflug, 20. September"],
-  tenafly:{ at:[40.9254,-73.9629], name:["Tenafly: wedding party","Tenafly: Hochzeitsfeier"] },
+  // Highlights on the close-up: position, symbol, name, side the name goes on
+  spots:[
+    [[42.660,-76.905],"🍇",["Riesling country","Riesling-Land"],"r"],
+    [[42.376,-76.873],"🏞️",["Watkins Glen","Watkins Glen"],"b"],
+    [[42.545,-76.599],"💦",["Taughannock Falls","Taughannock Falls"],"r"],
+    [[42.193,-74.063],"💦",["Kaaterskill Falls","Kaaterskill Falls"],"r"],
+    [[42.030,-74.090],"🎸",["Woodstock","Woodstock"],"r"],
+    [[41.950,-74.600],"🍄",["Mushrooms","Pilze"],"l"],
+    [[41.270,-74.090],"🥾",["Harriman and Bear Mountain","Harriman und Bear Mountain"],"l"],
+    [[40.925,-73.963],"💃",["Wedding party","Hochzeitsfeier"],"l"]
+  ],
   knowTitle:["Before you pack","Vor dem Packen"],
   know:[
     [["ESTA","ESTA"],["German passport holders normally need one before flying. Apply only on the official site, <a href='https://esta.cbp.dhs.gov'>esta.cbp.dhs.gov</a>, because lookalike sites charge extra.","Mit deutschem Pass braucht man vor dem Flug normalerweise ein ESTA. Bitte nur auf der offiziellen Seite beantragen, <a href='https://esta.cbp.dhs.gov'>esta.cbp.dhs.gov</a>, denn ähnlich aussehende Seiten kosten extra."]],
@@ -190,7 +201,7 @@ const TRIP = {
     ["us/suitcase",["Bags packed. See you soon!","Koffer gepackt. Bis bald!"]]
   ],
   bye:["See you soon! Love, Celia & Tal","Bis bald! Eure Celia & Tal"],
-  credits:["Photo credits","Bildnachweise"], creditNote:["Photos are resized, and some are cropped on screen.","Fotos verkleinert und teils im Ausschnitt gezeigt."],
+  credits:["Photo credits","Bildnachweise"], creditNote:["Photos are resized, and some are cropped on screen. Maps: elevation from Terrain Tiles (Mapzen, USGS and others), lakes and borders from Natural Earth, driving routes from OSRM and © OpenStreetMap contributors.","Fotos verkleinert und teils im Ausschnitt gezeigt. Karten: Höhendaten von Terrain Tiles (Mapzen, USGS und andere), Seen und Grenzen von Natural Earth, Fahrstrecken von OSRM und © OpenStreetMap-Mitwirkenden."],
   other:["Deutsch","English"], heart:["Add to wish list: ","Auf die Wunschliste: "],
   heroAlt:["The Statue of Liberty under a cloudy blue sky","Die Freiheitsstatue vor blauem Himmel mit Wolken"],
   zoom:["Enlarge photo: ","Foto vergrößern: "], prev:["Previous photo","Vorheriges Foto"], next:["Next photo","Nächstes Foto"], close:["Close","Schließen"],
