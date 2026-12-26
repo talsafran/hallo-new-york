@@ -59,8 +59,8 @@ let at = 0;
 const viewer = $("viewer");
 function show(i) {
   at = (i + all.length) % all.length;
-  const [id, name] = all[at];
-  $("big").src = `img/${id}.jpg`; $("big").alt = t(name); $("cap").textContent = t(name);
+  const [id, name, text] = all[at];
+  $("big").src = `img/${id}.jpg`; $("big").alt = t(name); $("capname").textContent = t(name); $("captext").textContent = t(text);
 }
 $("prev").onclick = () => show(at - 1);
 $("next").onclick = () => show(at + 1);
