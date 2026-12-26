@@ -50,9 +50,50 @@ function render() {
     `<section class="eat" id="eat"><div class="wrap"><h2>${t(T.eatTitle)}</h2><p class="lead">${t(T.eat)}</p>${cards(T.food, true)}<p class="lead" style="margin-top:36px">${t(T.foodNote)}</p></div></section>
     <section class="wish" id="wish"><div class="wrap"><h2>${t(T.wishTitle)}</h2><p class="lead" id="wishtext"></p><ul id="wishlist"></ul><button id="send">${t(T.send)}</button><p id="status" role="status" style="margin-top:12px"></p></div></section>
     <section class="know wrap"><h2>${t(T.knowTitle)}</h2><dl>${T.know.map(([a, b]) => `<div><dt>${t(a)}</dt><dd>${t(b)}</dd></div>`).join("")}</dl></section>`;
-  $("foot").innerHTML = `<div class="wrap"><h2>${t(T.usTitle)}</h2><ul class="us">${T.us.map(([id, name]) => `<li><button class="zoom" data-zoom="${id}" aria-label="${esc(t(T.zoom) + t(name))}"><img src="img/${id}.jpg" alt="" loading="lazy"></button></li>`).join("")}</ul><p class="bye">${t(T.bye)}</p><details><summary>${t(T.credits)}</summary><p>${t(T.creditNote)}</p><ul>${CREDITS.map(([, n, a, l, u, p]) => `<li><a href="${esc(p)}">${esc(n)}</a>, ${esc(a)}, ${u ? `<a href="${esc(u)}">${esc(l)}</a>` : esc(l)}</li>`).join("")}</ul></details></div>`;
-  wish();
+  $("foot").innerHTML = `<div class="wrap"><div class="us"><div><h2>${t(T.usTitle)}</h2><p class="hint">${t(T.usHint)}</p><p class="bye">${t(T.bye)}</p></div>
+    <div class="stack"><ul class="pile" id="pile">${T.us.map(([id, name], i) => `<li style="--r:${[-3, 4, -6, 2, 6, -2, 5][i % 7]}deg"><img data-src="img/${id}.jpg" alt="${esc(t(name))}" draggable="false"><p>${t(name)}</p></li>`).join("")}</ul>
+    <div class="ctl"><button data-pile="-1" aria-label="${t(T.prev)}">${$("prev").innerHTML}</button><span id="count" role="status"></span><button data-pile="1" aria-label="${t(T.next)}">${$("next").innerHTML}</button><button class="enlarge" id="enlarge">${t(T.enlarge)}</button></div></div></div><p class="bye small">${t(T.bye)}</p><details><summary>${t(T.credits)}</summary><p>${t(T.creditNote)}</p><ul>${CREDITS.map(([, n, a, l, u, p]) => `<li><a href="${esc(p)}">${esc(n)}</a>, ${esc(a)}, ${u ? `<a href="${esc(u)}">${esc(l)}</a>` : esc(l)}</li>`).join("")}</ul></details></div>`;
+  wish(); layPile();
 }
+
+// Picture pile: the top photo flies off and goes to the bottom
+let top = 0, grab = null;
+const N = T.us.length, mod = i => (i + N) % N;
+function layPile() {
+  [...$("pile").children].forEach((li, i) => {
+    const d = mod(i - top), img = li.firstChild;
+    li.style.setProperty("--d", d); li.style.zIndex = N - d;
+    li.classList.toggle("deep", d > 4); li.toggleAttribute("aria-hidden", d > 0); if (d) li.setAttribute("aria-hidden", "true");
+    if ((d < 7 || d === N - 1) && !img.src) img.src = img.dataset.src;
+  });
+  $("count").textContent = `${top + 1} / ${N}`;
+  $("enlarge").dataset.zoom = T.us[top][0];
+}
+function flip(step, dir = 1) {
+  const li = $("pile").children[step > 0 ? top : mod(top - 1)];
+  li.style.setProperty("--dir", dir);
+  if (step > 0) { li.classList.add("out"); top = mod(top + 1); layPile(); setTimeout(() => li.classList.remove("out"), 380); }
+  else { li.style.transition = "none"; li.classList.add("out"); top = mod(top - 1); layPile(); li.offsetWidth; li.style.transition = ""; li.classList.remove("out"); }
+}
+document.addEventListener("pointerdown", e => {
+  const li = e.target.closest(".pile li");
+  if (!li || e.button || li !== $("pile").children[top]) return;
+  grab = { li, x: e.clientX, y: e.clientY }; li.setPointerCapture(e.pointerId);
+});
+document.addEventListener("pointermove", e => {
+  if (!grab) return;
+  const dx = e.clientX - grab.x;
+  grab.li.style.transition = "none"; grab.li.style.transform = `translateX(${dx}px) rotate(${dx / 18}deg)`;
+});
+const drop = e => {
+  if (!grab) return;
+  const { li, x, y } = grab, dx = e.clientX - x; grab = null;
+  li.offsetWidth; li.style.transition = ""; li.style.transform = "";
+  if (e.type === "pointercancel") return;
+  if (Math.abs(dx) > 60) flip(1, Math.sign(dx)); else if (Math.hypot(dx, e.clientY - y) < 8) flip(1);
+};
+document.addEventListener("pointerup", drop);
+document.addEventListener("pointercancel", drop);
 
 // Photo viewer: steps through every card photo in page order
 let at = 0, list = all;
@@ -72,7 +113,8 @@ viewer.addEventListener("touchstart", e => { x0 = e.touches.length === 1 ? e.tou
 viewer.addEventListener("touchend", e => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(d) > 50) show(at + (d < 0 ? 1 : -1)); });
 
 document.addEventListener("click", async e => {
-  const z = e.target.closest(".zoom");
+  const z = e.target.closest("[data-zoom]"), p = e.target.closest("[data-pile]");
+  if (p) return flip(+p.dataset.pile);
   if (z) { list = z.closest("footer") ? T.us : all; show(list.findIndex(c => c[0] === z.dataset.zoom)); viewer.showModal(); return; }
   const h = e.target.closest(".heart");
   if (h) {
