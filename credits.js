@@ -96,14 +96,6 @@ const CREDITS=[
 "https://commons.wikimedia.org/wiki/File:Katz%27s_Pastrami_-_Smoked_to_juicy_perfection_and_hand_carved_to_your_specifications_(9382475028).jpg"
 ],
 [
-"lox",
-"Lox-and-bagel-01",
-"Mudwater",
-"CC BY-SA 4.0",
-"https://creativecommons.org/licenses/by-sa/4.0",
-"https://commons.wikimedia.org/wiki/File:Lox-and-bagel-01.jpg"
-],
-[
 "chinatown",
 "Mott Street Chinatown Manhattan at night 2",
 "MusikAnimal",
@@ -318,5 +310,21 @@ const CREDITS=[
 "CC BY-SA 3.0",
 "https://creativecommons.org/licenses/by-sa/3.0",
 "https://commons.wikimedia.org/wiki/File:Courtyard_wedding.jpg"
+],
+[
+"diner",
+"Diner (51171550168)",
+"ajay_suresh",
+"CC BY 2.0",
+"https://creativecommons.org/licenses/by/2.0",
+"https://commons.wikimedia.org/wiki/File:Diner_(51171550168).jpg"
+],
+[
+"bagel",
+"*this* is a bagel",
+"Helen Cook",
+"CC BY-SA 2.0",
+"https://creativecommons.org/licenses/by-sa/2.0",
+"https://commons.wikimedia.org/wiki/File:*this*_is_a_bagel.jpg"
 ]
 ];
