@@ -50,16 +50,16 @@ function render() {
     `<section class="eat" id="eat"><div class="wrap"><h2>${t(T.eatTitle)}</h2><p class="lead">${t(T.eat)}</p>${cards(T.food, true)}<p class="lead" style="margin-top:36px">${t(T.foodNote)}</p></div></section>
     <section class="wish" id="wish"><div class="wrap"><h2>${t(T.wishTitle)}</h2><p class="lead" id="wishtext"></p><ul id="wishlist"></ul><button id="send">${t(T.send)}</button><p id="status" role="status" style="margin-top:12px"></p></div></section>
     <section class="know wrap"><h2>${t(T.knowTitle)}</h2><dl>${T.know.map(([a, b]) => `<div><dt>${t(a)}</dt><dd>${t(b)}</dd></div>`).join("")}</dl></section>`;
-  $("foot").innerHTML = `<div class="wrap"><p class="bye">${t(T.bye)}</p><details><summary>${t(T.credits)}</summary><p>${t(T.creditNote)}</p><ul>${CREDITS.map(([, n, a, l, u, p]) => `<li><a href="${esc(p)}">${esc(n)}</a>, ${esc(a)}, ${u ? `<a href="${esc(u)}">${esc(l)}</a>` : esc(l)}</li>`).join("")}</ul></details></div>`;
+  $("foot").innerHTML = `<div class="wrap"><h2>${t(T.usTitle)}</h2><ul class="us">${T.us.map(([id, name]) => `<li><button class="zoom" data-zoom="${id}" aria-label="${esc(t(T.zoom) + t(name))}"><img src="img/${id}.jpg" alt="" loading="lazy"></button></li>`).join("")}</ul><p class="bye">${t(T.bye)}</p><details><summary>${t(T.credits)}</summary><p>${t(T.creditNote)}</p><ul>${CREDITS.map(([, n, a, l, u, p]) => `<li><a href="${esc(p)}">${esc(n)}</a>, ${esc(a)}, ${u ? `<a href="${esc(u)}">${esc(l)}</a>` : esc(l)}</li>`).join("")}</ul></details></div>`;
   wish();
 }
 
 // Photo viewer: steps through every card photo in page order
-let at = 0;
+let at = 0, list = all;
 const viewer = $("viewer");
 function show(i) {
-  at = (i + all.length) % all.length;
-  const [id, name, text] = all[at];
+  at = (i + list.length) % list.length;
+  const [id, name, text = ""] = list[at];
   $("big").src = `img/${id}.jpg`; $("big").alt = t(name); $("capname").textContent = t(name); $("captext").textContent = t(text);
 }
 $("prev").onclick = () => show(at - 1);
@@ -73,7 +73,7 @@ viewer.addEventListener("touchend", e => { if (x0 === null) return; const d = e.
 
 document.addEventListener("click", async e => {
   const z = e.target.closest(".zoom");
-  if (z) { show(all.findIndex(c => c[0] === z.dataset.zoom)); viewer.showModal(); return; }
+  if (z) { list = z.closest("footer") ? T.us : all; show(list.findIndex(c => c[0] === z.dataset.zoom)); viewer.showModal(); return; }
   const h = e.target.closest(".heart");
   if (h) {
     const id = h.dataset.id, on = !loved.has(id);

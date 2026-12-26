@@ -135,6 +135,23 @@ const TRIP = {
     [["Shoes","Schuhe"],["Comfortable ones for the city, proper hiking shoes for the gorges, and a nice pair for the party.","Bequeme für die Stadt, richtige Wanderschuhe für die Schluchten und ein schönes Paar für die Feier."]],
     [["Plugs","Stecker"],["You'll need type A/B adapters. Phone chargers are fine on 120 volts, most hair dryers are not.","Ihr braucht Adapter für Typ A/B. Ladegeräte vertragen 120 Volt, die meisten Föhne nicht."]]
   ],
+  // Our own photos in the footer. The first one is shown large.
+  usTitle:["We're so excited to share New York with you!","Wir freuen uns riesig, euch unser New York zu zeigen!"],
+  us:[
+    ["us/motek",["Us at Motek","Wir vor dem Motek"]],
+    ["us/empire",["Off we go, past the Empire State Building","Los geht's, vorbei am Empire State Building"]],
+    ["us/binoculars",["Can we see you yet?","Seid ihr schon zu sehen?"]],
+    ["us/knishery",["Knish time at Yonah Schimmel","Knish-Zeit bei Yonah Schimmel"]],
+    ["us/woods",["Into the woods","Ab in den Wald"]],
+    ["us/llama",["Making new friends","Neue Freunde gefunden"]],
+    ["us/joes",["A quick stop at Joe's Pizza","Kurzer Stopp bei Joe's Pizza"]],
+    ["us/lake",["Lake, mountains, fresh air","See, Berge, frische Luft"]],
+    ["us/times",["Big news at the New York Times","Große Neuigkeiten bei der New York Times"]],
+    ["us/dog",["A walk with the dog","Gassi gehen"]],
+    ["us/diner",["Breakfast at the Phoenicia Diner","Frühstück im Phoenicia Diner"]],
+    ["us/timessquare",["Above Times Square","Über dem Times Square"]],
+    ["us/slices",["Two slices, please","Zwei Stück Pizza, bitte"]]
+  ],
   bye:["See you soon! Love, Celia & Tal","Bis bald! Eure Celia & Tal"],
   credits:["Photo credits","Bildnachweise"], creditNote:["Photos are resized, and some are cropped on screen.","Fotos verkleinert und teils im Ausschnitt gezeigt."],
   other:["Deutsch","English"], heart:["Add to wish list: ","Auf die Wunschliste: "],

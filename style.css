@@ -115,3 +115,15 @@ footer details li{break-inside:avoid;margin-bottom:8px;overflow-wrap:anywhere}
 #viewer svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6}
 #close{top:10px;right:16px}#prev{left:16px;bottom:16px}#next{right:16px;bottom:16px}
 body:has(#viewer[open]){overflow:hidden}
+
+footer h2{font-size:clamp(30px,4.4vw,52px);line-height:1.05;letter-spacing:-.025em;max-width:18ch}
+.us{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:14px;margin:32px 0 40px}
+.us li{position:relative;aspect-ratio:4/5;background:#fff;rotate:-2deg;transition:rotate .2s,scale .2s}
+.us li:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.us li:nth-child(3n+2){rotate:2.5deg}.us li:nth-child(4n+3){rotate:-3.5deg}.us li:nth-child(5n){rotate:1.5deg}
+.us li:hover,.us li:focus-within{rotate:0deg;scale:1.06;z-index:1}
+.us .zoom{padding:5px}
+.us img{width:100%;height:100%;object-fit:cover;object-position:50% 65%}
+.us li:first-child .zoom{padding:9px}
+@media(max-width:900px){.us{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}}
+@media(prefers-reduced-motion:reduce){.us li{transition:none}}
