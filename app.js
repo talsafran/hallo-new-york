@@ -8,7 +8,7 @@ const t = x => Array.isArray(x) ? x[lang] : x;
 const T = TRIP, all = [...T.stops.flatMap(s => [...s.cards, ...(s.more || [])]), ...T.food];
 const heart = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3 15 3 8.8A4.8 4.8 0 0 1 12 6.500 4.800 4.800 0 0 1 21 8.800C21 15 12 20.500 12 20.500Z"/></svg>';
 // Widen the last cards so the bottom row of the 4-column grid is always full.
-const wideCard = (i, n) => { const r = (n - 5) % 4; return n > 5 && ((r === 2 && i >= n - 2) || (r === 3 && i === n - 1)); };
+const wideCard = (i, n) => { const r = (n - 5) % 4; return (n === 4 && i === 3) || n > 5 && ((r === 2 && i >= n - 2) || (r === 3 && i === n - 1)); };
 const card = ([id, name, text], i, list) => `<li${wideCard(i, list.length) ? ' class="w2"' : ""}><div class="pic"><button class="zoom" data-zoom="${id}" aria-label="${esc(t(T.zoom) + t(name))}"><img src="img/${id}.jpg" alt="" loading="lazy"></button><button class="heart" data-id="${id}" aria-pressed="${loved.has(id)}" aria-label="${esc(t(T.heart) + t(name))}">${heart}</button></div><div><h3>${t(name)}</h3><p>${t(text)}</p></div></li>`;
 const feature = f => `<aside class="feature"><img src="img/${f.img}.jpg" alt="${esc(t(f.alt))}" loading="lazy"><div><p class="date">${t(f.when)}</p><h3>${t(f.name)}</h3><p>${t(f.text)}</p><p><b>${t(f.tip)}</b></p><p class="small">${t(f.small)}</p></div></aside>`;
 const cards = (list, big) => `<ul class="cards${big ? " big" : ""}">${list.map(card).join("")}</ul>`;

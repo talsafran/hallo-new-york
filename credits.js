@@ -128,30 +128,6 @@ const CREDITS=[
 "https://commons.wikimedia.org/wiki/File:View_from_summit_of_Hook_Mountain.jpg"
 ],
 [
-"bear",
-"Bear Mountain State Park as seen from Anthony’s Nose",
-"CoffeeSoup",
-"CC BY 4.0",
-"https://creativecommons.org/licenses/by/4.0",
-"https://commons.wikimedia.org/wiki/File:Bear_Mountain_State_Park_as_seen_from_Anthony%E2%80%99s_Nose.jpg"
-],
-[
-"bearbridge",
-"Bear Mountain Bridge October 2022",
-"Zachary Coleman",
-"CC BY-SA 4.0",
-"https://creativecommons.org/licenses/by-sa/4.0",
-"https://commons.wikimedia.org/wiki/File:Bear_Mountain_Bridge_October_2022.jpg"
-],
-[
-"harriman",
-"Lake Nawahunta, Harriman St. Pk., October, 2026",
-"EddieWexler",
-"CC0",
-"http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-"https://commons.wikimedia.org/wiki/File:Lake_Nawahunta,_Harriman_St._Pk.,_October,_2026.jpg"
-],
-[
 "taughannock",
 "Taughannock Falls, Ulysses, NY - 2024",
 "Zeete",
@@ -230,14 +206,6 @@ const CREDITS=[
 "CC BY 2.0",
 "https://creativecommons.org/licenses/by/2.0",
 "https://commons.wikimedia.org/wiki/File:Ashokan_Reservoir_from_Wittenberg_2011.jpg"
-],
-[
-"catskills",
-"Catskill Escarpment and Kingston-Rhinecliff Bridge (cut)",
-"Daniel Case",
-"CC BY-SA 3.0",
-"https://creativecommons.org/licenses/by-sa/3.0",
-"https://commons.wikimedia.org/wiki/File:Catskill_Escarpment_and_Kingston-Rhinecliff_Bridge_(cut).jpg"
 ],
 [
 "overlook",
@@ -326,5 +294,45 @@ const CREDITS=[
 "CC BY-SA 4.0",
 "https://creativecommons.org/licenses/by-sa/4.0",
 "https://commons.wikimedia.org/wiki/File:358_Woodside_Drive,_Franklin_Lakes,_NJ.jpg"
+],
+[
+"harrimanlake",
+"Lake Nawahunta, Harriman St. Pk., October, 2026",
+"EddieWexler",
+"CC0",
+"http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"https://commons.wikimedia.org/wiki/File:Lake_Nawahunta,_Harriman_St._Pk.,_October,_2026.jpg"
+],
+[
+"kanawauke",
+"Kanawauke",
+"Mwanner at English Wikipedia",
+"CC BY-SA 3.0",
+"http://creativecommons.org/licenses/by-sa/3.0/",
+"https://commons.wikimedia.org/wiki/File:Kanawauke.jpg"
+],
+[
+"bearfall",
+"Bear Mountain Fall Foliage",
+"Aretemetic",
+"CC BY-SA 3.0",
+"https://creativecommons.org/licenses/by-sa/3.0",
+"https://commons.wikimedia.org/wiki/File:Bear_Mountain_Fall_Foliage.JPG"
+],
+[
+"bakery",
+"(A bagel also spelled beigel, is a bread product originating in the Jewish communities of ",
+"David Adam Kess",
+"CC BY-SA 4.0",
+"https://creativecommons.org/licenses/by-sa/4.0",
+"https://commons.wikimedia.org/wiki/File:(A_bagel_also_spelled_beigel,_is_a_bread_product_originating_in_the_Jewish_communities_of_Poland).jpg"
+],
+[
+"woodstockview",
+"Overlook Mountain from Woodstock Cemetery in early fall",
+"Daniel Case",
+"CC BY-SA 4.0",
+"https://creativecommons.org/licenses/by-sa/4.0",
+"https://commons.wikimedia.org/wiki/File:Overlook_Mountain_from_Woodstock_Cemetery_in_early_fall.jpg"
 ]
 ];

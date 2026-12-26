@@ -46,7 +46,7 @@ const TRIP = {
         ["les",["Lower East Side","Lower East Side"],["Fire escapes and a lot of immigrant history.","Feuerleitern und viel Einwanderungsgeschichte."]],
         ["chinatown",["Chinatown","Chinatown"],["Mott Street after dark, and very hungry.","Mott Street am Abend, mit großem Hunger."]]
       ]},
-    { id:"hudson", color:"--orange", img:"bear", alt:["Bear Mountain State Park seen from Anthony's Nose","Bear Mountain State Park vom Anthony's Nose aus gesehen"],
+    { id:"hudson", color:"--orange", img:"harrimanlake", alt:["A lake in Harriman State Park in autumn colors","Ein See im Harriman State Park in Herbstfarben"],
       name:["Hudson Valley","Hudson Valley"], when:["September 10–12 or 13, 2–3 nights","10.–12. oder 13. September, 2–3 Nächte"],
       lead:["About an hour north of Manhattan the skyscrapers stop and the cliffs begin. We stay in Rockland County, and on Saturday we party.",
             "Etwa eine Stunde nördlich von Manhattan enden die Wolkenkratzer und die Felsen beginnen. Wir wohnen in Rockland County, und am Samstag wird gefeiert."],
@@ -63,9 +63,10 @@ const TRIP = {
         tip:["Pack something elegant, and shoes you can dance in.","Packt etwas Elegantes ein, und Schuhe, in denen man tanzen kann."],
         small:["Photo for the mood. The real place will be a surprise.","Foto nur zur Einstimmung. Das echte Haus bleibt eine Überraschung."]},
       cards:[
-        ["bearbridge",["Bear Mountain Bridge","Bear Mountain Bridge"],["The Appalachian Trail crosses the Hudson here.","Hier überquert der Appalachian Trail den Hudson."]],
+        ["kanawauke",["Harriman State Park","Harriman State Park"],["Dozens of lakes and forest trails. The full color comes in October.","Dutzende Seen und Waldwege. Die volle Farbenpracht kommt im Oktober."]],
+        ["bearfall",["Bear Mountain","Bear Mountain"],["Hills as far as you can see, and the Appalachian Trail runs right over the top.","Hügel bis zum Horizont, und der Appalachian Trail führt direkt über den Gipfel."]],
         ["hook",["Hook Mountain","Hook Mountain"],["The wide Hudson, all the way down.","Der breite Hudson, so weit das Auge reicht."]],
-        ["harriman",["Harriman State Park","Harriman State Park"],["Dozens of lakes and forest trails. The full color comes in October.","Dutzende Seen und Waldwege. Die volle Farbenpracht kommt im Oktober."]]
+        ["bakery",["Rockland Bakery!!!","Rockland Bakery!!!"],["Put on gloves, grab a paper bag and pick your bagels in the bakery itself, hot off the conveyor belt.","Handschuhe an, Papiertüte schnappen und die Bagels direkt in der Backstube holen, heiß vom Förderband."]]
       ]},
     { id:"lakes", color:"--green", img:"vineyard", alt:["Sunrise over a vineyard in the Finger Lakes","Sonnenaufgang über einem Weinberg in den Finger Lakes"],
       name:["Finger Lakes","Finger Lakes"], when:["September 12 or 13–16, 3–4 nights","12. oder 13.–16. September, 3–4 Nächte"],
@@ -87,7 +88,7 @@ const TRIP = {
             ["watkinsbridge",["Gorge trails","Schluchtenwege"],["Old stone bridges, moss and cool air.","Alte Steinbrücken, Moos und kühle Luft."]]],
       note:["The Ithaca Farmers Market usually runs Saturday and Sunday. To catch it, we'd skip the Hudson bonus night and leave early on Sunday the 12th.",
             "Der Bauernmarkt in Ithaca ist normalerweise samstags und sonntags. Wenn wir hinwollen, lassen wir die Extranacht am Hudson weg und fahren am Sonntag, dem 12., früh los."]},
-    { id:"catskills", color:"--purple", img:"catskills", alt:["The Catskill Mountains seen from across the Hudson","Die Catskill Mountains, von der anderen Seite des Hudson gesehen"],
+    { id:"catskills", color:"--purple", img:"woodstockview", alt:["Overlook Mountain seen from Woodstock in early fall","Overlook Mountain, von Woodstock aus gesehen, im Frühherbst"],
       name:["Catskills","Catskills"], when:["September 16–19, 3 nights (or 4)","16.–19. September, 3 Nächte (oder 4)"],
       lead:["Round green mountains, clear streams, excellent dinners. A soft landing before the flight home.",
             "Runde grüne Berge, klare Bäche, hervorragende Abendessen. Ein sanfter Ausklang vor dem Rückflug."],
