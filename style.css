@@ -157,10 +157,24 @@ footer .bye.small{display:none}
 .watch{display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:700;text-underline-offset:3px}
 .watch:hover{text-decoration-thickness:3px}
 .bills p{margin-bottom:4px}.bills .watch{margin-bottom:8px}
-.wines{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:0 36px;margin-top:26px}
-.wines li{display:flex;justify-content:space-between;gap:16px;padding:18px 0 10px;border-top:3px solid var(--ink)}
-.wines h4{margin:0;font-size:21px;line-height:1.2}.wines .lake{color:var(--c);font-weight:700}.wines p{font-size:16px;margin:4px 0 0}
-.wines .heart{position:static;flex:none;border:2px solid var(--ink)}.wines .heart[aria-pressed=true]{border-color:var(--red)}
+.wine{--gold:#e6d27a;background:#14301f;color:#f8f3e1;padding-bottom:clamp(40px,6vw,84px)}
+.pour{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.pour img{width:100%;height:clamp(300px,42vw,560px);object-fit:cover}
+.pour div{padding:32px max(5vw,16px) 32px clamp(16px,5vw,72px)}
+.wine h3,.wine h4{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.01em}
+.wine h3{font-size:clamp(34px,4.6vw,60px);line-height:1.05;color:var(--gold)}
+.pour p{font-size:clamp(19px,1.8vw,23px);line-height:1.5;margin-top:18px;max-width:34ch}
+.wine dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 40px;margin:clamp(32px,4vw,56px) 0 clamp(44px,6vw,80px)}
+.wine dl div{border-top:1px solid var(--gold);padding-top:14px}
+.wine dt{font:italic 24px/1.2 Georgia,"Times New Roman",serif;color:var(--gold)}.wine dd{margin:6px 0 0}
+.wine ul{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;margin-top:34px}
+.wine li{flex:0 1 calc(33.333% - 15px);min-width:270px;display:flex;flex-direction:column;align-items:center;text-align:center;background:#fbf6e6;color:#1c1a14;padding:30px 26px 24px;outline:1px solid #a8893a;outline-offset:-9px}
+.wine h4{font-size:27px;line-height:1.15;margin:6px 0 10px}.wine li p{font-size:16px}
+.wine .lake{font:italic 17px/1.3 Georgia,"Times New Roman",serif!important;color:#1f5a35}
+.wine .watch{margin:8px 0 10px}
+.wine .heart{position:static;margin-top:auto;border:1px solid #a8893a;background:none}.wine .heart[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+@media(max-width:900px){.wine dl{grid-template-columns:repeat(2,minmax(0,1fr))}.wine li{flex-basis:calc(50% - 11px)}}
+@media(max-width:640px){.pour{grid-template-columns:1fr}.pour img{height:72vw}.pour div{padding-block:28px 0}.wine dl{grid-template-columns:1fr;gap:22px}.wine li{flex-basis:100%}}
 .route{padding-block:clamp(36px,6vw,76px)}
 .maps{position:relative;display:grid;grid-template-columns:38fr 58fr;column-gap:4%;align-items:center;margin:30px 0 0}
 .maps svg{position:absolute;inset:0;width:100%;height:100%}

@@ -160,6 +160,14 @@ const CREDITS=[
 "https://commons.wikimedia.org/wiki/File:Sunrise_overlooking_a_vineyard_in_the_Finger_Lakes.jpg"
 ],
 [
+"whitewine",
+"ambience",
+"jenny downing",
+"CC BY 2.0",
+"https://creativecommons.org/licenses/by/2.0/",
+"https://www.flickr.com/photos/7941044@N06/14527761925"
+],
+[
 "riesling",
 "Riesling grapes leaves",
 "T.o.m.",

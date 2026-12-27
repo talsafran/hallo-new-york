@@ -78,7 +78,7 @@ const TRIP = {
       cards:[
         ["kanawauke",["Harriman State Park","Harriman State Park"],["Dozens of lakes and forest trails. The full color comes in October.","Dutzende Seen und Waldwege. Die volle Farbenpracht kommt im Oktober."]],
         ["bearfall",["Bear Mountain","Bear Mountain"],["Hills as far as you can see, and the Appalachian Trail runs right over the top.","Hügel bis zum Horizont, und der Appalachian Trail führt direkt über den Gipfel."]],
-        ["bakery",["Rockland Bakery!!!","Rockland Bakery!!!"],["Put on gloves, grab a paper bag and pick your bagels in the bakery itself, hot off the conveyor belt.","Handschuhe an, Papiertüte schnappen und die Bagels direkt in der Backstube holen, heiß vom Förderband."],"https://www.youtube.com/watch?v=Ut1SR_zpt2Q"]
+        ["bakery",["Rockland Bakery!!!","Rockland Bakery!!!"],["Put on gloves, grab a paper bag and pick your bagels in the bakery itself, hot off the conveyor belt.","Handschuhe an, Papiertüte schnappen und die Bagels direkt in der Backstube holen, heiß vom Förderband."],"https://www.youtube.com/watch?v=b3LDjV6lCP8"]
       ]},
     { id:"lakes", color:"--green", img:"vineyard", alt:["Sunrise over a vineyard in the Finger Lakes","Sonnenaufgang über einem Weinberg in den Finger Lakes"],
       name:["Finger Lakes","Finger Lakes"], when:["September 12 or 13–16, 3–4 nights","12. oder 13.–16. September, 3–4 Nächte"],
@@ -101,7 +101,19 @@ const TRIP = {
       note:["The Ithaca Farmers Market usually runs Saturday and Sunday. To catch it, we'd skip the Hudson bonus night and leave early on Sunday the 12th.",
             "Der Bauernmarkt in Ithaca ist normalerweise samstags und sonntags. Wenn wir hinwollen, lassen wir die Extranacht am Hudson weg und fahren am Sonntag, dem 12., früh los."],
       // Wineries: id, name, lake, text, website
-      wine:{ title:["Where we could taste","Wo wir probieren könnten"],
+      wine:{ alt:["A cold glass of white wine, misted with condensation","Ein kaltes, beschlagenes Glas Weißwein"],
+        about:["For the wine nerds","Für die Weinkenner"],
+        intro:["This is Riesling country. The region made its name with it, from bone-dry to dessert-sweet: lime, green apple, wet stone and plenty of acidity.",
+               "Hier ist Riesling-Land. Damit hat sich die Region ihren Namen gemacht, von knochentrocken bis edelsüß: Limette, grüner Apfel, nasser Stein und viel Säure."],
+        facts:[
+          [["Grapes","Rebsorten"],["Riesling comes first. For red, look for Cabernet Franc. There's also Gewürztraminer, Chardonnay and good sparkling wine.","Riesling steht an erster Stelle. Beim Rotwein ist es Cabernet Franc. Dazu kommen Gewürztraminer, Chardonnay und guter Schaumwein."]],
+          [["Climate","Klima"],["Cool and continental, with serious winters. The cool nights keep the wines fresh and light on their feet.","Kühl und kontinental, mit richtigen Wintern. Die kühlen Nächte halten die Weine frisch und schlank."]],
+          [["The lakes","Die Seen"],["The secret weapon. Seneca Lake is almost 190 meters deep and hardly ever freezes. It stores the summer heat, softens the frost and stretches the autumn.","Die Geheimwaffe. Der Seneca Lake ist fast 190 Meter tief und friert so gut wie nie zu. Er speichert die Sommerwärme, mildert den Frost und verlängert den Herbst."]],
+          [["Elevation","Höhenlage"],["Seneca Lake sits at 136 meters, and some vineyards climb to around 300. On the slopes, cold air slides down and away from the vines.","Der Seneca Lake liegt auf 136 Metern, manche Weinberge reichen bis etwa 300 Meter hinauf. An den Hängen fließt die Kaltluft nach unten ab, weg von den Reben."]],
+          [["Terroir","Terroir"],["Glaciers carved the lakes and left a patchwork of gravel, sand and clay over Devonian shale and limestone. The slate of the Mosel dates from the same period.","Gletscher haben die Seen ausgeschürft und ein Mosaik aus Kies, Sand und Ton hinterlassen, über Schiefer und Kalkstein aus dem Devon. Aus derselben Zeit stammt der Moselschiefer."]],
+          [["In September","Im September"],["Harvest is just getting going. The Riesling is usually still on the vine, so you can see it before you drink it.","Die Lese geht gerade los. Der Riesling hängt meist noch am Stock, ihr könnt ihn also erst anschauen und dann trinken."]]
+        ],
+        title:["Where we could taste","Wo wir probieren könnten"],
         lead:["Five ideas for the wine day. We'd pick two or three on the same lake, so there's time for lunch. Tap the hearts on your favorites.",
               "Fünf Ideen für den Weintag. Wir nehmen zwei oder drei am selben See, damit Zeit fürs Mittagessen bleibt. Tippt auf die Herzen bei euren Favoriten."],
         list:[

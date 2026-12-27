@@ -16,7 +16,9 @@ const cards = (list, big) => `<ul class="cards${big ? " big" : ""}">${list.map(c
 
 const bills = x => `<div class="bills"><ul>${x.cards.map(([id, name, text, url]) => `<li><button class="zoom" data-zoom="${id}" aria-label="${esc(t(T.zoom) + t(name))}"><img src="img/${id}.jpg" alt="" loading="lazy"></button><h4>${t(name)}</h4><p>${t(text)}</p>${watch(url, name)}<button class="heart" data-id="${id}" aria-pressed="${loved.has(id)}" aria-label="${esc(t(T.heart) + t(name))}">${heart}</button></li>`).join("")}</ul><p class="small">${t(x.small)}</p></div>`;
 
-const wineries = x => `<div class="extra"><h3>${t(x.title)}</h3><p class="lead">${t(x.lead)}</p><ul class="wines">${x.list.map(([id, name, lake, text, url]) => `<li><div><h4>${t(name)}</h4><p class="lake">${t(lake)}</p><p>${t(text)}</p>${watch(url, name, T.site, "↗")}</div><button class="heart" data-id="${id}" aria-pressed="${loved.has(id)}" aria-label="${esc(t(T.heart) + t(name))}">${heart}</button></li>`).join("")}</ul></div>`;
+const wineries = x => `<div class="wine"><div class="pour"><img src="img/whitewine.jpg" alt="${esc(t(x.alt))}" loading="lazy"><div><h3>${t(x.about)}</h3><p>${t(x.intro)}</p></div></div>
+    <div class="wrap"><dl>${x.facts.map(([a, b]) => `<div><dt>${t(a)}</dt><dd>${t(b)}</dd></div>`).join("")}</dl><h3>${t(x.title)}</h3><p class="lead">${t(x.lead)}</p>
+    <ul>${x.list.map(([id, name, lake, text, url]) => `<li><p class="lake">${t(lake)}</p><h4>${t(name)}</h4><p>${t(text)}</p>${watch(url, name, T.site, "↗")}<button class="heart" data-id="${id}" aria-pressed="${loved.has(id)}" aria-label="${esc(t(T.heart) + t(name))}">${heart}</button></li>`).join("")}</ul></div></div>`;
 
 // Static maps. The edges [west, south, east, north] must match the two pictures.
 const STATE = [-80, 40.35, -71.7, 45.2], CLOSE = [-77.25, 40.5, -72.7, 42.9];
@@ -70,7 +72,7 @@ function render() {
       <img class="wide" src="img/${s.img}.jpg" alt="${esc(t(s.alt))}" loading="lazy">
       <div class="chapter wrap"><p class="lead">${t(s.lead)}</p>
       <ol class="plan">${s.plan.map(([d, h, x]) => `<li><span>${t(d)}</span><b>${t(h)}</b><p>${t(x)}</p></li>`).join("")}</ol></div>${s.feature ? feature(s.feature) : ""}<div class="chapter wrap after">
-      ${cards([...s.cards, ...(s.more || [])], true)}${s.note ? `<p class="note">${t(s.note)}</p>` : ""}${s.wine ? wineries(s.wine) : ""}${s.extra ? `<div class="extra"><h3>${t(s.extra.title)}</h3><p class="lead">${t(s.extra.lead)}</p>${bills(s.extra)}<p class="note">${t(s.extra.note)}</p></div>` : ""}</div></section>`).join("") +
+      ${cards([...s.cards, ...(s.more || [])], true)}${s.note ? `<p class="note">${t(s.note)}</p>` : ""}${s.extra ? `<div class="extra"><h3>${t(s.extra.title)}</h3><p class="lead">${t(s.extra.lead)}</p>${bills(s.extra)}<p class="note">${t(s.extra.note)}</p></div>` : ""}</div>${s.wine ? wineries(s.wine) : ""}</section>`).join("") +
     `<section class="eat" id="eat"><div class="wrap"><h2>${t(T.eatTitle)}</h2><p class="lead">${t(T.eat)}</p>${cards(T.food, true)}<p class="lead" style="margin-top:36px">${t(T.foodNote)}</p></div></section>
     <section class="route wrap" id="route"><h2>${t(T.mapTitle)}</h2><p class="lead">${t(T.mapLead)}</p>${maps()}<ol class="stops">${T.route.map((r, i) => `<li style="--c:var(${T.stops[i].color})"><h3><span class="b">${i + 1}</span><a href="#${T.stops[i].id}">${t(T.stops[i].name)}</a></h3><p>${t(r.town)}<br>${t(T.stops[i].when)}</p>${r.side ? `<p>${t(r.side)}</p>` : ""}<p class="drive">🚗&nbsp; ${T.stops[i + 1] ? t(T.mapNext) + t(T.stops[i + 1].name) : t(T.mapHome)}<br><b>${t(r.time)}</b>, ${t(r.far)}</p></li>`).join("")}</ol><p class="home">✈️&nbsp; ${t(T.mapEnd)}</p></section>
     <section class="wish" id="wish"><div class="wrap"><h2>${t(T.wishTitle)}</h2><p class="lead" id="wishtext"></p><ul id="wishlist"></ul><button id="send">${t(T.send)}</button><p id="status" role="status" style="margin-top:12px"></p></div></section>
