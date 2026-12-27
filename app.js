@@ -9,7 +9,7 @@ const T = TRIP, all = [...T.stops.flatMap(s => [...s.cards, ...(s.more || []), .
 const heart = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3 15 3 8.8A4.8 4.8 0 0 1 12 6.500 4.800 4.800 0 0 1 21 8.800C21 15 12 20.500 12 20.500Z"/></svg>';
 // Widen the last cards so the bottom row of the 4-column grid is always full.
 const wideCard = (i, n) => { if (n === 3) return i > 0; const r = (n - 5) % 4; return (n === 4 && i === 3) || n > 5 && ((r === 2 && i >= n - 2) || (r === 3 && i === n - 1)); };
-const watch = (url, name, label = T.watch, icon = "▶") => url ? `<a class="watch" href="${esc(url)}" target="_blank" rel="noopener" aria-label="${esc(t(label) + ": " + t(name))}">${icon}&nbsp; ${t(label)}</a>` : "";
+const watch = (url, name) => url ? `<a class="watch" href="${esc(url)}" target="_blank" rel="noopener" aria-label="${esc(t(T.watch) + ": " + t(name))}">▶&nbsp; ${t(T.watch)}</a>` : "";
 const card = ([id, name, text, url], i, list) => `<li${wideCard(i, list.length) ? ` class="w2${list.length === 3 ? " three" : ""}"` : ""}><div class="pic"><button class="zoom" data-zoom="${id}" aria-label="${esc(t(T.zoom) + t(name))}"><img src="img/${id}.jpg" alt="" loading="lazy"></button><button class="heart" data-id="${id}" aria-pressed="${loved.has(id)}" aria-label="${esc(t(T.heart) + t(name))}">${heart}</button></div><div><h3>${t(name)}</h3><p>${t(text)}</p>${watch(url, name)}</div></li>`;
 const feature = f => `<aside class="feature"><img src="img/${f.img}.jpg" alt="${esc(t(f.alt))}" loading="lazy"><div><p class="date">${t(f.when)}</p><h3>${t(f.name)}</h3><p>${t(f.text)}</p><p><b>${t(f.tip)}</b></p><p class="small">${t(f.small)}</p></div></aside>`;
 const cards = (list, big) => `<ul class="cards${big ? " big" : ""}">${list.map(card).join("")}</ul>`;
@@ -17,8 +17,9 @@ const cards = (list, big) => `<ul class="cards${big ? " big" : ""}">${list.map(c
 const bills = x => `<div class="bills"><ul>${x.cards.map(([id, name, text, url]) => `<li><button class="zoom" data-zoom="${id}" aria-label="${esc(t(T.zoom) + t(name))}"><img src="img/${id}.jpg" alt="" loading="lazy"></button><h4>${t(name)}</h4><p>${t(text)}</p>${watch(url, name)}<button class="heart" data-id="${id}" aria-pressed="${loved.has(id)}" aria-label="${esc(t(T.heart) + t(name))}">${heart}</button></li>`).join("")}</ul><p class="small">${t(x.small)}</p></div>`;
 
 const wineries = x => `<div class="wine"><div class="pour"><img src="img/whitewine.jpg" alt="${esc(t(x.alt))}" loading="lazy"><div><h3>${t(x.about)}</h3><p>${t(x.intro)}</p></div></div>
-    <div class="wrap"><dl>${x.facts.map(([a, b]) => `<div><dt>${t(a)}</dt><dd>${t(b)}</dd></div>`).join("")}</dl><h3>${t(x.title)}</h3><p class="lead">${t(x.lead)}</p>
-    <ul>${x.list.map(([id, name, lake, text, url]) => `<li><p class="lake">${t(lake)}</p><h4>${t(name)}</h4><p>${t(text)}</p>${watch(url, name, T.site, "↗")}<button class="heart" data-id="${id}" aria-pressed="${loved.has(id)}" aria-label="${esc(t(T.heart) + t(name))}">${heart}</button></li>`).join("")}</ul></div></div>`;
+    <div class="wrap"><dl>${x.facts.map(([a, b]) => `<div><dt>${t(a)}</dt><dd>${t(b)}</dd></div>`).join("")}</dl>
+    <div class="taste"><img src="img/lakes.svg" alt="${esc(t(x.mapAlt))}" loading="lazy"><div><h3>${t(x.title)}</h3><p>${t(x.lead)}</p></div></div>
+    <ol>${x.list.map(([id, name, logo, text, url], i) => `<li><span class="b">${i + 1}</span><a href="${esc(url)}" target="_blank" rel="noopener"><img src="img/wineries/${logo}" alt="${esc(t(name))}" loading="lazy"></a><p>${t(text)}</p><button class="heart" data-id="${id}" aria-pressed="${loved.has(id)}" aria-label="${esc(t(T.heart) + t(name))}">${heart}</button></li>`).join("")}</ol></div></div>`;
 
 // Static maps. The edges [west, south, east, north] must match the two pictures.
 const STATE = [-80, 40.35, -71.7, 45.2], CLOSE = [-77.25, 40.5, -72.7, 42.9];

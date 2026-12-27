@@ -100,28 +100,25 @@ const TRIP = {
             ["watkinsbridge",["Gorge trails","Schluchtenwege"],["Old stone bridges, moss and cool air.","Alte Steinbrücken, Moos und kühle Luft."]]],
       note:["The Ithaca Farmers Market usually runs Saturday and Sunday. To catch it, we'd skip the Hudson bonus night and leave early on Sunday the 12th.",
             "Der Bauernmarkt in Ithaca ist normalerweise samstags und sonntags. Wenn wir hinwollen, lassen wir die Extranacht am Hudson weg und fahren am Sonntag, dem 12., früh los."],
-      // Wineries: id, name, lake, text, website
+      // Wineries: id, name, logo, text, website. The order matches the numbers on img/lakes.svg (tools/lakes.py)
       wine:{ alt:["A cold glass of white wine, misted with condensation","Ein kaltes, beschlagenes Glas Weißwein"],
-        about:["For the wine nerds","Für die Weinkenner"],
-        intro:["This is Riesling country. The region made its name with it, from bone-dry to dessert-sweet: lime, green apple, wet stone and plenty of acidity.",
-               "Hier ist Riesling-Land. Damit hat sich die Region ihren Namen gemacht, von knochentrocken bis edelsüß: Limette, grüner Apfel, nasser Stein und viel Säure."],
+        about:["Riesling country","Riesling-Land"],
+        intro:["Cool climate, deep lakes, crisp wines.","Kühles Klima, tiefe Seen, frische Weine."],
         facts:[
-          [["Grapes","Rebsorten"],["Riesling comes first. For red, look for Cabernet Franc. There's also Gewürztraminer, Chardonnay and good sparkling wine.","Riesling steht an erster Stelle. Beim Rotwein ist es Cabernet Franc. Dazu kommen Gewürztraminer, Chardonnay und guter Schaumwein."]],
-          [["Climate","Klima"],["Cool and continental, with serious winters. The cool nights keep the wines fresh and light on their feet.","Kühl und kontinental, mit richtigen Wintern. Die kühlen Nächte halten die Weine frisch und schlank."]],
-          [["The lakes","Die Seen"],["The secret weapon. Seneca Lake is almost 190 meters deep and hardly ever freezes. It stores the summer heat, softens the frost and stretches the autumn.","Die Geheimwaffe. Der Seneca Lake ist fast 190 Meter tief und friert so gut wie nie zu. Er speichert die Sommerwärme, mildert den Frost und verlängert den Herbst."]],
-          [["Elevation","Höhenlage"],["Seneca Lake sits at 136 meters, and some vineyards climb to around 300. On the slopes, cold air slides down and away from the vines.","Der Seneca Lake liegt auf 136 Metern, manche Weinberge reichen bis etwa 300 Meter hinauf. An den Hängen fließt die Kaltluft nach unten ab, weg von den Reben."]],
-          [["Terroir","Terroir"],["Glaciers carved the lakes and left a patchwork of gravel, sand and clay over Devonian shale and limestone. The slate of the Mosel dates from the same period.","Gletscher haben die Seen ausgeschürft und ein Mosaik aus Kies, Sand und Ton hinterlassen, über Schiefer und Kalkstein aus dem Devon. Aus derselben Zeit stammt der Moselschiefer."]],
-          [["In September","Im September"],["Harvest is just getting going. The Riesling is usually still on the vine, so you can see it before you drink it.","Die Lese geht gerade los. Der Riesling hängt meist noch am Stock, ihr könnt ihn also erst anschauen und dann trinken."]]
+          [["Riesling","Riesling"],["dry to sweet, plus Cabernet Franc","trocken bis süß, dazu Cabernet Franc"]],
+          [["190 m","190 m"],["deep: Seneca Lake keeps the vines warm","tief: Der Seneca Lake wärmt die Reben"]],
+          [["300 m","300 m"],["up: roughly where the highest vines grow","hoch: etwa so weit hinauf wachsen die Reben"]],
+          [["Devonian","Devon"],["shale, as old as the Mosel's slate","Schiefer, so alt wie der an der Mosel"]]
         ],
-        title:["Where we could taste","Wo wir probieren könnten"],
-        lead:["Five ideas for the wine day. We'd pick two or three on the same lake, so there's time for lunch. Tap the hearts on your favorites.",
-              "Fünf Ideen für den Weintag. Wir nehmen zwei oder drei am selben See, damit Zeit fürs Mittagessen bleibt. Tippt auf die Herzen bei euren Favoriten."],
+        title:["Five to try","Fünf zum Probieren"],
+        lead:["We'd pick two or three on one lake, plus lunch.","Wir nehmen zwei oder drei an einem See, plus Mittagessen."],
+        mapAlt:["Map of the Finger Lakes with the five wineries: 1, 2 and 3 on Seneca Lake, 4 and 5 on Keuka Lake","Karte der Finger Lakes mit den fünf Weingütern: 1, 2 und 3 am Seneca Lake, 4 und 5 am Keuka Lake"],
         list:[
-          ["wine-wiemer",["Hermann J. Wiemer","Hermann J. Wiemer"],["Seneca Lake","Seneca Lake"],["Founded in 1979 by a winemaker from the Mosel, and famous for its dry Riesling.","1979 von einem Winzer von der Mosel gegründet und berühmt für trockenen Riesling."],"https://www.wiemer.com/"],
-          ["wine-wagner",["Wagner Vineyards","Wagner Vineyards"],["Seneca Lake","Seneca Lake"],["Wine plus lunch: the Ginny Lee Café looks right out over the lake.","Wein und Mittagessen: Das Ginny Lee Café hat einen herrlichen Blick auf den See."],"https://www.wagnervineyards.com/"],
-          ["wine-ravines",["Ravines Wine Cellars","Ravines Wine Cellars"],["Seneca Lake","Seneca Lake"],["A small family winery with bone-dry Riesling, at the north end of the lake.","Ein kleines Familienweingut mit knochentrockenem Riesling, am Nordende des Sees."],"https://ravineswine.com/"],
-          ["wine-frank",["Dr. Konstantin Frank","Dr. Konstantin Frank"],["Keuka Lake","Keuka Lake"],["The pioneer: here since 1958, still in the family, high above the water.","Der Pionier: seit 1958 hier, bis heute in Familienhand, hoch über dem Wasser."],"https://www.drfrankwines.com/"],
-          ["wine-weis",["Weis Vineyards","Weis Vineyards"],["Keuka Lake","Keuka Lake"],["Hans Peter Weis grew up at his family's winery in Zell on the Mosel. You can probably order in German.","Hans Peter Weis ist im Weingut seiner Familie in Zell an der Mosel aufgewachsen. Bestellen geht also vermutlich auch auf Deutsch."],"https://www.weisvineyards.com/"]
+          ["wine-wiemer",["Hermann J. Wiemer","Hermann J. Wiemer"],"wiemer.png",["Founded by a Mosel winemaker","Von einem Mosel-Winzer gegründet"],"https://www.wiemer.com/"],
+          ["wine-wagner",["Wagner Vineyards","Wagner Vineyards"],"wagner.png",["Lunch with a lake view","Mittagessen mit Seeblick"],"https://www.wagnervineyards.com/"],
+          ["wine-ravines",["Ravines Wine Cellars","Ravines Wine Cellars"],"ravines.svg",["Bone-dry Riesling","Knochentrockener Riesling"],"https://ravineswine.com/"],
+          ["wine-frank",["Dr. Konstantin Frank","Dr. Konstantin Frank"],"frank.png",["The pioneer, since 1958","Der Pionier, seit 1958"],"https://www.drfrankwines.com/"],
+          ["wine-weis",["Weis Vineyards","Weis Vineyards"],"weis.svg",["Winemaker from Zell on the Mosel","Winzer aus Zell an der Mosel"],"https://www.weisvineyards.com/"]
         ]}},
     { id:"catskills", color:"--purple", img:"woodstockview", alt:["Overlook Mountain seen from Woodstock in early fall","Overlook Mountain, von Woodstock aus gesehen, im Frühherbst"],
       name:["Catskills","Catskills"], when:["September 16–20, 4 nights","16.–20. September, 4 Nächte"],
@@ -223,10 +220,10 @@ const TRIP = {
     ["us/suitcase",["Bags packed. See you soon!","Koffer gepackt. Bis bald!"]]
   ],
   bye:["See you soon! Love, Celia & Tal","Bis bald! Eure Celia & Tal"],
-  credits:["Photo credits","Bildnachweise"], creditNote:["Photos are resized, and some are cropped on screen. The link preview picture is based on the Statue of Liberty photo and shared under the same license. Maps: elevation from Terrain Tiles (Mapzen, USGS and others), lakes and borders from Natural Earth. Driving times from OSRM and © OpenStreetMap contributors.","Fotos verkleinert und teils im Ausschnitt gezeigt. Das Vorschaubild für Links basiert auf dem Foto der Freiheitsstatue und steht unter derselben Lizenz. Karten: Höhendaten von Terrain Tiles (Mapzen, USGS und andere), Seen und Grenzen von Natural Earth. Fahrzeiten von OSRM und © OpenStreetMap-Mitwirkenden."],
+  credits:["Photo credits","Bildnachweise"], creditNote:["Photos are resized, and some are cropped on screen. The link preview picture is based on the Statue of Liberty photo and shared under the same license. Maps: elevation from Terrain Tiles (Mapzen, USGS and others), lakes and borders from Natural Earth. Winery map: © OpenStreetMap contributors. Winery logos belong to the wineries. Driving times from OSRM and © OpenStreetMap contributors.","Fotos verkleinert und teils im Ausschnitt gezeigt. Das Vorschaubild für Links basiert auf dem Foto der Freiheitsstatue und steht unter derselben Lizenz. Karten: Höhendaten von Terrain Tiles (Mapzen, USGS und andere), Seen und Grenzen von Natural Earth. Weingutkarte: © OpenStreetMap-Mitwirkende. Die Logos gehören den Weingütern. Fahrzeiten von OSRM und © OpenStreetMap-Mitwirkenden."],
   other:["Deutsch","English"], heart:["Add to wish list: ","Auf die Wunschliste: "],
   heroAlt:["The Statue of Liberty under a cloudy blue sky","Die Freiheitsstatue vor blauem Himmel mit Wolken"],
   zoom:["Enlarge photo: ","Foto vergrößern: "], prev:["Previous photo","Vorheriges Foto"], next:["Next photo","Nächstes Foto"], close:["Close","Schließen"],
-  watch:["Watch the video","Video ansehen"], site:["Website","Website"],
+  watch:["Watch the video","Video ansehen"],
   nav:["Eat","Essen"]
 };
