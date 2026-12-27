@@ -216,6 +216,6 @@ const TRIP = {
   other:["Deutsch","English"],
   heroAlt:["The Statue of Liberty under a cloudy blue sky","Die Freiheitsstatue vor blauem Himmel mit Wolken"],
   zoom:["Enlarge photo: ","Foto vergrößern: "], prev:["Previous photo","Vorheriges Foto"], next:["Next photo","Nächstes Foto"], close:["Close","Schließen"],
-  watch:["Watch the video","Video ansehen"], visit:["Website","Website"],
+  watch:["Watch the video","Video ansehen"], visit:["Web","Web"],
   nav:["Eat","Essen"]
 };
