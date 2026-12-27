@@ -16,9 +16,8 @@ const cards = (list, big) => `<ul class="cards${big ? " big" : ""}">${list.map(c
 
 const bills = x => `<div class="bills"><ul>${x.cards.map(([id, name, text, url]) => `<li><button class="zoom" data-zoom="${id}" aria-label="${esc(t(T.zoom) + t(name))}"><img src="img/${id}.jpg" alt="" loading="lazy"></button><h4>${t(name)}</h4><p>${t(text)}</p>${watch(url, name)}<button class="heart" data-id="${id}" aria-pressed="${loved.has(id)}" aria-label="${esc(t(T.heart) + t(name))}">${heart}</button></li>`).join("")}</ul><p class="small">${t(x.small)}</p></div>`;
 
-const wineries = x => `<div class="wine"><div class="pour"><img src="img/whitewine.jpg" alt="${esc(t(x.alt))}" loading="lazy"><div><h3>${t(x.about)}</h3><p>${t(x.intro)}</p></div></div>
-    <div class="wrap"><dl>${x.facts.map(([a, b]) => `<div><dt>${t(a)}</dt><dd>${t(b)}</dd></div>`).join("")}</dl>
-    <div class="taste"><img src="img/lakes.svg" alt="${esc(t(x.mapAlt))}" loading="lazy"><div><h3>${t(x.title)}</h3><p>${t(x.lead)}</p></div></div>
+const wineries = x => `<div class="wine"><div class="pour"><img src="img/whitewine.jpg" alt="${esc(t(x.alt))}" loading="lazy"><div><h3>${t(x.about)}</h3><p>${t(x.intro)}</p><dl>${x.facts.map(([a, b]) => `<div><dt>${t(a)}</dt><dd>${t(b)}</dd></div>`).join("")}</dl></div></div>
+    <div class="wrap taste"><img src="img/lakes.svg" alt="${esc(t(x.mapAlt))}" loading="lazy">
     <ol>${x.list.map(([id, name, logo, text, url], i) => `<li><span class="b">${i + 1}</span><a href="${esc(url)}" target="_blank" rel="noopener"><img src="img/wineries/${logo}" alt="${esc(t(name))}" loading="lazy"></a><p>${t(text)}</p><button class="heart" data-id="${id}" aria-pressed="${loved.has(id)}" aria-label="${esc(t(T.heart) + t(name))}">${heart}</button></li>`).join("")}</ol></div></div>`;
 
 // Static maps. The edges [west, south, east, north] must match the two pictures.

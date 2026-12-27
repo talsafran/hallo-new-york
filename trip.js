@@ -110,8 +110,6 @@ const TRIP = {
           [["300 m","300 m"],["up: roughly where the highest vines grow","hoch: etwa so weit hinauf wachsen die Reben"]],
           [["Devonian","Devon"],["shale, as old as the Mosel's slate","Schiefer, so alt wie der an der Mosel"]]
         ],
-        title:["Five to try","Fünf zum Probieren"],
-        lead:["We'd pick two or three on one lake, plus lunch.","Wir nehmen zwei oder drei an einem See, plus Mittagessen."],
         mapAlt:["Map of the Finger Lakes with the five wineries: 1, 2 and 3 on Seneca Lake, 4 and 5 on Keuka Lake","Karte der Finger Lakes mit den fünf Weingütern: 1, 2 und 3 am Seneca Lake, 4 und 5 am Keuka Lake"],
         list:[
           ["wine-wiemer",["Hermann J. Wiemer","Hermann J. Wiemer"],"wiemer.png",["Founded by a Mosel winemaker","Von einem Mosel-Winzer gegründet"],"https://www.wiemer.com/"],
