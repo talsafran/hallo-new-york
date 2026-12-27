@@ -6,7 +6,7 @@ const TRIP = {
   sub: ["September 7–20, 2027. One big city, a lot of waterfalls, even more Riesling.",
         "7.–20. September 2027. Eine große Stadt, viele Wasserfälle und noch mehr Riesling."],
   // letter, name, color (couples share one)
-  riders: [["C","Celia","--red"],["T","Tal","--red"],["W","Wilhelm","--orange"],["A","Angelika","--orange"],["V","Valerie","--green"],["A","Alicia","--purple"],["B",["Ben (maybe!)","Ben (vielleicht!)"],"--purple"]],
+  riders: [["C","Celia","--red"],["T","Tal","--red"],["W","Wilhelm","--blue"],["A","Angelika","--blue"],["V","Valerie","--green"],["A","Alicia","--purple"],["B",["Ben (maybe!)","Ben (vielleicht!)"],"--purple"]],
   introTitle: ["Thirteen nights, four stops", "Dreizehn Nächte, vier Stationen"],
   intro: ["This is the rough plan, and everything can still change. Tap the heart on anything you'd love to do, then send us your list from the bottom of the page.",
           "Das ist der grobe Plan, alles kann sich noch ändern. Tippt auf das Herz bei allem, worauf ihr Lust habt, und schickt uns unten auf der Seite eure Liste."],
@@ -51,20 +51,20 @@ const TRIP = {
         lead:["One evening in a red velvet seat, if you feel like it. Wednesday would fit well. Tap the heart on your favorite and we'll look for tickets.",
               "Ein Abend im roten Samtsessel, wenn ihr Lust habt. Der Mittwoch würde gut passen. Tippt auf das Herz bei eurem Favoriten, und wir schauen nach Karten."],
         cards:[
-          ["bill-lionking",["The Lion King","Der König der Löwen"],["The big classic, with giant puppets and songs by Elton John. Easy to follow, even in English.","Der große Klassiker, mit riesigen Tierfiguren und Musik von Elton John. Auch auf Englisch leicht zu verstehen."]],
-          ["bill-wicked",["Wicked","Wicked"],["The witches of Oz, before Dorothy showed up.","Die Hexen von Oz, bevor Dorothy auftauchte."]],
-          ["bill-chicago",["Chicago","Chicago"],["Jazz, murder and very good dancing.","Jazz, Mord und großartiger Tanz."]],
-          ["bill-hamilton",["Hamilton","Hamilton"],["American history as hip-hop. Brilliant, but the English is very fast.","Amerikanische Geschichte als Hip-Hop. Genial, aber das Englisch ist sehr schnell."]]
+          ["bill-lionking",["The Lion King","Der König der Löwen"],["The big classic, with giant puppets and songs by Elton John. Easy to follow, even in English.","Der große Klassiker, mit riesigen Tierfiguren und Musik von Elton John. Auch auf Englisch leicht zu verstehen."],"https://www.youtube.com/watch?v=PApM8iQndTM"],
+          ["bill-wicked",["Wicked","Wicked"],["The witches of Oz, before Dorothy showed up.","Die Hexen von Oz, bevor Dorothy auftauchte."],"https://www.youtube.com/watch?v=892WcfyW7Yw"],
+          ["bill-chicago",["Chicago","Chicago"],["Jazz, murder and very good dancing.","Jazz, Mord und großartiger Tanz."],"https://www.youtube.com/watch?v=jfVloQwuO0I"],
+          ["bill-hamilton",["Hamilton","Hamilton"],["American history as hip-hop. Brilliant, but the English is very fast.","Amerikanische Geschichte als Hip-Hop. Genial, aber das Englisch ist sehr schnell."],"https://www.youtube.com/watch?v=49Sn-6gPnwM"]
         ],
         small:["These covers were drawn just for this page. At the theater you get the real Playbill, free.","Diese Hefte sind extra für diese Seite gezeichnet. Das echte Playbill gibt es im Theater, gratis."],
         note:["All four are playing now. We'll check the September 2027 dates before we book.","Alle vier laufen zurzeit. Vor dem Buchen prüfen wir die Termine für September 2027."]}
     },
-    { id:"hudson", color:"--orange", img:"harrimanlake", alt:["A lake in Harriman State Park in autumn colors","Ein See im Harriman State Park in Herbstfarben"],
+    { id:"hudson", color:"--blue", img:"harrimanlake", alt:["A lake in Harriman State Park in autumn colors","Ein See im Harriman State Park in Herbstfarben"],
       name:["Hudson Valley","Hudson Valley"], when:["September 10–12 or 13, 2–3 nights","10.–12. oder 13. September, 2–3 Nächte"],
       lead:["About an hour north of Manhattan the skyscrapers stop and the cliffs begin. We stay in Rockland County, and on Saturday we party.",
             "Etwa eine Stunde nördlich von Manhattan enden die Wolkenkratzer und die Felsen beginnen. Wir wohnen in Rockland County, und am Samstag wird gefeiert."],
       plan:[
-        [["Friday","Freitag"],["A short hike","Eine kleine Wanderung"],["Hook Mountain is a good candidate: a proper Hudson view without a whole day of climbing.","Hook Mountain bietet sich an: ein echter Hudson-Blick, ohne den ganzen Tag zu klettern."]],
+        [["Friday","Freitag"],["A short hike","Eine kleine Wanderung"],["An easy trail with a proper Hudson view, without a whole day of climbing.","Ein leichter Weg mit echtem Hudson-Blick, ohne den ganzen Tag zu klettern."]],
         [["Saturday","Samstag"],["Wedding party in Tenafly","Hochzeitsfeier in Tenafly"],["The big night. Nothing else on the schedule.","Der große Abend. Sonst steht nichts auf dem Programm."]],
         [["Sunday, optional","Sonntag, optional"],["Harriman and Bear Mountain","Harriman und Bear Mountain"],["A bonus night here for lakes, forest and the big view. Or we go straight to the Finger Lakes.","Eine Extranacht für Seen, Wald und die große Aussicht. Oder wir fahren direkt zu den Finger Lakes."]]
       ],
@@ -73,13 +73,12 @@ const TRIP = {
         name:["We're going to a wedding party!","Wir gehen auf eine Hochzeitsfeier!"],
         text:["A wedding celebration in Tenafly, New Jersey, at a friend's house. \"House\" is an understatement: you're about to see how big American homes can get.",
               "Eine Hochzeitsfeier in Tenafly, New Jersey, im Haus eines Freundes. \"Haus\" ist untertrieben: Ihr werdet sehen, wie groß man in Amerika wohnen kann."],
-        tip:["Pack something elegant, and shoes you can dance in.","Packt etwas Elegantes ein, und Schuhe, in denen man tanzen kann."],
+        tip:["Pack something elegant.","Packt etwas Elegantes ein."],
         small:["Photo for the mood. The real place will be a surprise.","Foto nur zur Einstimmung. Das echte Haus bleibt eine Überraschung."]},
       cards:[
         ["kanawauke",["Harriman State Park","Harriman State Park"],["Dozens of lakes and forest trails. The full color comes in October.","Dutzende Seen und Waldwege. Die volle Farbenpracht kommt im Oktober."]],
         ["bearfall",["Bear Mountain","Bear Mountain"],["Hills as far as you can see, and the Appalachian Trail runs right over the top.","Hügel bis zum Horizont, und der Appalachian Trail führt direkt über den Gipfel."]],
-        ["hook",["Hook Mountain","Hook Mountain"],["The wide Hudson, all the way down.","Der breite Hudson, so weit das Auge reicht."]],
-        ["bakery",["Rockland Bakery!!!","Rockland Bakery!!!"],["Put on gloves, grab a paper bag and pick your bagels in the bakery itself, hot off the conveyor belt.","Handschuhe an, Papiertüte schnappen und die Bagels direkt in der Backstube holen, heiß vom Förderband."]]
+        ["bakery",["Rockland Bakery!!!","Rockland Bakery!!!"],["Put on gloves, grab a paper bag and pick your bagels in the bakery itself, hot off the conveyor belt.","Handschuhe an, Papiertüte schnappen und die Bagels direkt in der Backstube holen, heiß vom Förderband."],"https://www.youtube.com/watch?v=Ut1SR_zpt2Q"]
       ]},
     { id:"lakes", color:"--green", img:"vineyard", alt:["Sunrise over a vineyard in the Finger Lakes","Sonnenaufgang über einem Weinberg in den Finger Lakes"],
       name:["Finger Lakes","Finger Lakes"], when:["September 12 or 13–16, 3–4 nights","12. oder 13.–16. September, 3–4 Nächte"],
@@ -93,14 +92,25 @@ const TRIP = {
       cards:[
         ["watkins",["Watkins Glen","Watkins Glen"],["A stone path along, over and behind the waterfalls. Lots of steps, all worth it.","Ein Steinweg an den Wasserfällen entlang, darüber und dahinter. Viele Stufen, jede lohnt sich."]],
         ["taughannock",["Taughannock Falls","Taughannock Falls"],["65 meters, taller than Niagara, and an easy walk in.","65 Meter, höher als die Niagarafälle, und leicht zu erreichen."]],
-        ["riesling",["Riesling tasting","Riesling-Verkostung"],["Hermann J. Wiemer's founder came from the Mosel. Dr. Konstantin Frank on Keuka Lake is the other classic.","Der Gründer von Hermann J. Wiemer kam von der Mosel. Der andere Klassiker ist Dr. Konstantin Frank am Keuka Lake."]],
+        ["riesling",["Riesling tasting","Riesling-Verkostung"],["The grape you know from home, with an American accent. Our favorite candidates are just below.","Die Traube kennt ihr von zu Hause, hier mit amerikanischem Akzent. Unsere Kandidaten stehen gleich hier unten."]],
         ["buttermilk",["Buttermilk Falls","Buttermilk Falls"],["Layered rock and forest, right at the edge of Ithaca.","Geschichteter Fels und Wald, direkt am Rand von Ithaca."]],
         ["cornell",["Cornell University","Cornell University"],["A campus on a hill, with gorges running through it.","Ein Campus auf dem Hügel, durchzogen von Schluchten."]]
       ],
       more:[["market",["Ithaca Farmers Market","Bauernmarkt in Ithaca"],["Right on the water, but only on weekends.","Direkt am Wasser, aber nur am Wochenende."]],
             ["watkinsbridge",["Gorge trails","Schluchtenwege"],["Old stone bridges, moss and cool air.","Alte Steinbrücken, Moos und kühle Luft."]]],
       note:["The Ithaca Farmers Market usually runs Saturday and Sunday. To catch it, we'd skip the Hudson bonus night and leave early on Sunday the 12th.",
-            "Der Bauernmarkt in Ithaca ist normalerweise samstags und sonntags. Wenn wir hinwollen, lassen wir die Extranacht am Hudson weg und fahren am Sonntag, dem 12., früh los."]},
+            "Der Bauernmarkt in Ithaca ist normalerweise samstags und sonntags. Wenn wir hinwollen, lassen wir die Extranacht am Hudson weg und fahren am Sonntag, dem 12., früh los."],
+      // Wineries: id, name, lake, text, website
+      wine:{ title:["Where we could taste","Wo wir probieren könnten"],
+        lead:["Five ideas for the wine day. We'd pick two or three on the same lake, so there's time for lunch. Tap the hearts on your favorites.",
+              "Fünf Ideen für den Weintag. Wir nehmen zwei oder drei am selben See, damit Zeit fürs Mittagessen bleibt. Tippt auf die Herzen bei euren Favoriten."],
+        list:[
+          ["wine-wiemer",["Hermann J. Wiemer","Hermann J. Wiemer"],["Seneca Lake","Seneca Lake"],["Founded in 1979 by a winemaker from the Mosel, and famous for its dry Riesling.","1979 von einem Winzer von der Mosel gegründet und berühmt für trockenen Riesling."],"https://www.wiemer.com/"],
+          ["wine-wagner",["Wagner Vineyards","Wagner Vineyards"],["Seneca Lake","Seneca Lake"],["Wine plus lunch: the Ginny Lee Café looks right out over the lake.","Wein und Mittagessen: Das Ginny Lee Café hat einen herrlichen Blick auf den See."],"https://www.wagnervineyards.com/"],
+          ["wine-ravines",["Ravines Wine Cellars","Ravines Wine Cellars"],["Seneca Lake","Seneca Lake"],["A small family winery with bone-dry Riesling, at the north end of the lake.","Ein kleines Familienweingut mit knochentrockenem Riesling, am Nordende des Sees."],"https://ravineswine.com/"],
+          ["wine-frank",["Dr. Konstantin Frank","Dr. Konstantin Frank"],["Keuka Lake","Keuka Lake"],["The pioneer: here since 1958, still in the family, high above the water.","Der Pionier: seit 1958 hier, bis heute in Familienhand, hoch über dem Wasser."],"https://www.drfrankwines.com/"],
+          ["wine-weis",["Weis Vineyards","Weis Vineyards"],["Keuka Lake","Keuka Lake"],["Hans Peter Weis grew up at his family's winery in Zell on the Mosel. You can probably order in German.","Hans Peter Weis ist im Weingut seiner Familie in Zell an der Mosel aufgewachsen. Bestellen geht also vermutlich auch auf Deutsch."],"https://www.weisvineyards.com/"]
+        ]}},
     { id:"catskills", color:"--purple", img:"woodstockview", alt:["Overlook Mountain seen from Woodstock in early fall","Overlook Mountain, von Woodstock aus gesehen, im Frühherbst"],
       name:["Catskills","Catskills"], when:["September 16–20, 4 nights","16.–20. September, 4 Nächte"],
       lead:["Round green mountains, clear streams, excellent dinners. A soft landing before the flight home.",
@@ -141,12 +151,12 @@ const TRIP = {
   send:["Send my list","Meine Liste schicken"], copied:["Copied. Now paste it into a message to us.","Kopiert. Jetzt in eine Nachricht an uns einfügen."],
   copyFail:["Couldn't copy. A screenshot works too.","Kopieren hat nicht geklappt. Ein Screenshot geht auch."],
   wishMsg:["My New York wish list:","Meine New-York-Wunschliste:"],
-  // The maps (img/map-state.jpg and img/map-route.jpg). Times are rough, without traffic.
+  // The maps (img/map-state.svg and img/map-route.svg, drawn by tools/map.py). Times are rough, without traffic.
   mapTitle:["The whole route","Die ganze Route"],
-  mapLead:["One big loop through New York State: city, river, lakes, mountains. Driving times are approximate, without traffic or snack stops.",
-           "Eine große Runde durch den Bundesstaat New York: Stadt, Fluss, Seen, Berge. Die Fahrzeiten sind ungefähre Werte, ohne Stau und Snackpausen."],
+  mapLead:["One big loop through New York State: city, river, lakes, mountains. Driving times are approximate, without traffic or snack stops. The lines are simplified, like on a subway map.",
+           "Eine große Runde durch den Bundesstaat New York: Stadt, Fluss, Seen, Berge. Die Fahrzeiten sind ungefähre Werte, ohne Stau und Snackpausen. Die Linien sind vereinfacht, wie auf einem U-Bahn-Plan."],
   mapState:["New York State","Bundesstaat New York"],
-  mapAlt:[["Terrain map of New York State with a box around our route","Geländekarte des Bundesstaats New York mit einem Rahmen um unsere Route"],
+  mapAlt:[["Map of New York State with a box around our route","Karte des Bundesstaats New York mit einem Rahmen um unsere Route"],
           ["Close-up of our route with mountains, lakes and highlights","Nahansicht unserer Route mit Bergen, Seen und Höhepunkten"]],
   mapNext:["Next stop: ","Nächster Stopp: "], mapHome:["To the airport","Zum Flughafen"],
   // One per stop: position [lat, lng], town, then the drive from here to the next stop
@@ -160,14 +170,14 @@ const TRIP = {
   mapEnd:["Fly home, September 20","Rückflug, 20. September"],
   // Highlights on the close-up: position, symbol, name, side the name goes on
   spots:[
-    [[42.660,-76.905],"🍇",["Riesling country","Riesling-Land"],"r"],
+    [[42.750,-76.905],"🍇",["Riesling country","Riesling-Land"],"r"],
     [[42.376,-76.873],"🏞️",["Watkins Glen","Watkins Glen"],"b"],
-    [[42.545,-76.599],"💦",["Taughannock Falls","Taughannock Falls"],"r"],
+    [[42.610,-76.620],"💦",["Taughannock Falls","Taughannock Falls"],"r"],
     [[42.193,-74.063],"💦",["Kaaterskill Falls","Kaaterskill Falls"],"r"],
     [[42.030,-74.090],"🎸",["Woodstock","Woodstock"],"r"],
     [[41.950,-74.600],"🍄",["Mushrooms","Pilze"],"l"],
-    [[41.270,-74.090],"🥾",["Harriman and Bear Mountain","Harriman und Bear Mountain"],"l"],
-    [[40.925,-73.963],"💃",["Wedding party","Hochzeitsfeier"],"l"]
+    [[41.340,-74.460],"🥾",["Harriman and Bear Mountain","Harriman und Bear Mountain"],"l"],
+    [[40.925,-73.850],"🥂",["Wedding party","Hochzeitsfeier"],"r"]
   ],
   knowTitle:["Before you pack","Vor dem Packen"],
   know:[
@@ -201,9 +211,10 @@ const TRIP = {
     ["us/suitcase",["Bags packed. See you soon!","Koffer gepackt. Bis bald!"]]
   ],
   bye:["See you soon! Love, Celia & Tal","Bis bald! Eure Celia & Tal"],
-  credits:["Photo credits","Bildnachweise"], creditNote:["Photos are resized, and some are cropped on screen. Maps: elevation from Terrain Tiles (Mapzen, USGS and others), lakes and borders from Natural Earth, driving routes from OSRM and © OpenStreetMap contributors.","Fotos verkleinert und teils im Ausschnitt gezeigt. Karten: Höhendaten von Terrain Tiles (Mapzen, USGS und andere), Seen und Grenzen von Natural Earth, Fahrstrecken von OSRM und © OpenStreetMap-Mitwirkenden."],
+  credits:["Photo credits","Bildnachweise"], creditNote:["Photos are resized, and some are cropped on screen. Maps: elevation from Terrain Tiles (Mapzen, USGS and others), lakes and borders from Natural Earth. Driving times from OSRM and © OpenStreetMap contributors.","Fotos verkleinert und teils im Ausschnitt gezeigt. Karten: Höhendaten von Terrain Tiles (Mapzen, USGS und andere), Seen und Grenzen von Natural Earth. Fahrzeiten von OSRM und © OpenStreetMap-Mitwirkenden."],
   other:["Deutsch","English"], heart:["Add to wish list: ","Auf die Wunschliste: "],
   heroAlt:["The Statue of Liberty under a cloudy blue sky","Die Freiheitsstatue vor blauem Himmel mit Wolken"],
   zoom:["Enlarge photo: ","Foto vergrößern: "], prev:["Previous photo","Vorheriges Foto"], next:["Next photo","Nächstes Foto"], close:["Close","Schließen"],
+  watch:["Watch the video","Video ansehen"], site:["Website","Website"],
   nav:["Eat","Essen"]
 };

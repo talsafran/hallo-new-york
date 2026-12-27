@@ -5,15 +5,18 @@ const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";"
 let lang = +(store.get("lang") ?? 1); // German unless the visitor picked English
 let loved; try { loved = new Set(JSON.parse(store.get("loved") || "[]")) } catch { loved = new Set() }
 const t = x => Array.isArray(x) ? x[lang] : x;
-const T = TRIP, all = [...T.stops.flatMap(s => [...s.cards, ...(s.more || []), ...(s.extra ? s.extra.cards : [])]), ...T.food];
+const T = TRIP, all = [...T.stops.flatMap(s => [...s.cards, ...(s.more || []), ...(s.extra ? s.extra.cards : [])]), ...T.food], wines = T.stops.flatMap(s => s.wine ? s.wine.list : []), hearts = [...all, ...wines];
 const heart = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3 15 3 8.8A4.8 4.8 0 0 1 12 6.500 4.800 4.800 0 0 1 21 8.800C21 15 12 20.500 12 20.500Z"/></svg>';
 // Widen the last cards so the bottom row of the 4-column grid is always full.
-const wideCard = (i, n) => { const r = (n - 5) % 4; return (n === 4 && i === 3) || n > 5 && ((r === 2 && i >= n - 2) || (r === 3 && i === n - 1)); };
-const card = ([id, name, text], i, list) => `<li${wideCard(i, list.length) ? ' class="w2"' : ""}><div class="pic"><button class="zoom" data-zoom="${id}" aria-label="${esc(t(T.zoom) + t(name))}"><img src="img/${id}.jpg" alt="" loading="lazy"></button><button class="heart" data-id="${id}" aria-pressed="${loved.has(id)}" aria-label="${esc(t(T.heart) + t(name))}">${heart}</button></div><div><h3>${t(name)}</h3><p>${t(text)}</p></div></li>`;
+const wideCard = (i, n) => { if (n === 3) return i > 0; const r = (n - 5) % 4; return (n === 4 && i === 3) || n > 5 && ((r === 2 && i >= n - 2) || (r === 3 && i === n - 1)); };
+const watch = (url, name, label = T.watch, icon = "▶") => url ? `<a class="watch" href="${esc(url)}" target="_blank" rel="noopener" aria-label="${esc(t(label) + ": " + t(name))}">${icon}&nbsp; ${t(label)}</a>` : "";
+const card = ([id, name, text, url], i, list) => `<li${wideCard(i, list.length) ? ` class="w2${list.length === 3 ? " three" : ""}"` : ""}><div class="pic"><button class="zoom" data-zoom="${id}" aria-label="${esc(t(T.zoom) + t(name))}"><img src="img/${id}.jpg" alt="" loading="lazy"></button><button class="heart" data-id="${id}" aria-pressed="${loved.has(id)}" aria-label="${esc(t(T.heart) + t(name))}">${heart}</button></div><div><h3>${t(name)}</h3><p>${t(text)}</p>${watch(url, name)}</div></li>`;
 const feature = f => `<aside class="feature"><img src="img/${f.img}.jpg" alt="${esc(t(f.alt))}" loading="lazy"><div><p class="date">${t(f.when)}</p><h3>${t(f.name)}</h3><p>${t(f.text)}</p><p><b>${t(f.tip)}</b></p><p class="small">${t(f.small)}</p></div></aside>`;
 const cards = (list, big) => `<ul class="cards${big ? " big" : ""}">${list.map(card).join("")}</ul>`;
 
-const bills = x => `<div class="bills"><ul>${x.cards.map(([id, name, text]) => `<li><button class="zoom" data-zoom="${id}" aria-label="${esc(t(T.zoom) + t(name))}"><img src="img/${id}.jpg" alt="" loading="lazy"></button><h4>${t(name)}</h4><p>${t(text)}</p><button class="heart" data-id="${id}" aria-pressed="${loved.has(id)}" aria-label="${esc(t(T.heart) + t(name))}">${heart}</button></li>`).join("")}</ul><p class="small">${t(x.small)}</p></div>`;
+const bills = x => `<div class="bills"><ul>${x.cards.map(([id, name, text, url]) => `<li><button class="zoom" data-zoom="${id}" aria-label="${esc(t(T.zoom) + t(name))}"><img src="img/${id}.jpg" alt="" loading="lazy"></button><h4>${t(name)}</h4><p>${t(text)}</p>${watch(url, name)}<button class="heart" data-id="${id}" aria-pressed="${loved.has(id)}" aria-label="${esc(t(T.heart) + t(name))}">${heart}</button></li>`).join("")}</ul><p class="small">${t(x.small)}</p></div>`;
+
+const wineries = x => `<div class="extra"><h3>${t(x.title)}</h3><p class="lead">${t(x.lead)}</p><ul class="wines">${x.list.map(([id, name, lake, text, url]) => `<li><div><h4>${t(name)}</h4><p class="lake">${t(lake)}</p><p>${t(text)}</p>${watch(url, name, T.site, "↗")}</div><button class="heart" data-id="${id}" aria-pressed="${loved.has(id)}" aria-label="${esc(t(T.heart) + t(name))}">${heart}</button></li>`).join("")}</ul></div>`;
 
 // Static maps. The edges [west, south, east, north] must match the two pictures.
 const STATE = [-80, 40.35, -71.7, 45.2], CLOSE = [-77.25, 40.5, -72.7, 42.9];
@@ -26,8 +29,8 @@ function maps() {
   const [x, y0] = place([CLOSE[3], CLOSE[2]], STATE), y1 = place([CLOSE[1], CLOSE[2]], STATE)[1];
   const line = (y, to) => `<path d="M${x / 100 * sw} ${off + y / 100 * sh}L${100 - cw} ${to}"/>`;
   return `<figure class="maps"><svg viewBox="0 0 100 ${H}" aria-hidden="true">${line(y0, 0)}${line(y1, H)}</svg>
-    <div class="state"><img src="img/map-state.jpg" alt="${esc(t(T.mapAlt[0]))}" loading="lazy"><b>${t(T.mapState)}</b></div>
-    <div class="closeup"><img src="img/map-route.jpg" alt="${esc(t(T.mapAlt[1]))}" loading="lazy">
+    <div class="state"><img src="img/map-state.svg" alt="${esc(t(T.mapAlt[0]))}" loading="lazy"><b>${t(T.mapState)}</b></div>
+    <div class="closeup"><img src="img/map-route.svg" alt="${esc(t(T.mapAlt[1]))}" loading="lazy">
     ${T.spots.map(([p, icon, name, side]) => `<span class="spot ${side}" style="${spot(p)}"><i>${icon}</i><em>${t(name)}</em></span>`).join("")}
     ${T.route.map((r, i) => `<a class="spot stop ${["r", "r", "br", "tl"][i]}" href="#${T.stops[i].id}" style="${spot(r.at)};--c:var(${T.stops[i].color})"><i class="b">${i + 1}</i><em>${t(T.stops[i].name)}</em></a>`).join("")}</div>
     <figcaption>${T.spots.map(([, icon, name]) => `<span>${icon} ${t(name)}</span>`).join("")}</figcaption></figure>`;
@@ -43,7 +46,7 @@ function countdown() {
 }
 
 function wish() {
-  const have = all.filter(c => loved.has(c[0]));
+  const have = hearts.filter(c => loved.has(c[0]));
   $("wishtext").textContent = t(have.length ? T.wishHave : T.wishEmpty);
   $("wishlist").innerHTML = have.map(c => `<li>${t(c[1])}</li>`).join("");
   $("send").hidden = !have.length;
@@ -67,7 +70,7 @@ function render() {
       <img class="wide" src="img/${s.img}.jpg" alt="${esc(t(s.alt))}" loading="lazy">
       <div class="chapter wrap"><p class="lead">${t(s.lead)}</p>
       <ol class="plan">${s.plan.map(([d, h, x]) => `<li><span>${t(d)}</span><b>${t(h)}</b><p>${t(x)}</p></li>`).join("")}</ol></div>${s.feature ? feature(s.feature) : ""}<div class="chapter wrap after">
-      ${cards([...s.cards, ...(s.more || [])], true)}${s.note ? `<p class="note">${t(s.note)}</p>` : ""}${s.extra ? `<div class="extra"><h3>${t(s.extra.title)}</h3><p class="lead">${t(s.extra.lead)}</p>${bills(s.extra)}<p class="note">${t(s.extra.note)}</p></div>` : ""}</div></section>`).join("") +
+      ${cards([...s.cards, ...(s.more || [])], true)}${s.note ? `<p class="note">${t(s.note)}</p>` : ""}${s.wine ? wineries(s.wine) : ""}${s.extra ? `<div class="extra"><h3>${t(s.extra.title)}</h3><p class="lead">${t(s.extra.lead)}</p>${bills(s.extra)}<p class="note">${t(s.extra.note)}</p></div>` : ""}</div></section>`).join("") +
     `<section class="eat" id="eat"><div class="wrap"><h2>${t(T.eatTitle)}</h2><p class="lead">${t(T.eat)}</p>${cards(T.food, true)}<p class="lead" style="margin-top:36px">${t(T.foodNote)}</p></div></section>
     <section class="route wrap" id="route"><h2>${t(T.mapTitle)}</h2><p class="lead">${t(T.mapLead)}</p>${maps()}<ol class="stops">${T.route.map((r, i) => `<li style="--c:var(${T.stops[i].color})"><h3><span class="b">${i + 1}</span><a href="#${T.stops[i].id}">${t(T.stops[i].name)}</a></h3><p>${t(r.town)}<br>${t(T.stops[i].when)}</p>${r.side ? `<p>${t(r.side)}</p>` : ""}<p class="drive">🚗&nbsp; ${T.stops[i + 1] ? t(T.mapNext) + t(T.stops[i + 1].name) : t(T.mapHome)}<br><b>${t(r.time)}</b>, ${t(r.far)}</p></li>`).join("")}</ol><p class="home">✈️&nbsp; ${t(T.mapEnd)}</p></section>
     <section class="wish" id="wish"><div class="wrap"><h2>${t(T.wishTitle)}</h2><p class="lead" id="wishtext"></p><ul id="wishlist"></ul><button id="send">${t(T.send)}</button><p id="status" role="status" style="margin-top:12px"></p></div></section>
@@ -122,8 +125,8 @@ let at = 0, list = all;
 const viewer = $("viewer");
 function show(i) {
   at = (i + list.length) % list.length;
-  const [id, name, text = ""] = list[at];
-  $("big").src = `img/${id}.jpg`; $("big").alt = t(name); $("capname").textContent = t(name); $("captext").textContent = t(text);
+  const [id, name, text = "", url] = list[at];
+  $("big").src = `img/${id}.jpg`; $("big").alt = t(name); $("capname").textContent = t(name); $("captext").textContent = t(text); if (url) $("captext").insertAdjacentHTML("beforeend", "<br>" + watch(url, name));
 }
 $("prev").onclick = () => show(at - 1);
 $("next").onclick = () => show(at + 1);
@@ -150,7 +153,7 @@ document.addEventListener("click", async e => {
     lang = 1 - lang; store.set("lang", lang); render();
     const b = at(); scrollBy({ top: b.top + part * b.height - 80, behavior: "instant" });
   } else if (e.target.id === "send") {
-    const text = t(T.wishMsg) + "\n" + all.filter(c => loved.has(c[0])).map(c => "❤️ " + t(c[1])).join("\n");
+    const text = t(T.wishMsg) + "\n" + hearts.filter(c => loved.has(c[0])).map(c => "❤️ " + t(c[1])).join("\n");
     try {
       if (navigator.share && matchMedia("(pointer:coarse)").matches) await navigator.share({ text });
       else { await navigator.clipboard.writeText(text); $("status").textContent = t(T.copied); }

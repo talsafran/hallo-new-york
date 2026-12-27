@@ -120,14 +120,6 @@ const CREDITS=[
 "https://commons.wikimedia.org/wiki/File:Joes_Pizza_2021.jpg"
 ],
 [
-"hook",
-"View from summit of Hook Mountain",
-"Komzet",
-"CC BY-SA 4.0",
-"https://creativecommons.org/licenses/by-sa/4.0",
-"https://commons.wikimedia.org/wiki/File:View_from_summit_of_Hook_Mountain.jpg"
-],
-[
 "taughannock",
 "Taughannock Falls, Ulysses, NY - 2024",
 "Zeete",
@@ -241,11 +233,11 @@ const CREDITS=[
 ],
 [
 "woodstock",
-"Tinker Street, Woodstock, looking SW",
-"Beyond My Ken",
-"CC BY-SA 4.0",
-"https://creativecommons.org/licenses/by-sa/4.0",
-"https://commons.wikimedia.org/wiki/File:Tinker_Street,_Woodstock,_looking_SW.jpg"
+"Hippies Welcome (Tinker Street, Woodstock)",
+"ChrEugLee",
+"Public Domain Mark 1.0",
+"https://creativecommons.org/publicdomain/mark/1.0/",
+"https://www.flickr.com/photos/184829900@N06/48845342103"
 ],
 [
 "creek",
