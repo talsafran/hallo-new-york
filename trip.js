@@ -8,8 +8,8 @@ const TRIP = {
   // letter, name, color (couples share one)
   riders: [["C","Celia","--red"],["T","Tal","--red"],["W","Wilhelm","--blue"],["A","Angelika","--blue"],["V","Valerie","--green"],["A","Alicia","--purple"],["B",["Ben (maybe!)","Ben (vielleicht!)"],"--purple"]],
   introTitle: ["Thirteen nights, four stops", "Dreizehn Nächte, vier Stationen"],
-  intro: ["This is the rough plan, and everything can still change. Tap the heart on anything you'd love to do, then send us your list from the bottom of the page.",
-          "Das ist der grobe Plan, alles kann sich noch ändern. Tippt auf das Herz bei allem, worauf ihr Lust habt, und schickt uns unten auf der Seite eure Liste."],
+  intro: ["This is the rough plan, and everything can still change. Tell us what you'd love to do.",
+          "Das ist der grobe Plan, alles kann sich noch ändern. Sagt uns, worauf ihr Lust habt."],
   days: [
     [1,["Tue 7","Di 7."],["Land in New York","Ankunft in New York"]],
     [1,["Wed 8","Mi 8."],["City","Stadt"]],
@@ -48,8 +48,8 @@ const TRIP = {
         ["chinatown",["Chinatown","Chinatown"],["Mott Street after dark, and very hungry.","Mott Street am Abend, mit großem Hunger."]]
       ],
       extra:{ title:["Maybe a Broadway show?","Vielleicht eine Broadway-Show?"],
-        lead:["One evening in a red velvet seat, if you feel like it. Wednesday would fit well. Tap the heart on your favorite and we'll look for tickets.",
-              "Ein Abend im roten Samtsessel, wenn ihr Lust habt. Der Mittwoch würde gut passen. Tippt auf das Herz bei eurem Favoriten, und wir schauen nach Karten."],
+        lead:["One evening in a red velvet seat, if you feel like it. Wednesday would fit well. Tell us your favorite and we'll look for tickets.",
+              "Ein Abend im roten Samtsessel, wenn ihr Lust habt. Der Mittwoch würde gut passen. Sagt uns euren Favoriten, und wir schauen nach Karten."],
         cards:[
           ["bill-lionking",["The Lion King","Der König der Löwen"],["The big classic, with giant puppets and songs by Elton John. Easy to follow, even in English.","Der große Klassiker, mit riesigen Tierfiguren und Musik von Elton John. Auch auf Englisch leicht zu verstehen."],"https://www.youtube.com/watch?v=PApM8iQndTM"],
           ["bill-wicked",["Wicked","Wicked"],["The witches of Oz, before Dorothy showed up.","Die Hexen von Oz, bevor Dorothy auftauchte."],"https://www.youtube.com/watch?v=892WcfyW7Yw"],
@@ -140,7 +140,7 @@ const TRIP = {
       ]}
   ],
   eatTitle:["What we're going to eat","Was wir alles essen werden"],
-  eat:["The most important part of the plan. Hearts count double here.","Der wichtigste Teil des Plans. Herzen zählen hier doppelt."],
+  eat:["The most important part of the plan.","Der wichtigste Teil des Plans."],
   food:[
     ["pastrami",["Pastrami at Katz's","Pastrami bei Katz's"],["Hand-cut, on rye, bigger than your head. Share one.","Von Hand geschnitten, auf Roggenbrot, größer als euer Kopf. Lieber teilen."]],
     ["bagel",["Bagels and lox","Bagels mit Lachs"],["Russ & Daughters, for the full Jewish breakfast.","Russ & Daughters, für das volle jüdische Frühstück."]],
@@ -152,12 +152,6 @@ const TRIP = {
   ],
   foodNote:["For the big dinner in the Catskills, Peekamoose is at the top of our list.",
             "Für das große Abendessen in den Catskills steht Peekamoose ganz oben auf unserer Liste."],
-  wishTitle:["Your wish list","Eure Wunschliste"],
-  wishEmpty:["Nothing here yet. Scroll back up and tap a few hearts.","Noch nichts dabei. Scrollt nach oben und verteilt ein paar Herzen."],
-  wishHave:["Send this to us and we'll build the days around it.","Schickt uns die Liste, dann bauen wir die Tage drumherum."],
-  send:["Send my list","Meine Liste schicken"], copied:["Copied. Now paste it into a message to us.","Kopiert. Jetzt in eine Nachricht an uns einfügen."],
-  copyFail:["Couldn't copy. A screenshot works too.","Kopieren hat nicht geklappt. Ein Screenshot geht auch."],
-  wishMsg:["My New York wish list:","Meine New-York-Wunschliste:"],
   // The maps (img/map-state.svg and img/map-route.svg, drawn by tools/map.py). Times are rough, without traffic.
   mapTitle:["The whole route","Die ganze Route"],
   mapLead:["One big loop through New York State: city, river, lakes, mountains. Driving times are approximate, without traffic or snack stops. The lines are simplified, like on a subway map.",
@@ -219,9 +213,9 @@ const TRIP = {
   ],
   bye:["See you soon! Love, Celia & Tal","Bis bald! Eure Celia & Tal"],
   credits:["Photo credits","Bildnachweise"], creditNote:["Photos are resized, and some are cropped on screen. The link preview picture is based on the Statue of Liberty photo and shared under the same license. Maps: elevation from Terrain Tiles (Mapzen, USGS and others), lakes and borders from Natural Earth. Winery map: © OpenStreetMap contributors. Winery logos belong to the wineries. Driving times from OSRM and © OpenStreetMap contributors.","Fotos verkleinert und teils im Ausschnitt gezeigt. Das Vorschaubild für Links basiert auf dem Foto der Freiheitsstatue und steht unter derselben Lizenz. Karten: Höhendaten von Terrain Tiles (Mapzen, USGS und andere), Seen und Grenzen von Natural Earth. Weingutkarte: © OpenStreetMap-Mitwirkende. Die Logos gehören den Weingütern. Fahrzeiten von OSRM und © OpenStreetMap-Mitwirkenden."],
-  other:["Deutsch","English"], heart:["Add to wish list: ","Auf die Wunschliste: "],
+  other:["Deutsch","English"],
   heroAlt:["The Statue of Liberty under a cloudy blue sky","Die Freiheitsstatue vor blauem Himmel mit Wolken"],
   zoom:["Enlarge photo: ","Foto vergrößern: "], prev:["Previous photo","Vorheriges Foto"], next:["Next photo","Nächstes Foto"], close:["Close","Schließen"],
-  watch:["Watch the video","Video ansehen"],
+  watch:["Watch the video","Video ansehen"], visit:["Website","Website"],
   nav:["Eat","Essen"]
 };
