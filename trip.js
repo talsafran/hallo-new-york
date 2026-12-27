@@ -102,13 +102,13 @@ const TRIP = {
             "Der Bauernmarkt in Ithaca ist normalerweise samstags und sonntags. Wenn wir hinwollen, lassen wir die Extranacht am Hudson weg und fahren am Sonntag, dem 12., früh los."],
       // Wineries: id, name, logo, text, website. The order matches the numbers on img/lakes.svg (tools/lakes.py)
       wine:{ alt:["A cold glass of white wine, misted with condensation","Ein kaltes, beschlagenes Glas Weißwein"],
-        about:["Riesling country","Riesling-Land"],
+        about:["Finger Lakes:<br>Riesling country","Finger Lakes:<br>Riesling-Land"],
         intro:["Cool climate, deep lakes, crisp wines.","Kühles Klima, tiefe Seen, frische Weine."],
         facts:[
-          [["Riesling","Riesling"],["dry to sweet, plus Cabernet Franc","trocken bis süß, dazu Cabernet Franc"]],
-          [["190 m","190 m"],["deep: Seneca Lake keeps the vines warm","tief: Der Seneca Lake wärmt die Reben"]],
-          [["300 m","300 m"],["up: roughly where the highest vines grow","hoch: etwa so weit hinauf wachsen die Reben"]],
-          [["Devonian","Devon"],["shale, as old as the Mosel's slate","Schiefer, so alt wie der an der Mosel"]]
+          [["Riesling","Riesling"],["Dry to sweet, plus some Cabernet Franc.","Trocken bis süß, dazu etwas Cabernet Franc."]],
+          [["Deep lakes","Tiefe Seen"],["Seneca Lake is almost 190 meters deep. It stores the summer heat and keeps the vines warm.","Der Seneca Lake ist fast 190 Meter tief. Er speichert die Sommerwärme und hält die Reben warm."]],
+          [["Hillsides","Hanglagen"],["The vines grow on slopes, up to about 300 meters above sea level.","Die Reben wachsen an den Hängen, bis etwa 300 Meter über dem Meeresspiegel."]],
+          [["Old shale","Alter Schiefer"],["The rock dates from the Devonian period, just like the slate along the Mosel.","Das Gestein stammt aus dem Devon, genau wie der Schiefer an der Mosel."]]
         ],
         mapAlt:["Map of the Finger Lakes with the five wineries: 1, 2 and 3 on Seneca Lake, 4 and 5 on Keuka Lake","Karte der Finger Lakes mit den fünf Weingütern: 1, 2 und 3 am Seneca Lake, 4 und 5 am Keuka Lake"],
         list:[

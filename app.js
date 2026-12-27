@@ -16,7 +16,7 @@ const bills = x => `<div class="bills"><ul>${x.cards.map(([id, name, text, url])
 
 const wineries = x => `<div class="wine"><div class="pour"><img src="img/whitewine.jpg" alt="${esc(t(x.alt))}" loading="lazy"><div><h3>${t(x.about)}</h3><p>${t(x.intro)}</p><dl>${x.facts.map(([a, b]) => `<div><dt>${t(a)}</dt><dd>${t(b)}</dd></div>`).join("")}</dl></div></div>
     <div class="wrap taste"><img src="img/lakes.svg" alt="${esc(t(x.mapAlt))}" loading="lazy">
-    <ol>${x.list.map(([id, name, logo, text, url], i) => `<li><span class="b">${i + 1}</span><a href="${esc(url)}" target="_blank" rel="noopener"><img src="img/wineries/${logo}" alt="${esc(t(name))}" loading="lazy"></a><p>${t(text)}</p><a class="visit" href="${esc(url)}" target="_blank" rel="noopener" aria-label="${esc(t(T.visit) + ": " + t(name))}">${t(T.visit)}&nbsp;↗</a></li>`).join("")}</ol></div></div>`;
+    <ol>${x.list.map(([id, name, logo, text, url], i) => `<li><span class="b">${i + 1}</span><a href="${esc(url)}" target="_blank" rel="noopener"><img src="img/wineries/${logo}?v=2" alt="${esc(t(name))}" loading="lazy"></a><p>${t(text)}</p><a class="visit" href="${esc(url)}" target="_blank" rel="noopener" aria-label="${esc(t(T.visit) + ": " + t(name))}">${t(T.visit)}&nbsp;↗</a></li>`).join("")}</ol></div></div>`;
 
 // Static maps. The edges [west, south, east, north] must match the two pictures.
 const STATE = [-80, 40.35, -71.7, 45.2], CLOSE = [-77.25, 40.5, -72.7, 42.9];
