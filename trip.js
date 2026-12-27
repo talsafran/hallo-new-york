@@ -55,14 +55,12 @@ const TRIP = {
           ["bill-wicked",["Wicked","Wicked"],["The witches of Oz, before Dorothy showed up.","Die Hexen von Oz, bevor Dorothy auftauchte."],"https://www.youtube.com/watch?v=892WcfyW7Yw"],
           ["bill-chicago",["Chicago","Chicago"],["Jazz, murder and very good dancing.","Jazz, Mord und großartiger Tanz."],"https://www.youtube.com/watch?v=jfVloQwuO0I"],
           ["bill-hamilton",["Hamilton","Hamilton"],["American history as hip-hop. Brilliant, but the English is very fast.","Amerikanische Geschichte als Hip-Hop. Genial, aber das Englisch ist sehr schnell."],"https://www.youtube.com/watch?v=49Sn-6gPnwM"]
-        ],
-        small:["These covers were drawn just for this page. At the theater you get the real Playbill, free.","Diese Hefte sind extra für diese Seite gezeichnet. Das echte Playbill gibt es im Theater, gratis."],
-        note:["All four are playing now. We'll check the September 2027 dates before we book.","Alle vier laufen zurzeit. Vor dem Buchen prüfen wir die Termine für September 2027."]}
+        ] }
     },
     { id:"hudson", color:"--blue", img:"harrimanlake", alt:["A lake in Harriman State Park in autumn colors","Ein See im Harriman State Park in Herbstfarben"],
       name:["Hudson Valley","Hudson Valley"], when:["September 10–12 or 13, 2–3 nights","10.–12. oder 13. September, 2–3 Nächte"],
-      lead:["About an hour north of Manhattan the skyscrapers stop and the cliffs begin. We stay in Rockland County, and on Saturday we party.",
-            "Etwa eine Stunde nördlich von Manhattan enden die Wolkenkratzer und die Felsen beginnen. Wir wohnen in Rockland County, und am Samstag wird gefeiert."],
+      lead:["About an hour north of Manhattan the skyscrapers stop and the cliffs begin. We stay in Rockland County, where Tal grew up, and on Saturday we party.",
+            "Etwa eine Stunde nördlich von Manhattan enden die Wolkenkratzer und die Felsen beginnen. Wir wohnen in Rockland County, wo Tal aufgewachsen ist, und am Samstag wird gefeiert."],
       plan:[
         [["Friday","Freitag"],["A short hike","Eine kleine Wanderung"],["An easy trail with a proper Hudson view, without a whole day of climbing.","Ein leichter Weg mit echtem Hudson-Blick, ohne den ganzen Tag zu klettern."]],
         [["Saturday","Samstag"],["Wedding party in Tenafly","Hochzeitsfeier in Tenafly"],["The big night. Nothing else on the schedule.","Der große Abend. Sonst steht nichts auf dem Programm."]],
@@ -98,6 +96,7 @@ const TRIP = {
       ],
       more:[["market",["Ithaca Farmers Market","Bauernmarkt in Ithaca"],["Right on the water, but only on weekends.","Direkt am Wasser, aber nur am Wochenende."]],
             ["watkinsbridge",["Gorge trails","Schluchtenwege"],["Old stone bridges, moss and cool air.","Alte Steinbrücken, Moos und kühle Luft."]]],
+      ask:["Want to catch the farmers market?","Lust auf den Bauernmarkt?"],
       note:["The Ithaca Farmers Market usually runs Saturday and Sunday. To catch it, we'd skip the Hudson bonus night and leave early on Sunday the 12th.",
             "Der Bauernmarkt in Ithaca ist normalerweise samstags und sonntags. Wenn wir hinwollen, lassen wir die Extranacht am Hudson weg und fahren am Sonntag, dem 12., früh los."],
       // Wineries: id, name, logo, text, website. The order matches the numbers on img/lakes.svg (tools/lakes.py)
