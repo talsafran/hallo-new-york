@@ -5,7 +5,7 @@ Run: python tools/lakes.py CACHE_FOLDER   (lake shapes from OpenStreetMap are do
 import json, math, os, sys, time, urllib.parse, urllib.request
 from shapely.geometry import shape, box
 cache, out = sys.argv[1], os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "img", "lakes.svg")
-W, (w, s, e, n) = 640, (-77.42, 42.355, -76.40, 42.905)
+W, (w, s, e, n) = 640, (-77.36, 42.29, -76.41, 42.965)
 merc = lambda lat: math.degrees(math.asinh(math.tan(math.radians(lat))))
 k = W / (e - w); H = round((merc(n) - merc(s)) * k)
 px = lambda lat, lng: ((lng - w) * k, (merc(n) - merc(lat)) * k)
@@ -36,7 +36,7 @@ for t, lat, lng, dx, dy, anchor in (("Geneva", 42.869, -76.985, -14, 7, "end"), 
     x, y = px(lat, lng); svg.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="6"/>' + text(x + dx, y + dy, t, f'text-anchor="{anchor}"'))
 # Same order as the wineries in trip.js; the last two numbers nudge pins apart
 svg.append('</g><g font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="23" font-weight="700" text-anchor="middle">')
-for i, (lat, lng, dx, dy) in enumerate(((42.5723, -76.9283, -8, 0), (42.5720, -76.8595, 8, 0), (42.8446, -77.0012, -20, 22), (42.4736, -77.1841, -14, 0), (42.4850, -77.1374, 24, 4)), 1):
+for i, (lat, lng, dx, dy) in enumerate(((42.5723, -76.9283, -8, 0), (42.4821, -76.8605, 10, 0), (42.8446, -77.0012, -20, 22), (42.4736, -77.1841, -14, 0), (42.4850, -77.1374, 24, 4), (42.4056, -77.1931, -14, 0)), 1):
     x, y = px(lat, lng); x += dx; y += dy
     svg.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="18" fill="#e6d27a" stroke="#14301f" stroke-width="3"/>' + text(x, y + 8, i, 'fill="#14301f"'))
 open(out, "w").write("\n".join(svg) + "\n</g></svg>\n")

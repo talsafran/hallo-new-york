@@ -110,13 +110,14 @@ const TRIP = {
           [["Hillsides","Hanglagen"],["The vines grow on slopes, up to about 300 meters above sea level.","Die Reben wachsen an den Hängen, bis etwa 300 Meter über dem Meeresspiegel."]],
           [["Old shale","Alter Schiefer"],["The rock dates from the Devonian period, just like the slate along the Mosel.","Das Gestein stammt aus dem Devon, genau wie der Schiefer an der Mosel."]]
         ],
-        mapAlt:["Map of the Finger Lakes with the five wineries: 1, 2 and 3 on Seneca Lake, 4 and 5 on Keuka Lake","Karte der Finger Lakes mit den fünf Weingütern: 1, 2 und 3 am Seneca Lake, 4 und 5 am Keuka Lake"],
+        mapAlt:["Map of the Finger Lakes with the six wineries: 1, 2 and 3 on Seneca Lake, 4, 5 and 6 on Keuka Lake","Karte der Finger Lakes mit den sechs Weingütern: 1, 2 und 3 am Seneca Lake, 4, 5 und 6 am Keuka Lake"],
         list:[
-          ["wine-wiemer",["Hermann J. Wiemer","Hermann J. Wiemer"],"wiemer.png",["Founded by a Mosel winemaker","Von einem Mosel-Winzer gegründet"],"https://www.wiemer.com/"],
-          ["wine-wagner",["Wagner Vineyards","Wagner Vineyards"],"wagner.png",["Lunch with a lake view","Mittagessen mit Seeblick"],"https://www.wagnervineyards.com/"],
-          ["wine-ravines",["Ravines Wine Cellars","Ravines Wine Cellars"],"ravines.svg",["Bone-dry Riesling","Knochentrockener Riesling"],"https://ravineswine.com/"],
-          ["wine-frank",["Dr. Konstantin Frank","Dr. Konstantin Frank"],"frank.png",["The pioneer, since 1958","Der Pionier, seit 1958"],"https://www.drfrankwines.com/"],
-          ["wine-weis",["Weis Vineyards","Weis Vineyards"],"weis.svg",["Winemaker from Zell on the Mosel","Winzer aus Zell an der Mosel"],"https://www.weisvineyards.com/"]
+          ["wine-wiemer",["Hermann J. Wiemer","Hermann J. Wiemer"],"wiemer.png",["Founded by a winemaker from the Mosel. Famous for dry Riesling.","Von einem Winzer von der Mosel gegründet. Berühmt für trockenen Riesling."],"https://www.wiemer.com/"],
+          ["wine-forge",["Forge Cellars","Forge Cellars"],"forge.png",["Dry Riesling, tinned fish and a wood stove. Big view over Seneca Lake.","Trockener Riesling, Fischkonserven und ein Holzofen. Weiter Blick über den Seneca Lake."],"https://www.forgecellars.com/"],
+          ["wine-ravines",["Ravines","Ravines"],"ravines.svg",["A small family winery near Geneva. The Riesling is bone-dry.","Ein kleines Familienweingut bei Geneva. Der Riesling ist knochentrocken."],"https://ravineswine.com/"],
+          ["wine-frank",["Dr. Konstantin Frank","Dr. Konstantin Frank"],"frank.png",["The pioneer, here since 1958. Overlooks Keuka Lake.","Der Pionier, seit 1958 hier. Mit Blick auf den Keuka Lake."],"https://www.drfrankwines.com/"],
+          ["wine-weis",["Weis Vineyards","Weis Vineyards"],"weis.svg",["The winemaker comes from Zell on the Mosel. One of the tasting rooms is an old schoolhouse.","Der Winzer kommt aus Zell an der Mosel. Einer der Probierräume ist ein altes Schulhaus."],"https://www.weisvineyards.com/"],
+          ["wine-roots",["Living Roots","Living Roots"],"roots.png",["An Australian-American couple making wine on two continents. Huge windows onto Keuka Lake.","Ein australisch-amerikanisches Paar, das auf zwei Kontinenten Wein macht. Riesige Fenster zum Keuka Lake."],"https://www.livingrootswine.com/"]
         ]}},
     { id:"catskills", color:"--purple", img:"woodstockview", alt:["Overlook Mountain seen from Woodstock in early fall","Overlook Mountain, von Woodstock aus gesehen, im Frühherbst"],
       name:["Catskills","Catskills"], when:["September 16–20, 4 nights","16.–20. September, 4 Nächte"],
