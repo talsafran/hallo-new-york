@@ -6,7 +6,7 @@ const TRIP = {
   sub: ["September 7–20, 2027. One big city, a lot of waterfalls, even more Riesling.",
         "7.–20. September 2027. Eine große Stadt, viele Wasserfälle und noch mehr Riesling."],
   // letter, name, color (couples share one)
-  riders: [["C","Celia","--red"],["T","Tal","--red"],["W","Wilhelm","--blue"],["A","Angelika","--blue"],["V","Valerie","--green"],["A","Alicia","--purple"],["B",["Ben (maybe!)","Ben (vielleicht!)"],"--purple"]],
+  riders: [["W","Wilhelm","--blue"],["A","Angelika","--blue"],["C","Celia","--red"],["T","Tal","--red"],["V","Valerie","--green"],["A","Alicia","--purple"],["B",["Ben (maybe!)","Ben (vielleicht!)"],"--purple"]],
   introTitle: ["Thirteen nights, four stops", "Dreizehn Nächte, vier Stationen"],
   intro: ["This is the rough plan, and everything can still change. Tell us what you'd love to do.",
           "Das ist der grobe Plan, alles kann sich noch ändern. Sagt uns, worauf ihr Lust habt."],
