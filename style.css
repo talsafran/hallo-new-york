@@ -15,11 +15,11 @@ button,.top a{font:inherit;cursor:pointer}
 #sky #shout{inset:auto;left:0;top:0;width:auto;height:auto;padding:7px 14px;border-radius:20px;background:#fff;color:#111;font-size:clamp(14px,1.5vw,19px);font-weight:700;line-height:1.2;white-space:nowrap;opacity:0;transition:opacity .25s}
 #sky #shout.on{opacity:1}#shout:before,#shout:after{content:"";position:absolute;border-radius:50%;background:#fff;left:calc(var(--tail) - 5px);bottom:-9px;width:10px;height:10px}#shout:after{left:calc(var(--tail) - 2px);bottom:-16px;width:5px;height:5px}
 #shout.under:before{bottom:auto;top:-9px}#shout.under:after{bottom:auto;top:-16px}
-#heads img{position:absolute;left:0;top:0;will-change:transform}
+#heads img,#heads span{position:absolute;left:0;top:0;will-change:transform}#heads span{line-height:1}.sky{-webkit-tap-highlight-color:transparent}
 .top{position:relative;display:flex;flex-wrap:wrap;gap:6px;padding:14px max(5vw,16px)}
 .top a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;background:#111;color:#fff;border:0;text-decoration:none;font-weight:700;font-size:15px}
 .top a:hover{background:#333}
-.top{padding-right:calc(max(5vw,16px) + 92px)}
+.top{padding-right:calc(max(5vw,16px) + 92px);pointer-events:none}.top a{pointer-events:auto}
 #lang{position:fixed;z-index:1000;top:14px;right:max(5vw,16px);display:flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border:0;border-radius:22px;background:#fff;color:#111;font-weight:700;font-size:16px;box-shadow:0 2px 12px #0006}
 #lang span{font-size:22px;line-height:1}
 #lang:hover{background:var(--yellow)}

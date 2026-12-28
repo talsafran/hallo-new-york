@@ -9,6 +9,8 @@ const TRIP = {
   riders: [["W","Wilhelm","--blue"],["A","Angelika","--blue"],["A","Alicia","--purple"],["B",["Ben (maybe!)","Ben (vielleicht!)"],"--purple"],["V","Valerie","--green"],["C","Celia","--red"],["T","Tal","--red"]],
   // What the floating heads think about, one at a time
   shouts: [["Bagels!","Bagels!"],["Wine!","Wein!"],["Pizza!","Pizza!"],["Mushrooms!","Pilze!"],["Riesling!","Riesling!"],["Pancakes!","Pancakes!"],["Waterfalls!","Wasserfälle!"],["Broadway!","Broadway!"],["More bagels!","Noch mehr Bagels!"]],
+  // What a head says when you click it (psst, secret)
+  tricks: { spin:["Wheeeee!","Huiiiii!"], zoom:["Pffffffft!","Pffffffft!"], pop:["Pop!","Plopp!"], party:["Party!","Party!"] },
   introTitle: ["Thirteen nights, four stops", "Dreizehn Nächte, vier Stationen"],
   intro: ["This is the rough plan, and everything can still change. Tell us what you'd love to do.",
           "Das ist der grobe Plan, alles kann sich noch ändern. Sagt uns, worauf ihr Lust habt."],

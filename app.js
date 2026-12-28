@@ -148,10 +148,39 @@ if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoVi
 {
   const N = 7, box = $("sky"), hero = $("hero"), still = matchMedia("(prefers-reduced-motion:reduce)").matches;
   const lane = [.5, .05, .85, .3, .68, .12, .95], speed = [26, -19, 22, -28, 17, -23, 30];
+  const LONG = { spin: 2, zoom: 4, pop: 3, party: 3 }; let bag = [], mouse = null, over = null;
   const heads = lane.map((l, i) => { const e = new Image(); e.alt = ""; e.src = `img/heads/${i + 1}.webp?v=2`; $("heads").append(e);
     return { e, l, v: speed[i], p: (i * 3 % N + .5) / N, f: i * 2.1, d: 0 }; });
   let W, H, h, top, low, statue, on = false, last = 0, clock = 0;
   const bubble = $("shout"); let who = null, under = false, next = 7, until = 0, words = [];
+  const say = (o, key, time) => {
+    who = o; until = clock + time; under = o.top < top + h * .9;
+    bubble.textContent = t(T.tricks[key]); bubble.classList.add("on");
+  };
+  // a head that pops turns out to be full of snacks
+  const crumbs = (x, y) => {
+    for (let i = 0; i < 16; i++) {
+      const c = document.createElement("span"), a = i / 16 * Math.PI * 2, R = h * (1 + Math.random() * 1.6);
+      c.textContent = ["🥯", "🍕", "🍷", "🍄", "🥞"][i % 5]; c.style.fontSize = h * .42 + "px"; $("heads").append(c);
+      const at = (px, py, s, r) => `translate(${x + px - h * .21}px,${y + py - h * .21}px) rotate(${r}deg) scale(${s})`;
+      c.animate([{ transform: at(0, 0, .2, 0) }, { transform: at(Math.cos(a) * R, Math.sin(a) * R, 1, 200), offset: .35, easing: "ease-in" },
+        { transform: at(Math.cos(a) * R * 1.3, Math.sin(a) * R + h * 4, .8, 500), opacity: 0 }], { duration: 1700, easing: "ease-out" }).onfinish = () => c.remove();
+    }
+  };
+  // Easter egg: click a head
+  const near = e => { const b = box.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, d = o => Math.hypot(o.px + o.e.offsetWidth / 2 - x, o.py + h / 2 - y);
+    const o = heads.reduce((a, b) => d(a) < d(b) ? a : b); return d(o) < Math.max(30, h * .65) ? o : null; };
+  if (!still) {
+    box.addEventListener("pointermove", e => { if (e.pointerType === "mouse") mouse = { clientX: e.clientX, clientY: e.clientY }; });
+    box.addEventListener("pointerleave", () => { mouse = null; });
+    box.addEventListener("click", e => {
+      const o = near(e); if (!o || o.trick) return;
+      if (!bag.length) bag = Object.keys(LONG).sort(() => Math.random() - .5);
+      o.trick = bag.pop(); o.t0 = clock; o.burst = false;
+      if (o.trick === "party") o.minis = Array.from({ length: 6 }, () => $("heads").appendChild(o.e.cloneNode()));
+      if (o.trick !== "pop") say(o, o.trick, LONG[o.trick] * .8);
+    });
+  }
   // is there empty sky for a bubble above (or below) this head?
   const room = (o, below) => {
     const a = below ? o.top + h : o.top - h * .5 - 34, b = a + h * .5 + 34;
@@ -160,18 +189,18 @@ if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoVi
   const shout = () => {
     if (!who && clock > next) {
       // only someone upright, fully in view and not behind the statue
-      const free = heads.filter(o => o.x > h * .3 && o.x < W - h * 1.4 && Math.abs(o.x + h * .5 - statue) > h * 1.3 && Math.abs(o.turn) < 20 && (room(o, false) || room(o, true)));
+      const free = heads.filter(o => !o.trick && o.x > h * .3 && o.x < W - h * 1.4 && Math.abs(o.x + h * .5 - statue) > h * 1.3 && Math.abs(o.turn) < 20 && (room(o, false) || room(o, true)));
       if (!free.length) return;
       if (!words.length) words = [...T.shouts].sort(() => Math.random() - .5);
       who = free[Math.random() * free.length | 0]; under = !room(who, false); until = clock + 2.4;
       bubble.textContent = t(words.pop()); bubble.classList.add("on");
     }
     if (!who) return;
-    const w = bubble.offsetWidth, bh = bubble.offsetHeight, mid = who.x + who.e.offsetWidth / 2;
+    const grow = h * (who.s - 1) / 2, w = bubble.offsetWidth, bh = bubble.offsetHeight, mid = who.px + who.e.offsetWidth / 2;
     const left = Math.max(8, Math.min(W - w - 8, mid - w * .35));
     bubble.classList.toggle("under", under);
     bubble.style.setProperty("--tail", Math.max(16, Math.min(w - 16, mid - left)) + "px");
-    bubble.style.transform = `translate(${left}px,${under ? who.top + h + 18 : who.top - bh - 18}px)`;
+    bubble.style.transform = `translate(${left}px,${under ? who.py + h + grow + 18 : Math.max(2, who.py - grow - bh - 18)}px)`;
     if (clock > until) bubble.classList.remove("on");
     if (clock > until + .3) { who = null; next = clock + 11 + Math.random() * 7; }
   };
@@ -190,7 +219,9 @@ if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoVi
       const dir = Math.sign(o.v), size = W / 1280 * .4 + .6;
       const x = o.x = o.p * span - h * 1.2, out = (x + h * .5 - statue) * dir / h; // 0 = right behind her
       const peek = 1 - .86 * Math.exp(-(((out - .62) / .2) ** 2));            // slows down for a look around the corner
-      o.p = (o.p + o.v * size * peek * dt / span + 1) % 1;
+      // under the mouse: slow down, grow and wiggle, as a hint to click
+      o.hov = (o.hov || 0) + ((o === over && !o.trick ? 1 : 0) - (o.hov || 0)) * Math.min(1, dt * 10);
+      if (!o.trick) o.p = (o.p + o.v * size * peek * (1 - .85 * o.hov) * dt / span + 1) % 1;
       const lane = top + (low - top) * o.l, push = heads.reduce((s, q) => {     // make room instead of covering a face
         const near = 1 - Math.abs(q.x - x) / (h * 1.5), gap = lane + o.d - q.y;
         return q === o || !(near > 0) || Math.abs(gap) > h * 1.05 ? s : s + Math.sign(gap || o.v) * near * (h * 1.05 - Math.abs(gap));
@@ -200,8 +231,30 @@ if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoVi
       const y = o.top = o.y + Math.sin(clock * .8 + o.f) * h * .06;
       const flip = Math.max(0, (clock * .045 + o.f * .37) % 1 - .88) / .12;   // now and then a slow somersault
       const turn = o.turn = Math.sin(clock * .6 + o.f * 2) * 11 + (1 - peek) * dir * 14 + dir * 360 * flip * flip * (3 - 2 * flip);
-      o.e.style.transform = `translate(${x}px,${y}px) rotate(${turn}deg)`;
+      let dx = 0, dy = 0, spin = Math.sin(clock * 16) * 9 * o.hov, s = 1 + .28 * o.hov;
+      if (o.trick) {
+        const T = clock - o.t0, q = Math.min(1, T / LONG[o.trick]), hump = Math.sin(q * Math.PI), ease = q * q * (3 - 2 * q);
+        if (o.trick === "spin") { spin = 360 * 6 * ease; s = 1 + .7 * hump; dy = -h * .5 * hump; }
+        if (o.trick === "zoom") {                       // blows up, then lets go like a balloon
+          const p = Math.max(0, (q - .2) / .8), wild = Math.sin(p * Math.PI);
+          s = p ? 1 + .9 * (1 - p) ** 3 - .45 * wild : 1 + 4.5 * q + Math.sin(T * 50) * .05;
+          const X2 = W / 2 - h / 2 + Math.sin(p * 21) * (W / 2 - h), Y2 = (top + low) / 2 + Math.sin(p * 29 + 1) * (low - top) / 2;
+          dx = (X2 - x) * wild; dy = (Y2 - y) * wild; spin = 360 * 7 * p;
+        }
+        if (o.trick === "pop") {
+          if (T < .7) s = 1 + T * 2 + Math.sin(T * 60) * .06;
+          else { if (!o.burst) { o.burst = true; crumbs(x + o.e.offsetWidth / 2, y + h / 2); say(o, "pop", 1.2); }
+            const b = Math.max(0, T - 1.9); s = b ? 1 - Math.exp(-b * 6) * Math.cos(b * 16) : 0; }
+        }
+        if (o.trick === "party") { s = 1 + .25 * Math.abs(Math.sin(T * 7)); spin = Math.sin(T * 7) * 14;
+          o.minis.forEach((m, i) => { const a = i * Math.PI / 3 + q * 9, R = h * 1.5 * Math.min(1, hump * 1.6);
+            m.style.transform = `translate(${x + Math.cos(a) * R}px,${y + Math.sin(a) * R}px) rotate(${-q * 720}deg) scale(${.5 * Math.min(1, hump * 3)})`; }); }
+        if (q >= 1) { o.minis?.forEach(m => m.remove()); o.trick = o.minis = null; dx = dy = spin = 0; s = 1; }
+      }
+      o.px = x + dx; o.py = y + dy; o.s = s;
+      o.e.style.transform = `translate(${o.px}px,${o.py}px) rotate(${turn + spin}deg) scale(${s})`;
     }
+    over = mouse && near(mouse); box.style.cursor = over ? "pointer" : "";
     if (on) shout();
   };
   const loop = now => { if (!on) return; draw(Math.min(.05, (now - last) / 1000)); last = now; requestAnimationFrame(loop); };
