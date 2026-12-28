@@ -14,21 +14,12 @@ const TRIP = {
   introTitle: ["Thirteen nights, four stops", "Dreizehn Nächte, vier Stationen"],
   intro: ["This is the rough plan, and everything can still change. Tell us what you'd love to do.",
           "Das ist der grobe Plan, alles kann sich noch ändern. Sagt uns, worauf ihr Lust habt."],
-  days: [
-    [1,["Tue 7","Di 7."],["Land in New York","Ankunft in New York"]],
-    [1,["Wed 8","Mi 8."],["City","Stadt"]],
-    [1,["Thu 9","Do 9."],["City","Stadt"]],
-    [2,["Fri 10","Fr 10."],["Up the Hudson, short hike","Den Hudson hinauf, kleine Wanderung"]],
-    [2,["Sat 11","Sa 11."],["Wedding party","Hochzeits&shy;feier"]],
-    [2,["Sun 12","So 12."],["Bear Mountain (optional)","Bear Mountain (optional)"]],
-    [3,["Mon 13","Mo 13."],["To the Finger Lakes","Zu den Finger Lakes"]],
-    [3,["Tue 14","Di 14."],["Gorges","Schluchten"]],
-    [3,["Wed 15","Mi 15."],["Wineries","Weingüter"]],
-    [4,["Thu 16","Do 16."],["To the Catskills","In die Catskills"]],
-    [4,["Fri 17","Fr 17."],["Hike","Wandern"]],
-    [4,["Sat 18","Sa 18."],["Mushrooms","Pilze"]],
-    [4,["Sun 19","So 19."],["Farms, last dinner","Höfe, letztes Abend&shy;essen"]],
-    [4,["Mon 20","Mo 20."],["Fly home","Rückflug"]]
+  // The overview at the top, one entry per stop: name, highlights (dates come from "stops" below)
+  overview: [
+    [["New York City","New York City"],["Arrival, Central Park, a big museum, Brooklyn Bridge","Ankunft, Central Park, ein großes Museum, Brooklyn Bridge"]],
+    [["Rockland","Rockland"],["Short hike, wedding party, Bear Mountain (optional)","Kleine Wanderung, Hochzeitsfeier, Bear Mountain (optional)"]],
+    [["Finger Lakes","Finger Lakes"],["Gorges, waterfalls, wineries","Schluchten, Wasserfälle, Weingüter"]],
+    [["Catskills","Catskills"],["Hike, mushrooms, farms, last dinner, flight home","Wandern, Pilze, Höfe, letztes Abendessen, Rückflug"]]
   ],
   // One entry per booking: who, then [day, from, time, to, time, details] for each flight
   flights: [

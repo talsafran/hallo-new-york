@@ -57,7 +57,7 @@ function render() {
   $("nav").innerHTML = T.stops.map(s => `<a href="#${s.id}">${t(s.name)}</a>`).join("") + `<a href="#eat">${t(T.nav)}</a>`;
   $("lang").innerHTML = ["<span>🇩🇪</span> DE", "<span>🇺🇸</span> EN"][lang]; $("lang").lang = ["de", "en"][lang]; $("lang").setAttribute("aria-label", t(T.other));
   $("main").innerHTML = `<section class="intro wrap"><h2>${t(T.introTitle)}</h2><p>${t(T.intro)}</p>
-    <ol class="map">${T.days.map(([s, d, x]) => `<li style="--c:var(${T.stops[s - 1].color})"><b>${t(d)}</b><a href="#${T.stops[s - 1].id}">${t(x)}</a></li>`).join("")}</ol></section>` +
+    <ol class="map">${T.overview.map(([name, x], i) => `<li style="--c:var(${T.stops[i].color})"><h3><a href="#${T.stops[i].id}">${t(name)}</a></h3><b>${t(T.stops[i].when)}</b><p>${t(x)}</p></li>`).join("")}</ol></section>` +
     T.stops.map((s, i) => `<section id="${s.id}" style="--c:var(${s.color})">
       <div class="station"><div class="wrap"><span class="b">${i + 1}</span><div><h2>${t(s.name)}</h2><p>${t(s.when)}</p></div></div></div>
       <img class="wide" src="img/${s.img}.jpg" alt="${esc(t(s.alt))}" loading="lazy">

@@ -34,16 +34,16 @@ h1{font-size:clamp(40px,8vw,92px);line-height:1;letter-spacing:-.035em;font-weig
 .intro{padding-block:clamp(36px,6vw,72px)}
 .intro h2,.route h2,.eat h2,.know h2{font-size:clamp(30px,4.4vw,52px);line-height:1.05;letter-spacing:-.025em}
 .intro>p,.lead{max-width:62ch;margin-top:14px;font-size:19px}
-.map{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));margin-top:36px}
-.map li{position:relative;padding:30px 6px 0 0;font-size:14px;line-height:1.3;overflow-wrap:break-word}
+.map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:36px}
+.map li{position:relative;padding:34px 24px 0 0;font-size:17px;line-height:1.35;overflow-wrap:break-word}
 .map li::before{content:"";position:absolute;top:6px;left:0;right:0;height:8px;background:var(--c)}
 .map li:last-child::before{right:auto;width:12px}
 .map li::after{content:"";position:absolute;top:0;left:0;width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid #111}
-.map b{display:block;font-size:16px}
+.map h3{font-size:24px;line-height:1.15}.map b{display:block;margin:6px 0 4px;font-size:16px}.map p{margin:0;font-size:inherit}
 .map a{text-decoration:none}.map a:hover{text-decoration:underline}
 @media(max-width:900px){
   .map{grid-template-columns:1fr}
-  .map li{padding:0 0 18px 38px;display:grid;grid-template-columns:86px 1fr;font-size:16px;min-height:46px}
+  .map li{padding:0 0 28px 38px}.map li:last-child{padding-bottom:0}
   .map li::before{top:4px;bottom:-4px;left:6px;right:auto;width:8px;height:auto}
   .map li:last-child::before{display:none}
   .map li::after{top:0}
