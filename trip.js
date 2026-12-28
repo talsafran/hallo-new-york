@@ -17,7 +17,7 @@ const TRIP = {
   // The overview at the top, one entry per stop: name, highlights (dates come from "stops" below)
   overview: [
     [["New York City","New York City"],["Arrival, Central Park, a big museum, Brooklyn Bridge","Ankunft, Central Park, ein großes Museum, Brooklyn Bridge"]],
-    [["Rockland","Rockland"],["Short hike, wedding party, Bear Mountain (optional)","Kleine Wanderung, Hochzeitsfeier, Bear Mountain (optional)"]],
+    [["Rockland","Rockland"],["Wedding party, short hike, Bear Mountain (optional)","Hochzeitsfeier, kleine Wanderung, Bear Mountain (optional)"]],
     [["Finger Lakes","Finger Lakes"],["Gorges, waterfalls, wineries","Schluchten, Wasserfälle, Weingüter"]],
     [["Catskills","Catskills"],["Hike, mushrooms, farms, last dinner, flight home","Wandern, Pilze, Höfe, letztes Abendessen, Rückflug"]]
   ],
