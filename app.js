@@ -12,6 +12,7 @@ const card = ([id, name, text, url], i, list) => `<li${wideCard(i, list.length) 
 const feature = f => `<aside class="feature"><img src="img/${f.img}.jpg" alt="${esc(t(f.alt))}" loading="lazy"><div><p class="date">${t(f.when)}</p><h3>${t(f.name)}</h3><p>${t(f.text)}</p><p><b>${t(f.tip)}</b></p><p class="small">${t(f.small)}</p></div></aside>`;
 const cards = (list, big) => `<ul class="cards${big ? " big" : ""}">${list.map(card).join("")}</ul>`;
 
+const flights = f => `<div class="flights"><h3>✈️&nbsp; ${t(f.who)}</h3><ul>${f.legs.map(([day, from, dep, to, arr, info]) => `<li><p class="day">${t(day)}</p><p class="leg"><span><b>${t(dep)}</b>${t(from)}</span><i aria-hidden="true">→</i><span><b>${t(arr)}</b>${t(to)}</span></p><p>${t(info)}</p></li>`).join("")}</ul></div>`;
 const bills = x => `<div class="bills"><ul>${x.cards.map(([id, name, text, url]) => `<li><button class="zoom" data-zoom="${id}" aria-label="${esc(t(T.zoom) + t(name))}"><img src="img/${id}.jpg" alt="" loading="lazy"></button><h4>${t(name)}</h4><p>${t(text)}</p>${watch(url, name)}</li>`).join("")}</ul></div>`;
 
 const wineries = x => `<div class="wine"><div class="pour"><img src="img/whitewine.jpg" alt="${esc(t(x.alt))}" loading="lazy"><div><h3>${t(x.about)}</h3><p>${t(x.intro)}</p><dl>${x.facts.map(([a, b]) => `<div><dt>${t(a)}</dt><dd>${t(b)}</dd></div>`).join("")}</dl></div></div>
@@ -56,7 +57,7 @@ function render() {
   $("nav").innerHTML = T.stops.map(s => `<a href="#${s.id}">${t(s.name)}</a>`).join("") + `<a href="#eat">${t(T.nav)}</a>`;
   $("lang").innerHTML = ["<span>🇩🇪</span> DE", "<span>🇺🇸</span> EN"][lang]; $("lang").lang = ["de", "en"][lang]; $("lang").setAttribute("aria-label", t(T.other));
   $("main").innerHTML = `<section class="intro wrap"><h2>${t(T.introTitle)}</h2><p>${t(T.intro)}</p>
-    <ol class="map">${T.days.map(([s, d, x]) => `<li style="--c:var(${T.stops[s - 1].color})"><b>${t(d)}</b><a href="#${T.stops[s - 1].id}">${t(x)}</a></li>`).join("")}</ol></section>` +
+    <ol class="map">${T.days.map(([s, d, x]) => `<li style="--c:var(${T.stops[s - 1].color})"><b>${t(d)}</b><a href="#${T.stops[s - 1].id}">${t(x)}</a></li>`).join("")}</ol>${T.flights.map(flights).join("")}</section>` +
     T.stops.map((s, i) => `<section id="${s.id}" style="--c:var(${s.color})">
       <div class="station"><div class="wrap"><span class="b">${i + 1}</span><div><h2>${t(s.name)}</h2><p>${t(s.when)}</p></div></div></div>
       <img class="wide" src="img/${s.img}.jpg" alt="${esc(t(s.alt))}" loading="lazy">

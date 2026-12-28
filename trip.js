@@ -26,6 +26,13 @@ const TRIP = {
     [4,["Sun 19","So 19."],["Farms, last dinner","Höfe, letztes Abend&shy;essen"]],
     [4,["Mon 20","Mo 20."],["Fly home","Rückflug"]]
   ],
+  // One entry per booking: who, then [day, from, time, to, time, details] for each flight
+  flights: [
+    { who:["Wilhelm and Angelika's flights","Die Flüge von Wilhelm und Angelika"], legs:[
+      [["Tuesday, September 7","Dienstag, 7. September"],["Frankfurt","Frankfurt"],["11:55 am","11:55"],["New York JFK","New York JFK"],["2:35 pm","14:35"],["Condor DE 2016, 8 hours 40 minutes","Condor DE 2016, 8 Stunden 40 Minuten"]],
+      [["Monday, September 20","Montag, 20. September"],["New York JFK","New York JFK"],["4:20 pm","16:20"],["Frankfurt","Frankfurt"],["6:00 am","06:00"],["Condor DE 2017, 7 hours 40 minutes. Lands Tuesday, September 21.","Condor DE 2017, 7 Stunden 40 Minuten. Landung am Dienstag, 21. September."]]
+    ]}
+  ],
   stops: [
     { id:"city", color:"--red", img:"skyline", alt:["Lower Manhattan at dusk, seen across the East River","Lower Manhattan in der Abenddämmerung, vom anderen Ufer des East River"],
       name:["New York City","New York City"], when:["September 7–10, 3 nights","7.–10. September, 3 Nächte"],

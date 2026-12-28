@@ -203,3 +203,12 @@ footer .bye.small{display:none}
 }
 @media(max-width:520px){.stops{grid-template-columns:1fr}}
 @media print{#lang{display:none}}
+
+.flights{margin-top:clamp(28px,4vw,48px);padding:22px clamp(16px,2.4vw,30px) 24px;background:#111;color:#fff}
+.flights h3{font-size:20px;line-height:1.25}
+.flights ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px clamp(24px,4vw,56px);margin-top:16px;padding:0;list-style:none}
+.flights li{border-top:1px solid #555;padding-top:12px}.flights p{margin:0;font-size:16px;line-height:1.35}
+.flights .day{font-weight:700}
+.flights .leg{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;margin:8px 0 10px}
+.flights .leg b{display:block;font-size:clamp(28px,3vw,38px);line-height:1.1;letter-spacing:-.02em;color:var(--yellow);font-variant-numeric:tabular-nums}
+.flights .leg i{font-style:normal;font-size:24px;text-align:center}
