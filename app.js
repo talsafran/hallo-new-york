@@ -143,4 +143,70 @@ document.addEventListener("click", e => {
 });
 render();
 if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+
+// The family drifts through the sky. A cut-out of the statue lies on top, so everyone passes behind her.
+{
+  const N = 7, box = $("sky"), hero = $("hero"), still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const lane = [.5, .05, .85, .3, .68, .12, .95], speed = [26, -19, 22, -28, 17, -23, 30];
+  const heads = lane.map((l, i) => { const e = new Image(); e.alt = ""; e.src = `img/heads/${i + 1}.webp?v=2`; $("heads").append(e);
+    return { e, l, v: speed[i], p: (i * 3 % N + .5) / N, f: i * 2.1, d: 0 }; });
+  let W, H, h, top, low, statue, on = false, last = 0, clock = 0;
+  const bubble = $("shout"); let who = null, under = false, next = 7, until = 0, words = [];
+  // is there empty sky for a bubble above (or below) this head?
+  const room = (o, below) => {
+    const a = below ? o.top + h : o.top - h * .5 - 34, b = a + h * .5 + 34;
+    return a >= top - 8 && !heads.some(q => q !== o && Math.abs(q.x - o.x) < h * 1.7 && q.top < b && q.top + h > a);
+  };
+  const shout = () => {
+    if (!who && clock > next) {
+      // only someone upright, fully in view and not behind the statue
+      const free = heads.filter(o => o.x > h * .3 && o.x < W - h * 1.4 && Math.abs(o.x + h * .5 - statue) > h * 1.3 && Math.abs(o.turn) < 20 && (room(o, false) || room(o, true)));
+      if (!free.length) return;
+      if (!words.length) words = [...T.shouts].sort(() => Math.random() - .5);
+      who = free[Math.random() * free.length | 0]; under = !room(who, false); until = clock + 2.4;
+      bubble.textContent = t(words.pop()); bubble.classList.add("on");
+    }
+    if (!who) return;
+    const w = bubble.offsetWidth, bh = bubble.offsetHeight, mid = who.x + who.e.offsetWidth / 2;
+    const left = Math.max(8, Math.min(W - w - 8, mid - w * .35));
+    bubble.classList.toggle("under", under);
+    bubble.style.setProperty("--tail", Math.max(16, Math.min(w - 16, mid - left)) + "px");
+    bubble.style.transform = `translate(${left}px,${under ? who.top + h + 18 : who.top - bh - 18}px)`;
+    if (clock > until) bubble.classList.remove("on");
+    if (clock > until + .3) { who = null; next = clock + 11 + Math.random() * 7; }
+  };
+  const measure = () => {
+    W = box.clientWidth; H = box.clientHeight;
+    const k = Math.max(W / 1800, H / 1200), [px, py] = getComputedStyle(hero).objectPosition.split(" ").map(parseFloat);
+    const X = x => (W - 1800 * k) * px / 100 + x * k, Y = y => (H - 1200 * k) * py / 100 + y * k;
+    h = Math.max(46, Math.min(106, W * .076)); statue = X(858);
+    top = W > 760 ? 64 : 8; low = Math.max(top + h * .6, Y(500) - h);
+    for (const o of heads) o.e.style.height = h + "px";
+  };
+  const draw = dt => {
+    clock += dt;
+    const span = Math.max(W + h * 2.4, N * h * 1.35);
+    for (const o of heads) {
+      const dir = Math.sign(o.v), size = W / 1280 * .4 + .6;
+      const x = o.x = o.p * span - h * 1.2, out = (x + h * .5 - statue) * dir / h; // 0 = right behind her
+      const peek = 1 - .86 * Math.exp(-(((out - .62) / .2) ** 2));            // slows down for a look around the corner
+      o.p = (o.p + o.v * size * peek * dt / span + 1) % 1;
+      const lane = top + (low - top) * o.l, push = heads.reduce((s, q) => {     // make room instead of covering a face
+        const near = 1 - Math.abs(q.x - x) / (h * 1.5), gap = lane + o.d - q.y;
+        return q === o || !(near > 0) || Math.abs(gap) > h * 1.05 ? s : s + Math.sign(gap || o.v) * near * (h * 1.05 - Math.abs(gap));
+      }, 0);
+      o.d += (push * 4 - o.d * .6) * dt;
+      o.d = Math.max(top - lane, Math.min(low + h * .35 - lane, o.d)); o.y = lane + o.d;
+      const y = o.top = o.y + Math.sin(clock * .8 + o.f) * h * .06;
+      const flip = Math.max(0, (clock * .045 + o.f * .37) % 1 - .88) / .12;   // now and then a slow somersault
+      const turn = o.turn = Math.sin(clock * .6 + o.f * 2) * 11 + (1 - peek) * dir * 14 + dir * 360 * flip * flip * (3 - 2 * flip);
+      o.e.style.transform = `translate(${x}px,${y}px) rotate(${turn}deg)`;
+    }
+    if (on) shout();
+  };
+  const loop = now => { if (!on) return; draw(Math.min(.05, (now - last) / 1000)); last = now; requestAnimationFrame(loop); };
+  measure(); for (let i = 0; i < 90; i++) draw(1 / 30);
+  new ResizeObserver(() => { measure(); draw(0); }).observe(box);
+  if (!still) new IntersectionObserver(([x]) => { if (x.isIntersecting && !on) { on = true; last = performance.now(); requestAnimationFrame(loop); } else if (!x.isIntersecting) on = false; }).observe(box);
+}
 }
