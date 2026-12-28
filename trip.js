@@ -2,7 +2,7 @@
 const TRIP = {
   start: [2027, 9, 7],
   end: [2027, 9, 20],
-  title: ["The Daudes in New York", "Die Daudes in New York"],
+  title: ["The Daudes in New York!", "Die Daudes in New York!"],
   sub: ["September 7–20, 2027. One big city, a lot of waterfalls, even more Riesling.",
         "7.–20. September 2027. Eine große Stadt, viele Wasserfälle und noch mehr Riesling."],
   // letter, name, color (couples share one)
