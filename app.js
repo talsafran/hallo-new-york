@@ -54,7 +54,8 @@ function render() {
   $("title").textContent = t(T.title);
   $("sub").textContent = t(T.sub) + " " + countdown();
   $("riders").innerHTML = T.riders.map(([l, n, c]) => `<span><i class="b" style="--c:var(${c});font-style:normal">${l}</i>${t(n)}</span>`).join("");
-  $("nav").innerHTML = T.stops.map(s => `<a href="#${s.id}">${t(s.name)}</a>`).join("") + `<a href="#eat">${t(T.nav)}</a>`;
+  $("nav").innerHTML = T.stops.map((s, i) => `<a href="#${s.id}"><b style="background:var(${s.color})" aria-hidden="true">${i + 1}</b>${t(s.name)}</a>`).join("") + `<a href="#eat"><b style="background:var(--yellow)" aria-hidden="true">🥯</b>${t(T.nav)}</a>`;
+  $("menu").setAttribute("aria-label", t(T.menu));
   $("lang").innerHTML = ["<span>🇩🇪</span> DE", "<span>🇺🇸</span> EN"][lang]; $("lang").lang = ["de", "en"][lang]; $("lang").setAttribute("aria-label", t(T.other));
   $("main").innerHTML = `<section class="intro wrap"><h2>${t(T.introTitle)}</h2><p>${t(T.intro)}</p>
     <ol class="map">${T.overview.map(([name, x], i) => `<li style="--c:var(${T.stops[i].color})"><h3><a href="#${T.stops[i].id}">${t(name)}</a></h3><b>${t(T.stops[i].when)}</b><p>${t(x)}</p></li>`).join("")}</ol></section>` +
@@ -129,7 +130,12 @@ let x0 = null;
 viewer.addEventListener("touchstart", e => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
 viewer.addEventListener("touchend", e => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(d) > 50) show(at + (d < 0 ? 1 : -1)); });
 
+// Phones: the menu folds away behind a button
+const menu = open => { $("menu").setAttribute("aria-expanded", open); $("nav").classList.toggle("open", open); };
+document.addEventListener("keydown", e => { if (e.key === "Escape" && $("nav").classList.contains("open")) { menu(false); $("menu").focus(); } });
 document.addEventListener("click", e => {
+  if (e.target.closest("#menu")) return menu(!$("nav").classList.contains("open"));
+  if (!e.target.closest("#lang")) menu(false);
   const z = e.target.closest("[data-zoom]"), p = e.target.closest("[data-pile]");
   if (p) return flip(+p.dataset.pile);
   if (z) { list = z.closest("footer") ? T.us : all; show(list.findIndex(c => c[0] === z.dataset.zoom)); viewer.showModal(); return; }
@@ -209,7 +215,7 @@ if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoVi
     const k = Math.max(W / 1800, H / 1200), [px, py] = getComputedStyle(hero).objectPosition.split(" ").map(parseFloat);
     const X = x => (W - 1800 * k) * px / 100 + x * k, Y = y => (H - 1200 * k) * py / 100 + y * k;
     h = Math.max(42, Math.min(62, W * .043)); statue = X(858);
-    top = W > 760 ? 64 : 8; low = Math.max(top + h * .6, Y(500) - h);
+    top = 64; low = Math.max(top + h * .6, Y(500) - h);
     for (const o of heads) o.e.style.height = h + "px";
   };
   const draw = dt => {

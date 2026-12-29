@@ -215,7 +215,7 @@ const TRIP = {
   ],
   bye:["See you soon! Love, Celia & Tal","Bis bald! Eure Celia & Tal"],
   credits:["Photo credits","Bildnachweise"], creditNote:["Photos are resized, and some are cropped on screen. The link preview picture is based on the Statue of Liberty photo and shared under the same license. Maps: elevation from Terrain Tiles (Mapzen, USGS and others), lakes and borders from Natural Earth. Winery map: © OpenStreetMap contributors. Winery logos belong to the wineries. Driving times from OSRM and © OpenStreetMap contributors.","Fotos verkleinert und teils im Ausschnitt gezeigt. Das Vorschaubild für Links basiert auf dem Foto der Freiheitsstatue und steht unter derselben Lizenz. Karten: Höhendaten von Terrain Tiles (Mapzen, USGS und andere), Seen und Grenzen von Natural Earth. Weingutkarte: © OpenStreetMap-Mitwirkende. Die Logos gehören den Weingütern. Fahrzeiten von OSRM und © OpenStreetMap-Mitwirkenden."],
-  other:["Deutsch","English"],
+  other:["Deutsch","English"], menu:["Menu","Menü"],
   heroAlt:["The Statue of Liberty under a cloudy blue sky","Die Freiheitsstatue vor blauem Himmel mit Wolken"],
   zoom:["Enlarge photo: ","Foto vergrößern: "], prev:["Previous photo","Vorheriges Foto"], next:["Next photo","Nächstes Foto"], close:["Close","Schließen"],
   watch:["Watch the video","Video ansehen"], visit:["Web","Web"],
