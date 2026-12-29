@@ -19,7 +19,7 @@ const TRIP = {
     [["New York City","New York City"],["Arrival, Central Park, a big museum, Brooklyn Bridge","Ankunft, Central Park, ein großes Museum, Brooklyn Bridge"]],
     [["Rockland","Rockland"],["Wedding party, short hike, Bear Mountain (optional)","Hochzeitsfeier, kleine Wanderung, Bear Mountain (optional)"]],
     [["Finger Lakes","Finger Lakes"],["Gorges, waterfalls, wineries","Schluchten, Wasserfälle, Weingüter"]],
-    [["Catskills","Catskills"],["Hike, mushrooms, farms, last dinner, flight home","Wandern, Pilze, Höfe, letztes Abendessen, Rückflug"]]
+    [["Catskills","Catskills"],["Hike, mushrooms, farms. Then one last night in Hoboken before the flight home","Wandern, Pilze, Höfe. Danach eine letzte Nacht in Hoboken vor dem Rückflug"]]
   ],
   // One entry per booking: who, then [day, from, time, to, time, details] for each flight
   flights: [
@@ -121,13 +121,14 @@ const TRIP = {
           ["wine-roots",["Living Roots","Living Roots"],"roots.png",["An Australian-American couple making wine on two continents. Huge windows onto Keuka Lake.","Ein australisch-amerikanisches Paar, das auf zwei Kontinenten Wein macht. Riesige Fenster zum Keuka Lake."],"https://www.livingrootswine.com/"]
         ]}},
     { id:"catskills", color:"--purple", img:"woodstockview", alt:["Overlook Mountain seen from Woodstock in early fall","Overlook Mountain, von Woodstock aus gesehen, im Frühherbst"],
-      name:["Catskills","Catskills"], when:["September 16–20, 4 nights","16.–20. September, 4 Nächte"],
-      lead:["Round green mountains, clear streams, excellent dinners. A soft landing before the flight home.",
-            "Runde grüne Berge, klare Bäche, hervorragende Abendessen. Ein sanfter Ausklang vor dem Rückflug."],
+      name:["Catskills","Catskills"], when:["September 16–19, 3 nights","16.–19. September, 3 Nächte"],
+      lead:["Round green mountains, clear streams, excellent dinners. A soft landing before we head back to the city.",
+            "Runde grüne Berge, klare Bäche, hervorragende Abendessen. Ein sanfter Ausklang, bevor es zurück Richtung Stadt geht."],
       plan:[
         [["A mountain day","Ein Bergtag"],["Kaaterskill or Overlook","Kaaterskill oder Overlook"],["A two-tier waterfall, or a fire tower with a view for days.","Ein zweistufiger Wasserfall oder ein Feuerwachturm mit endloser Aussicht."]],
         [["A mushroom day","Ein Pilztag"],["Into the woods with a guide","Mit Guide in den Wald"],["September is mushroom season. Catskill Fungi leads walks here, and we'll ask about dates.","Im September ist Pilzsaison. Catskill Fungi bietet hier Führungen an, wir fragen nach Terminen."]],
-        [["Monday","Montag"],["One last breakfast","Ein letztes Frühstück"],["Pancakes, then about three hours to the airport. Then you miss us immediately.","Pancakes, dann etwa drei Stunden zum Flughafen. Und dann vermisst ihr uns sofort."]]
+        [["Sunday","Sonntag"],["Last night in Hoboken","Letzte Nacht in Hoboken"],["Pancakes, then about two and a half hours back toward the city. We return the car and have our last dinner across the river from Manhattan.","Pancakes, dann etwa zweieinhalb Stunden zurück Richtung Stadt. Wir geben das Auto ab und essen zum letzten Mal zusammen, mit Manhattan am anderen Ufer."]],
+        [["Monday","Montag"],["One last breakfast","Ein letztes Frühstück"],["Bagels, no rush, then off to the airport. Then you miss us immediately.","Bagels, ganz ohne Eile, dann ab zum Flughafen. Und dann vermisst ihr uns sofort."]]
       ],
       cards:[
         ["wittenberg",["Wittenberg Mountain","Wittenberg Mountain"],["Yes, really. A tough hike with a view over the Ashokan Reservoir.","Ja, wirklich. Eine anspruchsvolle Tour mit Blick auf den Ashokan-Stausee."]],
@@ -161,14 +162,16 @@ const TRIP = {
   mapState:["New York State","Bundesstaat New York"],
   mapAlt:[["Map of New York State with a box around our route","Karte des Bundesstaats New York mit einem Rahmen um unsere Route"],
           ["Close-up of our route with mountains, lakes and highlights","Nahansicht unserer Route mit Bergen, Seen und Höhepunkten"]],
-  mapNext:["Next stop: ","Nächster Stopp: "], mapHome:["To the airport","Zum Flughafen"],
+  mapNext:["Next stop: ","Nächster Stopp: "], mapHome:["Last night: Hoboken","Letzte Nacht: Hoboken"],
   // One per stop: position [lat, lng], town, then the drive from here to the next stop
   route:[
-    { at:[40.7308,-73.9973], town:["Manhattan","Manhattan"], time:["about 1 hour","etwa 1 Stunde"], far:["28 miles","45 km"] },
+    { at:[40.7308,-73.9973], town:["Manhattan","Manhattan"], time:["about 1 hour","etwa 1 Stunde"], far:["28 miles","45 km"],
+      side:["We'll probably rent the car in Hoboken, just across the river.","Das Auto mieten wir wahrscheinlich in Hoboken, gleich gegenüber am anderen Ufer."] },
     { at:[41.0907,-73.9179], town:["Rockland County","Rockland County"], time:["about 4 to 4½ hours","etwa 4 bis 4½ Stunden"], far:["210 miles","335 km"],
       side:["The wedding party in Tenafly is about 25 minutes away.","Die Hochzeitsfeier in Tenafly ist etwa 25 Minuten entfernt."] },
     { at:[42.4396,-76.4966], town:["around Ithaca","rund um Ithaca"], time:["about 3 to 3½ hours","etwa 3 bis 3½ Stunden"], far:["140 miles","220 km"] },
-    { at:[42.0840,-74.3130], town:["around Phoenicia","rund um Phoenicia"], time:["about 3 hours","etwa 3 Stunden"], far:["120 miles","195 km"] }
+    { at:[42.0840,-74.3130], town:["around Phoenicia","rund um Phoenicia"], time:["about 2½ hours","etwa 2½ Stunden"], far:["115 miles","185 km"],
+      side:["The car goes back in Hoboken, so there's no long drive on the day you fly.","Das Auto geben wir in Hoboken ab. So steht am Abflugtag keine lange Fahrt mehr an."] }
   ],
   mapEnd:["Fly home, September 20","Rückflug, 20. September"],
   // Highlights on the close-up: position, symbol, name, side the name goes on
