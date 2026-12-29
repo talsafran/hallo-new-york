@@ -13,20 +13,28 @@ button,.top a{font:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--yellow);outline-offset:2px;box-shadow:0 0 0 2px #111}
 .wrap{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
 
-.hero{position:relative;min-height:min(92svh,860px);display:flex;flex-direction:column;justify-content:space-between;background:#111;color:#fff}
+.hero{position:relative;min-height:calc(min(92svh,860px) - 52px);display:flex;flex-direction:column;justify-content:flex-end;background:#111;color:#fff}
 .sky{position:absolute;inset:0;overflow:hidden}.sky>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 30%}
 #sky #shout{inset:auto;left:0;top:0;width:auto;height:auto;padding:7px 14px;border-radius:20px;background:#fff;color:#111;font-size:var(--text);font-weight:700;line-height:1.2;white-space:nowrap;opacity:0;transition:opacity .25s}
 #sky #shout.on{opacity:1}#shout:before,#shout:after{content:"";position:absolute;border-radius:50%;background:#fff;left:calc(var(--tail) - 5px);bottom:-9px;width:10px;height:10px}#shout:after{left:calc(var(--tail) - 2px);bottom:-16px;width:5px;height:5px}
 #shout.under:before{bottom:auto;top:-9px}#shout.under:after{bottom:auto;top:-16px}
 #heads img,#heads span{position:absolute;left:0;top:0;will-change:transform}#heads span{line-height:1}.sky{-webkit-tap-highlight-color:transparent}
-.top{position:relative;display:flex;flex-wrap:wrap;gap:6px;padding:14px max(5vw,16px)}
-.top a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;background:#111;color:#fff;border:0;text-decoration:none;font-weight:700;font-size:var(--text)}
-.top a:hover{background:#333}
-.top{padding-right:calc(max(5vw,16px) + 92px);pointer-events:none}.top a{pointer-events:auto}
-#lang{position:fixed;z-index:1000;top:14px;right:max(5vw,16px);display:flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border:0;border-radius:22px;background:#fff;color:#111;font-weight:700;font-size:var(--text);box-shadow:0 2px 12px #0006}
+/* The bar: menu on the left, language on the right, always in reach */
+html{scroll-padding-top:52px}
+body{padding-top:52px}
+#bar{position:fixed;z-index:998;top:0;left:0;right:0;height:52px;background-color:#111}
+#lang{position:fixed;z-index:1000;top:4px;right:calc(max(5vw,16px) - 10px);display:flex;align-items:center;gap:7px;min-height:44px;padding:0 10px;border:0;background:none;color:#fff;font-weight:700;font-size:var(--text)}
 #lang span{font-size:var(--lead);line-height:1}
-#lang:hover{background:var(--yellow)}
-#menu,#bar,.top b{display:none}
+#menu{position:fixed;z-index:1000;top:4px;left:calc(max(5vw,16px) - 12px);display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;color:#fff}
+#menu i,#menu i:before,#menu i:after{display:block;width:20px;height:3px;background:currentColor;transition:transform .2s,background .2s}
+#menu i:before,#menu i:after{content:"";transform:translateY(-7px)}#menu i:after{transform:translateY(4px)}
+#menu[aria-expanded=true] i{background:none}#menu[aria-expanded=true] i:before{transform:rotate(45deg)}#menu[aria-expanded=true] i:after{transform:translateY(-3px) rotate(-45deg)}
+.top{display:none;position:fixed;z-index:999;top:52px;left:0;right:0;max-height:calc(100dvh - 52px);overflow:auto;overscroll-behavior:contain;padding:10px max(5vw,16px) 22px;background:#111;color:#fff;box-shadow:0 14px 28px #0008}
+.top.open{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px}
+.top a{display:flex;align-items:center;gap:12px;min-height:52px;text-decoration:none;font-weight:700;font-size:var(--lead);line-height:1.15}
+.top b{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:#333;font-size:var(--text)}
+@media(hover:hover){#lang:hover,#menu:hover,.top a:hover{color:var(--yellow)}.top a:hover b{color:#fff}}
+#broadway,#flights{scroll-margin-top:24px}
 .sign{position:relative;background:#111;padding:22px max(5vw,16px) 30px}
 .sign::before,.station::before{content:"";position:absolute;left:0;right:0;top:9px;height:3px;background:#fff}
 h1{font-size:var(--display);line-height:1;letter-spacing:-.035em;font-weight:700;padding-top:14px}
@@ -97,18 +105,8 @@ footer details li{break-inside:avoid;margin-bottom:8px;overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#menu i,#menu i:before,#menu i:after{transition:none!important}}
 @media(max-width:700px){
   .hero{min-height:0}
-  html{scroll-padding-top:52px}
-  /* A slim bar of its own for the menu and the language, always in reach */
-  body{padding-top:52px}#bar{display:block;position:fixed;z-index:998;top:0;left:0;right:0;height:52px;background-color:#111}
-  #lang,#lang:hover{top:4px;right:calc(max(5vw,16px) - 10px);padding:0 10px;background:none;color:#fff;box-shadow:none}
-  #menu{position:fixed;z-index:1000;top:4px;left:calc(max(5vw,16px) - 12px);display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;color:#fff}
-  #menu i,#menu i:before,#menu i:after{display:block;width:20px;height:3px;background:currentColor;transition:transform .2s,background .2s}
-  #menu i:before,#menu i:after{content:"";transform:translateY(-7px)}#menu i:after{transform:translateY(4px)}
-  #menu[aria-expanded=true] i{background:none}#menu[aria-expanded=true] i:before{transform:rotate(45deg)}#menu[aria-expanded=true] i:after{transform:translateY(-3px) rotate(-45deg)}
-  .top{display:none;position:fixed;z-index:999;top:52px;left:0;right:0;max-height:calc(100dvh - 52px);overflow:auto;padding:4px 0 12px;background:#111;box-shadow:0 14px 28px #0008;pointer-events:auto}
-  .top.open{display:grid;gap:0}
-  .top a{min-height:52px;gap:12px;padding:0 max(5vw,16px);font-size:var(--lead)}
-  .top b{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;color:#fff;font-size:var(--text)}
+  .top.open{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.top div:first-child{grid-column:1/-1;padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid #444}
+  .top div+div a{min-height:48px;gap:10px;font-size:var(--text)}
   .sky{position:relative;inset:auto;height:50svh}.sky>*{object-position:45% 20%}
 }
 

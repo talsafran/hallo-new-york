@@ -222,5 +222,9 @@ const TRIP = {
   heroAlt:["The Statue of Liberty under a cloudy blue sky","Die Freiheitsstatue vor blauem Himmel mit Wolken"],
   zoom:["Enlarge photo: ","Foto vergrößern: "], prev:["Previous photo","Vorheriges Foto"], next:["Next photo","Nächstes Foto"], close:["Close","Schließen"],
   watch:["Watch the video","Video ansehen"], visit:["Web","Web"],
-  nav:["Eat","Essen"]
+  // The menu, after the four stops: where it goes, symbol, name
+  nav:[
+    [["broadway","🎭",["Broadway","Broadway"]],["wedding","🥂",["Wedding party","Hochzeitsfeier"]],["wine","🍇",["Wineries","Weingüter"]],["eat","🥯",["Food","Essen"]]],
+    [["route","🗺️",["Map","Karte"]],["know","🧳",["Packing","Packen"]],["flights","✈️",["Flights","Flüge"]],["foot","👋",["Celia + Tal","Celia + Tal"]]]
+  ]
 };

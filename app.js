@@ -9,13 +9,13 @@ const T = TRIP, all = [...T.stops.flatMap(s => [...s.cards, ...(s.more || []), .
 const wideCard = (i, n) => { if (n === 3) return i > 0; const r = (n - 5) % 4; return (n === 4 && i === 3) || n > 5 && ((r === 2 && i >= n - 2) || (r === 3 && i === n - 1)); };
 const watch = (url, name) => url ? `<a class="watch" href="${esc(url)}" target="_blank" rel="noopener" aria-label="${esc(t(T.watch) + ": " + t(name))}">▶&nbsp; ${t(T.watch)}</a>` : "";
 const card = ([id, name, text, url], i, list) => `<li${wideCard(i, list.length) ? ` class="w2${list.length === 3 ? " three" : ""}"` : ""}><div class="pic"><button class="zoom" data-zoom="${id}" aria-label="${esc(t(T.zoom) + t(name))}"><img src="img/${id}.jpg" alt="" loading="lazy"></button></div><div><h3>${t(name)}</h3><p>${t(text)}</p>${watch(url, name)}</div></li>`;
-const feature = f => `<aside class="feature"><img src="img/${f.img}.jpg" alt="${esc(t(f.alt))}" loading="lazy"><div><p class="date">${t(f.when)}</p><h3>${t(f.name)}</h3><p>${t(f.text)}</p><p><b>${t(f.tip)}</b></p><p class="small">${t(f.small)}</p></div></aside>`;
+const feature = f => `<aside class="feature" id="wedding"><img src="img/${f.img}.jpg" alt="${esc(t(f.alt))}" loading="lazy"><div><p class="date">${t(f.when)}</p><h3>${t(f.name)}</h3><p>${t(f.text)}</p><p><b>${t(f.tip)}</b></p><p class="small">${t(f.small)}</p></div></aside>`;
 const cards = (list, big) => `<ul class="cards${big ? " big" : ""}">${list.map(card).join("")}</ul>`;
 
 const flights = f => `<div class="flights"><h3>✈️&nbsp; ${t(f.who)}</h3><ul>${f.legs.map(([day, from, dep, to, arr, info]) => `<li><p class="day">${t(day)}</p><p class="leg"><span><b>${t(dep)}</b>${t(from)}</span><i aria-hidden="true">→</i><span><b>${t(arr)}</b>${t(to)}</span></p><p>${t(info)}</p></li>`).join("")}</ul></div>`;
 const bills = x => `<div class="bills"><ul>${x.cards.map(([id, name, text, url]) => `<li><button class="zoom" data-zoom="${id}" aria-label="${esc(t(T.zoom) + t(name))}"><img src="img/${id}.jpg" alt="" loading="lazy"></button><h4>${t(name)}</h4><p>${t(text)}</p>${watch(url, name)}</li>`).join("")}</ul></div>`;
 
-const wineries = x => `<div class="wine"><div class="pour"><img src="img/whitewine.jpg" alt="${esc(t(x.alt))}" loading="lazy"><div><h3>${t(x.about)}</h3><p>${t(x.intro)}</p><dl>${x.facts.map(([a, b]) => `<div><dt>${t(a)}</dt><dd>${t(b)}</dd></div>`).join("")}</dl></div></div>
+const wineries = x => `<div class="wine" id="wine"><div class="pour"><img src="img/whitewine.jpg" alt="${esc(t(x.alt))}" loading="lazy"><div><h3>${t(x.about)}</h3><p>${t(x.intro)}</p><dl>${x.facts.map(([a, b]) => `<div><dt>${t(a)}</dt><dd>${t(b)}</dd></div>`).join("")}</dl></div></div>
     <div class="wrap taste"><img src="img/lakes.svg?v=2" alt="${esc(t(x.mapAlt))}" loading="lazy">
     <ol>${x.list.map(([id, name, logo, text, url], i) => `<li><span class="b">${i + 1}</span><a href="${esc(url)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/wineries/${logo}?v=2" alt="" loading="lazy"></a><p><b>${t(name)}</b>${t(text)}</p><a class="visit" href="${esc(url)}" target="_blank" rel="noopener" aria-label="${esc(t(T.visit) + ": " + t(name))}">${t(T.visit)}&nbsp;↗</a></li>`).join("")}</ol></div></div>`;
 
@@ -54,7 +54,8 @@ function render() {
   $("title").textContent = t(T.title);
   $("sub").textContent = t(T.sub) + " " + countdown();
   $("riders").innerHTML = T.riders.map(([l, n, c]) => `<span><i class="b" style="--c:var(${c});font-style:normal">${l}</i>${t(n)}</span>`).join("");
-  $("nav").innerHTML = T.stops.map((s, i) => `<a href="#${s.id}"><b style="background:var(${s.color})" aria-hidden="true">${i + 1}</b>${t(s.name)}</a>`).join("") + `<a href="#eat"><b style="background:var(--yellow)" aria-hidden="true">🥯</b>${t(T.nav)}</a>`;
+  const link = (id, sign, name, color) => `<a href="#${id}"><b${color ? ` style="background:var(${color})"` : ""} aria-hidden="true">${sign}</b>${t(name)}</a>`;
+  $("nav").innerHTML = `<div>${T.stops.map((s, i) => link(s.id, i + 1, s.name, s.color)).join("")}</div>` + T.nav.map(g => `<div>${g.map(x => link(...x)).join("")}</div>`).join("");
   $("menu").setAttribute("aria-label", t(T.menu));
   $("lang").innerHTML = ["<span>🇩🇪</span> DE", "<span>🇺🇸</span> EN"][lang]; $("lang").lang = ["de", "en"][lang]; $("lang").setAttribute("aria-label", t(T.other));
   $("main").innerHTML = `<section class="intro wrap"><h2>${t(T.introTitle)}</h2><p>${t(T.intro)}</p>
@@ -64,10 +65,10 @@ function render() {
       <img class="wide" src="img/${s.img}.jpg" alt="${esc(t(s.alt))}" loading="lazy">
       <div class="chapter wrap"><p class="lead">${t(s.lead)}</p>${s.feature ? `</div>${feature(s.feature)}<div class="chapter wrap">` : ""}
       <ol class="plan">${s.plan.map(([d, h, x]) => `<li><span>${t(d)}</span><b>${t(h)}</b><p>${t(x)}</p></li>`).join("")}</ol></div><div class="chapter wrap after">
-      ${cards([...s.cards, ...(s.more || [])], true)}${s.note ? (s.ask ? `<details class="note"><summary>${t(s.ask)}</summary><p>${t(s.note)}</p></details>` : `<p class="note">${t(s.note)}</p>`) : ""}${s.extra ? `<div class="extra"><h3>${t(s.extra.title)}</h3><p class="lead">${t(s.extra.lead)}</p>${bills(s.extra)}</div>` : ""}</div>${s.wine ? wineries(s.wine) : ""}</section>`).join("") +
+      ${cards([...s.cards, ...(s.more || [])], true)}${s.note ? (s.ask ? `<details class="note"><summary>${t(s.ask)}</summary><p>${t(s.note)}</p></details>` : `<p class="note">${t(s.note)}</p>`) : ""}${s.extra ? `<div class="extra" id="broadway"><h3>${t(s.extra.title)}</h3><p class="lead">${t(s.extra.lead)}</p>${bills(s.extra)}</div>` : ""}</div>${s.wine ? wineries(s.wine) : ""}</section>`).join("") +
     `<section class="eat" id="eat"><div class="wrap"><h2>${t(T.eatTitle)}</h2><p class="lead">${t(T.eat)}</p>${cards(T.food, true)}<p class="lead" style="margin-top:36px">${t(T.foodNote)}</p></div></section>
     <section class="route wrap" id="route"><h2>${t(T.mapTitle)}</h2><p class="lead">${t(T.mapLead)}</p>${maps()}<ol class="stops">${T.route.map((r, i) => `<li style="--c:var(${T.stops[i].color})"><h3><span class="b">${i + 1}</span><a href="#${T.stops[i].id}">${t(T.stops[i].name)}</a></h3><p>${t(r.town)}<br>${t(T.stops[i].when)}</p>${r.side ? `<p>${t(r.side)}</p>` : ""}<p class="drive">🚗&nbsp; ${T.stops[i + 1] ? t(T.mapNext) + t(T.stops[i + 1].name) : t(T.mapHome)}<br><b>${t(r.time)}</b>, ${t(r.far)}</p></li>`).join("")}</ol><p class="home">✈️&nbsp; ${t(T.mapEnd)}</p></section>
-    <section class="know wrap"><h2>${t(T.knowTitle)}</h2><dl>${T.know.map(([a, b]) => `<div><dt>${t(a)}</dt><dd>${t(b)}</dd></div>`).join("")}</dl>${T.flights.map(flights).join("")}</section>`;
+    <section class="know wrap" id="know"><h2>${t(T.knowTitle)}</h2><dl>${T.know.map(([a, b]) => `<div><dt>${t(a)}</dt><dd>${t(b)}</dd></div>`).join("")}</dl><div id="flights">${T.flights.map(flights).join("")}</div></section>`;
   $("foot").innerHTML = `<div class="wrap"><div class="us"><div><h2>${t(T.usTitle)}</h2><p class="hint">${t(T.usHint)}</p><p class="bye">${t(T.bye)}</p></div>
     <div class="stack"><ul class="pile" id="pile">${T.us.map(([id, name], i) => `<li style="--r:${[-3, 4, -6, 2, 6, -2, 5][i % 7]}deg"><img data-src="img/${id}.jpg" alt="${esc(t(name))}" draggable="false"><p>${t(name)}</p></li>`).join("")}</ul>
     <div class="ctl"><button data-pile="-1" aria-label="${t(T.prev)}">${$("prev").innerHTML}</button><span id="count" role="status"></span><button data-pile="1" aria-label="${t(T.next)}">${$("next").innerHTML}</button><button class="enlarge" id="enlarge">${t(T.enlarge)}</button></div></div></div><p class="bye small">${t(T.bye)}</p><details><summary>${t(T.credits)}</summary><p>${t(T.creditNote)}</p><ul>${CREDITS.map(([, n, a, l, u, p]) => `<li><a href="${esc(p)}">${esc(n)}</a>, ${esc(a)}, ${u ? `<a href="${esc(u)}">${esc(l)}</a>` : esc(l)}</li>`).join("")}</ul></details></div>`;
@@ -130,7 +131,7 @@ let x0 = null;
 viewer.addEventListener("touchstart", e => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
 viewer.addEventListener("touchend", e => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(d) > 50) show(at + (d < 0 ? 1 : -1)); });
 
-// Phones: the menu folds away behind a button
+// The menu folds away behind a button
 const menu = open => { $("menu").setAttribute("aria-expanded", open); $("nav").classList.toggle("open", open); };
 document.addEventListener("keydown", e => { if (e.key === "Escape" && $("nav").classList.contains("open")) { menu(false); $("menu").focus(); } });
 document.addEventListener("click", e => {
@@ -215,7 +216,7 @@ if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoVi
     const k = Math.max(W / 1800, H / 1200), [px, py] = getComputedStyle(hero).objectPosition.split(" ").map(parseFloat);
     const X = x => (W - 1800 * k) * px / 100 + x * k, Y = y => (H - 1200 * k) * py / 100 + y * k;
     h = Math.max(42, Math.min(62, W * .043)); statue = X(858);
-    top = W > 700 ? 64 : 8; low = Math.max(top + h * .6, Y(500) - h);
+    top = 8; low = Math.max(top + h * .6, Y(500) - h);
     for (const o of heads) o.e.style.height = h + "px";
   };
   const draw = dt => {
