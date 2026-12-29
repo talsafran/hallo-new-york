@@ -26,7 +26,7 @@ button,.top a{font:inherit;cursor:pointer}
 #lang{position:fixed;z-index:1000;top:14px;right:max(5vw,16px);display:flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border:0;border-radius:22px;background:#fff;color:#111;font-weight:700;font-size:var(--text);box-shadow:0 2px 12px #0006}
 #lang span{font-size:var(--lead);line-height:1}
 #lang:hover{background:var(--yellow)}
-#menu,.top b{display:none}
+#menu,#bar,.top b{display:none}
 .sign{position:relative;background:#111;padding:22px max(5vw,16px) 30px}
 .sign::before,.station::before{content:"";position:absolute;left:0;right:0;top:9px;height:3px;background:#fff}
 h1{font-size:var(--display);line-height:1;letter-spacing:-.035em;font-weight:700;padding-top:14px}
@@ -99,7 +99,7 @@ footer details li{break-inside:avoid;margin-bottom:8px;overflow-wrap:anywhere}
   .hero{min-height:0}
   html{scroll-padding-top:52px}
   /* A slim bar of its own for the menu and the language, always in reach */
-  body{padding-top:52px}body:before{content:"";position:fixed;z-index:998;top:0;left:0;right:0;height:52px;background:#111}
+  body{padding-top:52px}#bar{display:block;position:fixed;z-index:998;top:0;left:0;right:0;height:52px;background-color:#111}
   #lang,#lang:hover{top:4px;right:calc(max(5vw,16px) - 10px);padding:0 10px;background:none;color:#fff;box-shadow:none}
   #menu{position:fixed;z-index:1000;top:4px;left:calc(max(5vw,16px) - 12px);display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;color:#fff}
   #menu i,#menu i:before,#menu i:after{display:block;width:20px;height:3px;background:currentColor;transition:transform .2s,background .2s}
@@ -220,7 +220,7 @@ footer .bye.small{display:none}
   .maps figcaption{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:var(--small)}
 }
 @media(max-width:520px){.stops{grid-template-columns:1fr}}
-@media print{#lang,#menu,body:before{display:none!important}}
+@media print{#lang,#menu,#bar{display:none!important}}
 
 .flights{margin-top:clamp(28px,4vw,48px);background:#fff}
 .flights h3{font-size:var(--lead);line-height:1.25}
