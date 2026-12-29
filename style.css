@@ -98,12 +98,11 @@ footer details li{break-inside:avoid;margin-bottom:8px;overflow-wrap:anywhere}
 @media(max-width:700px){
   .hero{min-height:0}
   html{scroll-padding-top:72px}
-  #lang{right:calc(max(5vw,16px) + 52px)}
-  #menu{position:fixed;z-index:1000;top:14px;right:max(5vw,16px);display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#fff;color:#111;box-shadow:0 2px 12px #0006}
+  #menu{position:fixed;z-index:1000;top:14px;left:max(5vw,16px);display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#fff;color:#111;box-shadow:0 2px 12px #0006}
   #menu i,#menu i:before,#menu i:after{display:block;width:20px;height:3px;background:currentColor;transition:transform .2s,background .2s}
   #menu i:before,#menu i:after{content:"";transform:translateY(-7px)}#menu i:after{transform:translateY(4px)}
   #menu[aria-expanded=true] i{background:none}#menu[aria-expanded=true] i:before{transform:rotate(45deg)}#menu[aria-expanded=true] i:after{transform:translateY(-3px) rotate(-45deg)}
-  .top{display:none;position:fixed;z-index:999;top:68px;right:max(5vw,16px);min-width:230px;max-height:calc(100dvh - 84px);overflow:auto;padding:6px 0;border-radius:14px;background:#111;box-shadow:0 6px 28px #0009;pointer-events:auto}
+  .top{display:none;position:fixed;z-index:999;top:68px;left:max(5vw,16px);min-width:230px;max-height:calc(100dvh - 84px);overflow:auto;padding:6px 0;border-radius:14px;background:#111;box-shadow:0 6px 28px #0009;pointer-events:auto}
   .top.open{display:grid;gap:0}
   .top a{min-height:52px;gap:12px;padding:0 18px;font-size:var(--lead)}
   .top b{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;color:#fff;font-size:var(--text)}
