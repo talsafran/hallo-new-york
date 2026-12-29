@@ -215,7 +215,7 @@ if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoVi
     const k = Math.max(W / 1800, H / 1200), [px, py] = getComputedStyle(hero).objectPosition.split(" ").map(parseFloat);
     const X = x => (W - 1800 * k) * px / 100 + x * k, Y = y => (H - 1200 * k) * py / 100 + y * k;
     h = Math.max(42, Math.min(62, W * .043)); statue = X(858);
-    top = 64; low = Math.max(top + h * .6, Y(500) - h);
+    top = W > 700 ? 64 : 8; low = Math.max(top + h * .6, Y(500) - h);
     for (const o of heads) o.e.style.height = h + "px";
   };
   const draw = dt => {

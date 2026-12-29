@@ -97,16 +97,19 @@ footer details li{break-inside:avoid;margin-bottom:8px;overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#menu i,#menu i:before,#menu i:after{transition:none!important}}
 @media(max-width:700px){
   .hero{min-height:0}
-  html{scroll-padding-top:72px}
-  #menu{position:fixed;z-index:1000;top:14px;left:max(5vw,16px);display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#fff;color:#111;box-shadow:0 2px 12px #0006}
+  html{scroll-padding-top:52px}
+  /* A slim bar of its own for the menu and the language, always in reach */
+  body{padding-top:52px}body:before{content:"";position:fixed;z-index:998;top:0;left:0;right:0;height:52px;background:#111}
+  #lang,#lang:hover{top:4px;right:calc(max(5vw,16px) - 10px);padding:0 10px;background:none;color:#fff;box-shadow:none}
+  #menu{position:fixed;z-index:1000;top:4px;left:calc(max(5vw,16px) - 12px);display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;color:#fff}
   #menu i,#menu i:before,#menu i:after{display:block;width:20px;height:3px;background:currentColor;transition:transform .2s,background .2s}
   #menu i:before,#menu i:after{content:"";transform:translateY(-7px)}#menu i:after{transform:translateY(4px)}
   #menu[aria-expanded=true] i{background:none}#menu[aria-expanded=true] i:before{transform:rotate(45deg)}#menu[aria-expanded=true] i:after{transform:translateY(-3px) rotate(-45deg)}
-  .top{display:none;position:fixed;z-index:999;top:68px;left:max(5vw,16px);min-width:230px;max-height:calc(100dvh - 84px);overflow:auto;padding:6px 0;border-radius:14px;background:#111;box-shadow:0 6px 28px #0009;pointer-events:auto}
+  .top{display:none;position:fixed;z-index:999;top:52px;left:0;right:0;max-height:calc(100dvh - 52px);overflow:auto;padding:4px 0 12px;background:#111;box-shadow:0 14px 28px #0008;pointer-events:auto}
   .top.open{display:grid;gap:0}
-  .top a{min-height:52px;gap:12px;padding:0 18px;font-size:var(--lead)}
+  .top a{min-height:52px;gap:12px;padding:0 max(5vw,16px);font-size:var(--lead)}
   .top b{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;color:#fff;font-size:var(--text)}
-  .sky{position:relative;inset:auto;height:62svh}.sky>*{object-position:45% 20%}
+  .sky{position:relative;inset:auto;height:50svh}.sky>*{object-position:45% 20%}
 }
 
 .zoom{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;cursor:zoom-in}
@@ -217,7 +220,7 @@ footer .bye.small{display:none}
   .maps figcaption{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:var(--small)}
 }
 @media(max-width:520px){.stops{grid-template-columns:1fr}}
-@media print{#lang,#menu{display:none}}
+@media print{#lang,#menu,body:before{display:none!important}}
 
 .flights{margin-top:clamp(28px,4vw,48px);background:#fff}
 .flights h3{font-size:var(--lead);line-height:1.25}
